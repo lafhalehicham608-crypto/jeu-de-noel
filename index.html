@@ -7,7 +7,7 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=39">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 
@@ -159,6 +159,10 @@
 
   <section class="screen" id="duel" hidden>
     <canvas id="cvDuel"></canvas>
+  </section>
+
+  <section class="screen" id="gp" hidden>
+    <canvas id="cvGp"></canvas>
   </section>
 
   <section class="screen" id="corde" hidden>
@@ -369,6 +373,17 @@
       <button class="pad v feu bl-f" data-side="v"><small>tirer</small><span>FEU</span></button>
     </div>
   </section>
+  <section id="m-gp" hidden>
+    <div class="pads-gp">
+      <button class="pad pad4 b gp-g" data-side="b" data-d="-1"><span>◀</span></button>
+      <button class="pad pad4 b gp-d" data-side="b" data-d="1"><span>▶</span></button>
+      <button class="pad pad4 b gp-n" data-side="b" data-d="n"><small>tenir</small><span>NITRO</span></button>
+      <button class="pad pad4 v gp-g" data-side="v" data-d="-1"><span>◀</span></button>
+      <button class="pad pad4 v gp-d" data-side="v" data-d="1"><span>▶</span></button>
+      <button class="pad pad4 v gp-n" data-side="v" data-d="n"><small>tenir</small><span>NITRO</span></button>
+    </div>
+  </section>
+
   <section id="m-course" hidden>
     <div class="pads4">
       <button class="pad pad4 b" data-side="b" data-d="-1"><small id="mCrB">Bleu</small><span>◀</span></button>
@@ -410,19 +425,20 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=39"></script>
-<script src="js/base.js?v=39"></script>
-<script src="js/tv.js?v=39"></script>
-<script src="js/jeux/quiz.js?v=39"></script>
-<script src="js/personnages.js?v=39"></script>
-<script src="js/jeux/qui-est-ce.js?v=39"></script>
-<script src="js/jeux/mages.js?v=39"></script>
-<script src="js/jeux/traque.js?v=39"></script>
-<script src="js/jeux/classiques.js?v=39"></script>
-<script src="js/jeux/bolides.js?v=39"></script>
-<script src="js/gage.js?v=39"></script>
-<script src="js/labo.js?v=39"></script>
-<script src="js/manette.js?v=39"></script>
-<script src="js/demarrage.js?v=39"></script>
+<script src="config.js?v=40"></script>
+<script src="js/base.js?v=40"></script>
+<script src="js/tv.js?v=40"></script>
+<script src="js/jeux/quiz.js?v=40"></script>
+<script src="js/personnages.js?v=40"></script>
+<script src="js/jeux/qui-est-ce.js?v=40"></script>
+<script src="js/jeux/mages.js?v=40"></script>
+<script src="js/jeux/traque.js?v=40"></script>
+<script src="js/jeux/classiques.js?v=40"></script>
+<script src="js/jeux/bolides.js?v=40"></script>
+<script src="js/jeux/grandprix.js?v=40"></script>
+<script src="js/gage.js?v=40"></script>
+<script src="js/labo.js?v=40"></script>
+<script src="js/manette.js?v=40"></script>
+<script src="js/demarrage.js?v=40"></script>
 </body>
 </html>

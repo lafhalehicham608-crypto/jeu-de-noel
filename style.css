@@ -593,3 +593,14 @@ button.vp-pm{width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);padding:
 .vp-bas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 #vpReset.confirme{border-color:var(--danger);color:var(--danger)}
 #hudD{margin-left:auto}
+
+/* Grand Prix de Noël */
+#gp{padding:0}
+#cvGp{width:100%;height:100%;display:block}
+.pads-gp{position:fixed;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1.5fr;grid-template-areas:"n n" "g d";gap:6px;
+  padding:max(48px,env(safe-area-inset-top,0px)) 6px max(6px,env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.pads-gp .pad{border-radius:22px;touch-action:none;min-width:0}
+.pads-gp .gp-g{grid-area:g} .pads-gp .gp-d{grid-area:d} .pads-gp .gp-n{grid-area:n}
+.pads-gp .gp-g span,.pads-gp .gp-d span{font-size:56px}
+.pads-gp .gp-n span{font-size:30px;letter-spacing:.14em;color:#9fe9ff}
+.pads-gp .gp-n{box-shadow:inset 0 0 0 3px #5ad8ff,inset 0 0 50px rgba(90,216,255,.3)}
