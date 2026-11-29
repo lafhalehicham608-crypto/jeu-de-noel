@@ -4,7 +4,7 @@
 if(estManette){ $("tv").hidden = true; $("manette").hidden = false; document.body.style.overflow = "hidden"; }
 else { montrer("accueil"); }
 
-var VERSION_SITE = "43";
+var VERSION_SITE = "44";
 /* ---------- Liaison télé ↔ téléphone (Firebase Realtime Database) ----------
    La télé et la manette partagent un « salon » salles/<id> :
    - etat        : l'état du jeu publié par la télé
@@ -112,6 +112,10 @@ function lireHash(){
 }
 function demarrerManette(){
   var h = lireHash();
+  /* Appli installée : on retrouve la dernière télé et le dernier joueur de ce téléphone */
+  /* l'adresse garde aussi la télé et le joueur dans « ?m=…&j=… » (au cas où l'iPhone perd la fin de l'adresse) */
+  if(!h.manette){ var q = /[?&]m=([a-z0-9]+)/i.exec(location.search), qj = /[?&]j=([bv])/.exec(location.search); if(q){ h.manette = q[1]; if(qj) h.j = qj[1]; } }
+  if(!h.manette){ try{ var sv = JSON.parse(localStorage.getItem("jdn-manette")||"null"); if(sv && sv.id){ h.manette = sv.id; if(sv.j) h.j = sv.j; try{ history.replaceState(null, "", location.pathname+location.search+"#manette="+sv.id+(sv.j ? "&j="+sv.j : "")); }catch(e){} } }catch(e){} }
   var id = (h.manette || "").replace(/[^a-z0-9]/gi, "");
   COTE = h.j==="b" || h.j==="v" ? h.j : null;
   if(id && !COTE){
@@ -133,6 +137,8 @@ function demarrerManette(){
   $(COTE==="b"?"mNomV":"mNomB").hidden = true;
   $(COTE==="b"?"mNomB":"mNomV").placeholder = "Ton prénom";
   neon(COTE);
+  try{ localStorage.setItem("jdn-manette", JSON.stringify({id:id, j:COTE})); }catch(e){}
+  try{ history.replaceState(null, "", location.pathname+"?m="+id+"&j="+COTE+"#manette="+id+"&j="+COTE); }catch(e){}
   room = SalonRT(id, "tel_"+COTE); SALLE = id;
   brancherManette();
   $("mAttTitre").textContent = "Recherche de la télé…";

@@ -53,7 +53,7 @@ function melange(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rnd(i+1),t=a
 function autre(s){return s==="b"?"v":"b"}
 function stats0(){return {perdu:0,fait:0,bois:0}}
 
-var estManette = location.hash.indexOf("#manette")===0;
+var estManette = location.hash.indexOf("#manette")===0 || /[?&]m=jdn/.test(location.search);
 /* Mode « banque seule » (…#banque) : pour écrire les gages depuis un téléphone sans prendre la place de la télé */
 var modeBanque = !estManette && /(^#|&)banque\b/.test(location.hash);
 

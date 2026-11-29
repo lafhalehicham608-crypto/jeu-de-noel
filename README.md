@@ -53,6 +53,8 @@ Code couleur partout : **bleu = Lui**, **violet = Elle**.
 
 Sur téléphone, les jeux d'action (Mini circuit, Duel de bolides, Grand Prix, Sumo, Duel de mages, La Traque) se jouent **à l'horizontale, à deux mains** : direction ou joystick sous le pouce gauche, boutons d'action sous le pouce droit. En vertical, la manette demande de tourner le téléphone (sur Android, bouton « Plein écran horizontal » ; « Rester en vertical » garde l'ancienne disposition).
 
+**Appli manette** : sur téléphone, le site s'installe sur l'écran d'accueil (Android : menu ⋮ → « Installer l'application » ; iPhone : Safari → Partager → « Sur l'écran d'accueil ») et s'ouvre en plein écran. L'appli retient la dernière télé et le dernier joueur. Le zoom (pincer, double appui) est bloqué sur la manette.
+
 Les touches clavier pour tester sans téléphone sont indiquées dans le code de chaque jeu (`js/jeux/…`).
 
 ### Les gages
@@ -100,7 +102,9 @@ js/jeux/classiques.js corde, dernière carte, circuit, chrono, réflexe, carte h
 js/jeux/bolides.js    Duel de bolides
 js/jeux/grandprix.js  Grand Prix de Noël
 js/jeux/sumo.js       Sumo sur la glace
-sorciere-*.webp       illustrations de la sorcière de la foudre
+sorciere-*.webp       illustrations de la sorcière (Duel de mages)
+manifest.webmanifest  fiche de l'appli installable (nom, icônes, plein écran)
+icone-*.png, apple-touch-icon.png  icônes de l'appli
 ```
 
 Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et partagent les mêmes variables globales : **l'ordre des balises `<script>` compte**.
@@ -113,7 +117,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=43` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=44` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

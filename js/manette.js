@@ -192,7 +192,7 @@ function rendreManette(e){
   /* La télé a une version plus récente : le téléphone se recharge tout seul (une fois par version) */
   if(e.v && e.v!==VERSION_SITE){
     var deja = null; try{ deja = sessionStorage.getItem("jdn-maj"); }catch(er){}
-    if(deja!==e.v){ try{ sessionStorage.setItem("jdn-maj", e.v); }catch(er){} location.replace(location.pathname+"?v="+e.v+location.hash); return; }
+    if(deja!==e.v){ try{ sessionStorage.setItem("jdn-maj", e.v); }catch(er){} location.replace(location.pathname+"?v="+e.v+(SALLE && COTE ? "&m="+SALLE+"&j="+COTE : "")+location.hash); return; }
   }
   var noms = e.noms||{b:"",v:""};
   $("mPadB").textContent = noms.b || "Bleu"; $("mPadV").textContent = noms.v || "Violet";
@@ -346,4 +346,40 @@ $("btnRetourTV").onclick = function(){ location.href = location.pathname; };
     el.requestFullscreen({navigationUI:"hide"}).then(function(){ return screen.orientation.lock("landscape"); }).catch(function(){});
   };
   if(v) v.onclick = function(){ document.body.classList.add("m-vertical-ok"); try{ sessionStorage.setItem("jdn-vertical","1"); }catch(e){} };
+})();
+
+/* ---------- Pas de zoom sur la manette ---------- */
+(function(){
+  if(!estManette) return;
+  document.documentElement.classList.add("tel");
+  /* iPhone : pincer pour zoomer */
+  ["gesturestart","gesturechange","gestureend"].forEach(function(t){ document.addEventListener(t, function(e){ e.preventDefault(); }, {passive:false}); });
+  /* pincer à deux doigts (Android et iPhone) */
+  document.addEventListener("touchmove", function(e){ if(e.touches.length>1 || (e.scale && e.scale!==1)) e.preventDefault(); }, {passive:false});
+  /* double appui rapide qui zoome */
+  var dernier = 0;
+  document.addEventListener("touchend", function(e){
+    var t = e.target, n = Date.now();
+    var bouton = t && t.closest && t.closest("button, input, textarea, a, .pad, .tq-joy");
+    if(n-dernier<350 && !bouton) e.preventDefault();
+    dernier = n;
+  }, {passive:false});
+  document.addEventListener("dblclick", function(e){ e.preventDefault(); }, {passive:false});
+  document.addEventListener("contextmenu", function(e){ if(!(e.target && e.target.tagName==="INPUT")) e.preventDefault(); });
+})();
+/* ---------- Installer la manette comme une appli ---------- */
+(function(){
+  if(!estManette) return;
+  var bloc = $("mInstaller"), btn = $("mInstBtn"), txt = $("mInstTxt"), invite = null;
+  var installee = (window.matchMedia && (matchMedia("(display-mode: fullscreen)").matches || matchMedia("(display-mode: standalone)").matches)) || navigator.standalone===true;
+  var ferme = false; try{ ferme = localStorage.getItem("jdn-install-ferme")==="1"; }catch(e){}
+  if(installee || ferme || !bloc) return;
+  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+  if(ios){ txt.textContent = "Bouton Partager ⬆︎ (en bas dans Safari, en haut dans Chrome), puis « Sur l'écran d'accueil ». Elle s'ouvrira en plein écran."; bloc.hidden = false; }
+  else txt.textContent = "Menu ⋮ du navigateur, puis « Installer l'application » ou « Ajouter à l'écran d'accueil ».";
+  window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); invite = e; btn.hidden = false; txt.textContent = "Elle s'ouvrira en plein écran, sans la barre du navigateur."; bloc.hidden = false; });
+  if(!ios) setTimeout(function(){ if(!invite) bloc.hidden = false; }, 4000);
+  btn.onclick = function(){ if(!invite) return; invite.prompt(); invite.userChoice.then(function(){ invite = null; bloc.hidden = true; }).catch(function(){}); };
+  $("mInstFermer").onclick = function(){ bloc.hidden = true; try{ localStorage.setItem("jdn-install-ferme","1"); }catch(e){} };
+  window.addEventListener("appinstalled", function(){ bloc.hidden = true; });
 })();

@@ -2,12 +2,19 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#06060d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icone-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Jeu de Noël">
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=44">
 </head>
 <body>
 
@@ -429,6 +436,11 @@
     <p class="eyebrow" id="mGageQui"></p>
     <div class="m-gage" id="mGageBtns"></div>
   </section>
+  <div id="mInstaller" hidden>
+    <p><b>Installe la manette</b><span id="mInstTxt">Elle s'ouvrira en plein écran, sans la barre du navigateur.</span></p>
+    <button class="plein" id="mInstBtn" hidden>Installer</button>
+    <button class="petit" id="mInstFermer" aria-label="Fermer">✕</button>
+  </div>
   <section class="screen" id="m-ok" hidden>
     <p class="eyebrow" id="mOkTitre"></p>
     <button class="plein m-gros" id="mOk">Continuer</button>
@@ -439,21 +451,21 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=43"></script>
-<script src="js/base.js?v=43"></script>
-<script src="js/tv.js?v=43"></script>
-<script src="js/jeux/quiz.js?v=43"></script>
-<script src="js/personnages.js?v=43"></script>
-<script src="js/jeux/qui-est-ce.js?v=43"></script>
-<script src="js/jeux/mages.js?v=43"></script>
-<script src="js/jeux/traque.js?v=43"></script>
-<script src="js/jeux/classiques.js?v=43"></script>
-<script src="js/jeux/bolides.js?v=43"></script>
-<script src="js/jeux/grandprix.js?v=43"></script>
-<script src="js/jeux/sumo.js?v=43"></script>
-<script src="js/gage.js?v=43"></script>
-<script src="js/labo.js?v=43"></script>
-<script src="js/manette.js?v=43"></script>
-<script src="js/demarrage.js?v=43"></script>
+<script src="config.js?v=44"></script>
+<script src="js/base.js?v=44"></script>
+<script src="js/tv.js?v=44"></script>
+<script src="js/jeux/quiz.js?v=44"></script>
+<script src="js/personnages.js?v=44"></script>
+<script src="js/jeux/qui-est-ce.js?v=44"></script>
+<script src="js/jeux/mages.js?v=44"></script>
+<script src="js/jeux/traque.js?v=44"></script>
+<script src="js/jeux/classiques.js?v=44"></script>
+<script src="js/jeux/bolides.js?v=44"></script>
+<script src="js/jeux/grandprix.js?v=44"></script>
+<script src="js/jeux/sumo.js?v=44"></script>
+<script src="js/gage.js?v=44"></script>
+<script src="js/labo.js?v=44"></script>
+<script src="js/manette.js?v=44"></script>
+<script src="js/demarrage.js?v=44"></script>
 </body>
 </html>

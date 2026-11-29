@@ -665,3 +665,19 @@ button.vp-pm{width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);padding:
   .mg-bas .tq-joy{width:min(72vh,34vw);grid-column:1}
   .mg-boutons{grid-column:3;height:min(80vh,40vw);aspect-ratio:1/1}
 }
+
+/* ---------- Téléphone : pas de zoom ni de sélection ---------- */
+html.tel{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html.tel body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+html.tel .manette, html.tel .manette *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html.tel .manette input, html.tel .manette textarea{-webkit-user-select:text;user-select:text;font-size:max(16px,1em)}
+html.tel button{touch-action:manipulation}
+/* Invitation à installer la manette */
+#mInstaller{position:fixed;z-index:25;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:10px;padding:12px 12px 12px 16px;border-radius:18px;border:1px solid var(--line);background:var(--bg2);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#mInstaller[hidden]{display:none}
+#mInstaller p{margin:0;flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--mute)}
+#mInstaller p b{color:var(--fg);font-size:15px}
+#mInstaller .plein{font-size:14px;padding:.5em 1em}
+#mInstaller .petit{font-size:14px;padding:.3em .6em;border-color:var(--line);color:var(--mute)}
+body.m-action #mInstaller{display:none}
