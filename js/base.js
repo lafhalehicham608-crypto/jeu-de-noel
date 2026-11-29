@@ -38,6 +38,7 @@ var JEUX = [
   {id:"corde",   type:"Force",   nom:"Tir à la corde"},
   {id:"duel",    type:"Combat",  nom:"Duel de bolides"},
   {id:"gp",      type:"Course",  nom:"Grand Prix de Noël"},
+  {id:"sumo",    type:"Combat",  nom:"Sumo sur la glace"},
   {id:"quiz",    type:"Culture", nom:"Quiz culture G"},
   {id:"qui",     type:"Déduction", nom:"Qui est-ce ?"},
   {id:"mages",   type:"Combat", nom:"Duel de mages"},

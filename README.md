@@ -45,6 +45,7 @@ Code couleur partout : **bleu = Lui**, **violet = Elle**.
 | Tir à la corde | Taper le plus vite possible. |
 | Duel de bolides | Combat de voitures vue de dessus, 100 PV chacun, 90 s. Les voitures dérivent ; nitro (tenir), missiles à tête légèrement chercheuse, chocs qui font mal à celle qui se fait percuter, barils explosifs, plaques de boost, bonus (réparation, triple tir, nitro plein). Au temps : le plus de PV gagne. |
 | Grand Prix de Noël | Course en fausse 3D, écran partagé (Lui en haut, Elle en bas), route de nuit enneigée, 3 tours. La voiture accélère seule : on tourne, on évite le trafic et le décor (sortir de la route ralentit). Nitro à tenir, aspiration derrière l'autre pour la remplir, plaques de boost. Petit coup de pouce au joueur très en retard. |
+| Sumo sur la glace | Vue de dessus, deux sumos sur un lac gelé. Joystick pour glisser, CHARGE à tenir puis lâcher pour foncer : plus c'est chargé, plus l'autre part loin. La glace se fissure puis casse depuis le bord, de plus en plus vite. Tomber à l'eau = manche perdue ; 3 manches gagnantes. |
 | Quiz culture G | 4 choix, premier à 2 bonnes réponses, jamais deux fois la même question. |
 | Qui est-ce ? | 16 personnages ; thèmes imposés ou questions à deux ; accuser faux = éliminé. Le téléphone montre la fiche de son personnage, la grille d'élimination est cachée derrière un bouton. |
 | Duel de mages | Combat de profil, 2 rounds gagnants, élément tiré au hasard (feu, glace, foudre) avec effets et ultimes. La Foudre utilise des illustrations (`sorciere-*.webp`). |
@@ -96,6 +97,7 @@ js/jeux/traque.js     La Traque
 js/jeux/classiques.js corde, dernière carte, circuit, chrono, réflexe, carte haute
 js/jeux/bolides.js    Duel de bolides
 js/jeux/grandprix.js  Grand Prix de Noël
+js/jeux/sumo.js       Sumo sur la glace
 sorciere-*.webp       illustrations de la sorcière de la foudre
 ```
 
@@ -109,7 +111,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=40` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=41` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

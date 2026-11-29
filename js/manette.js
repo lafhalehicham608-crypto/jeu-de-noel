@@ -125,7 +125,7 @@ function brancherTV(){
 var M = {ecran:null};
 var COTE = null;  /* "b" (Lui) ou "v" (Elle) pour ce téléphone */
 var SALLE = null; /* identifiant du salon temps réel */
-var MV = ["m-attente","m-noms","m-pads","m-course","m-duel","m-gp","m-mages","m-traque","m-uno","m-quiz","m-qui","m-libre","m-gage","m-ok"];
+var MV = ["m-attente","m-noms","m-pads","m-course","m-duel","m-gp","m-sumo","m-mages","m-traque","m-uno","m-quiz","m-qui","m-libre","m-gage","m-ok"];
 function rendreUnoManette(u, noms){
   mMontrer("m-uno");
   var box = $("mUnoCorps"); box.innerHTML = "";
@@ -200,8 +200,8 @@ function rendreManette(e){
   $("mPadB").textContent = noms.b || "Bleu"; $("mPadV").textContent = noms.v || "Violet";
   neon(COTE);
   $("mCrB").textContent = noms.b || "Bleu"; $("mCrV").textContent = noms.v || "Violet";
-  if(M.ecran==="traque" && e.ecran!=="traque") envoyerJoy(0, 0, true);
-  if((M.ecran==="course" || M.ecran==="duel" || M.ecran==="gp" || M.ecran==="mages") && e.ecran!==M.ecran){ tenu = {b:{}, v:{}}; envoyerDir(); }
+  if((M.ecran==="traque" || M.ecran==="sumo") && e.ecran!==M.ecran) envoyerJoy(0, 0, true);
+  if((M.ecran==="course" || M.ecran==="duel" || M.ecran==="gp" || M.ecran==="sumo" || M.ecran==="mages") && e.ecran!==M.ecran){ tenu = {b:{}, v:{}}; envoyerDir(); }
   if(e.ecran==="quiz" && e.quiz){
     mMontrer("m-quiz");
     var z = e.quiz, moi = z.rep ? z.rep[COTE] : null, cleQ = z.n+"|"+z.phase+"|"+moi;
@@ -237,6 +237,8 @@ function rendreManette(e){
     mMontrer("m-duel");
   } else if(e.ecran==="gp"){
     mMontrer("m-gp");
+  } else if(e.ecran==="sumo"){
+    mMontrer("m-sumo");
   } else if(e.ecran==="course"){
     mMontrer("m-course");
   } else if(e.ecran==="uno" && e.uno){
@@ -294,7 +296,7 @@ function rendreManette(e){
     $("mOk").textContent = e.ecran==="accueil" ? "Jouer" : e.ecran==="modes" ? "Mode classique" : e.ecran==="intro" ? "Lancer la partie" : "Continuer";
   }
   $("mQuitter").hidden = e.ecran==="accueil";
-  $("mPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","quiz","qui","mages","traque"].indexOf(e.ecran)<0;
+  $("mPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","quiz","qui","mages","traque"].indexOf(e.ecran)<0;
   M.ecran = e.ecran;
 }
 function brancherManette(){
