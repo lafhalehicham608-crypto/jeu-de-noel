@@ -8,7 +8,7 @@ var LB_JEUX_INFO = {
   reflexe:"Taper dès que l'écran s'allume", carte:"La carte la plus basse perd", chrono:"Taper au plus près de la cible",
   course:"Course vue de dessus, 2 tours", uno:"Main privée sur le téléphone", corde:"Taper le plus vite possible",
   duel:"Voitures, nitro et missiles", gp:"Course en 3D, écran partagé, 3 tours", sumo:"Pousser l'autre à l'eau, 3 manches", quiz:"Premier à 2 bonnes réponses", qui:"16 personnages, fiches sur les téléphones",
-  mages:"Combat de profil, 2 rounds", traque:"Kendrick chasse Emilia"
+  mages:"Plateformes, pourcentages, 3 vies", traque:"Kendrick chasse Emilia"
 };
 /* Gages de test : textes neutres, chacun montre une option */
 var LB_GAGES = [

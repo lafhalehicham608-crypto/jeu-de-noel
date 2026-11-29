@@ -265,24 +265,23 @@ thead td{font-weight:600}
 /* Duel de mages */
 #mages{padding:0}
 #cvMages{width:100%;height:100%;display:block}
-#m-mages{position:fixed;inset:0;box-sizing:border-box;width:100%;grid-template-columns:minmax(0,1fr);display:grid;grid-template-rows:auto 1fr 1.15fr 1fr;gap:10px;padding:max(52px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}
+#m-mages{position:fixed;inset:0;box-sizing:border-box;display:grid;grid-template-rows:auto 1fr;gap:12px;padding:max(52px,env(safe-area-inset-top,0px)) 12px max(12px,env(safe-area-inset-bottom,0px))}
 .mg-haut{display:flex;flex-direction:column;gap:6px}
-/* Lignes : sauter / parer en haut, gauche / droite au milieu, sort / ultime en bas */
-.mg-ligne{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;min-height:0}
 .mg-info{margin:0;font-weight:700;font-size:15px;text-align:center}
 .mg-barre{height:14px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
 .mg-barre i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#46dc8c,#a6f0c6);transition:width .2s}
 .mg-barre.en{height:8px} .mg-barre.en i{width:0}
-.mg-btn{border-radius:22px;border:3px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);font:800 30px var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;touch-action:none;user-select:none;-webkit-user-select:none}
-.mg-btn small{font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
-.mg-btn.sort{font-size:34px}
-.mg-btn.ulti{font-size:18px}
-.mg-btn.ulti:disabled{opacity:.35}
-.mg-btn.appui{filter:brightness(1.8);transform:scale(.97)}
-.mg-fleches .pad:not([hidden]){display:flex}
-.mg-fleches .pad[hidden]{display:none}
-.mg-fleches .pad{border-radius:22px;touch-action:none}
-.mg-fleches .pad span{font-size:52px}
+.mg-bas{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.mg-bas .tq-joy{max-width:none}
+.mg-boutons{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:1/1}
+.mg-btn{border-radius:50%;border:3px solid var(--line);background:rgba(255,255,255,.05);color:var(--fg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;touch-action:none;user-select:none;-webkit-user-select:none;min-width:0;padding:0;font-family:var(--text)}
+.mg-btn b{font-size:24px;font-weight:900;line-height:1}
+.mg-btn small{font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.mg-sort{border-color:#ffd24a;background:rgba(255,210,74,.1)} .mg-sort b{font-size:20px}
+.mg-saut{border-color:#5ad8ff;background:rgba(90,216,255,.08)}
+.mg-dash{border-color:#ff7af2;background:rgba(255,122,242,.08)} .mg-dash b{font-size:34px}
+.mg-ulti b{font-size:12px;text-align:center} .mg-ulti:disabled{opacity:.35}
+.mg-btn.appui{filter:brightness(1.8);transform:scale(.95)!important}
 /* Tir à la corde */
 .arene{position:relative;width:min(92vw,1100px);height:clamp(90px,17vh,170px)}
 .arene .zone{position:absolute;top:0;bottom:0;width:18%;border-radius:18px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);
@@ -658,14 +657,11 @@ button.vp-pm{width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);padding:
   .tq-pouvoirs{grid-column:3;gap:6px}
   .tq-btn{min-height:0;height:calc((100vh - 70px)/3);padding:4px;flex-direction:row;gap:8px}
   .tq-btn .tq-ic{font-size:24px}
-  /* Mages : ◀ ▶ à gauche · 4 boutons d'action à droite */
-  #m-mages{grid-template-columns:minmax(0,1fr) minmax(0,0.5fr) minmax(0,1fr);grid-template-rows:auto 1fr 1fr;
-    grid-template-areas:"haut haut haut" "fl . a1" "fl . a3";gap:8px;padding:36px max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
-  #m-mages > .mg-haut{grid-area:haut;width:40vw;justify-self:center}
-  #m-mages > :nth-child(2){grid-area:a1}
-  #m-mages > .mg-fleches{grid-area:fl}
-  #m-mages > :nth-child(4){grid-area:a3}
-  #m-mages .mg-btn.sort{order:2}
-  .mg-btn{font-size:24px} .mg-btn.sort{font-size:26px} .mg-btn small{font-size:10px}
-  .mg-fleches .pad span{font-size:44px}
+  /* Mages : joystick à gauche · 4 boutons ronds à droite */
+  #m-mages{grid-template-rows:1fr;padding:38px max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+  #m-mages .mg-haut{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:34vw}
+  #m-mages .mg-info{font-size:13px}
+  .mg-bas{grid-template-columns:auto 1fr auto;align-items:center;height:100%}
+  .mg-bas .tq-joy{width:min(72vh,34vw);grid-column:1}
+  .mg-boutons{grid-column:3;height:min(80vh,40vw);aspect-ratio:1/1}
 }

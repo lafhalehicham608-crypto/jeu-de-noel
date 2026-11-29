@@ -48,7 +48,7 @@ Code couleur partout : **bleu = Lui**, **violet = Elle**.
 | Sumo sur la glace | Vue de dessus, deux sumos sur un lac gelé. Joystick pour glisser, CHARGE à tenir puis lâcher pour foncer : plus c'est chargé, plus l'autre part loin. La glace se fissure puis casse depuis le bord, de plus en plus vite. Tomber à l'eau = manche perdue ; 3 manches gagnantes. |
 | Quiz culture G | 4 choix, premier à 2 bonnes réponses, jamais deux fois la même question. |
 | Qui est-ce ? | 16 personnages ; thèmes imposés ou questions à deux ; accuser faux = éliminé. Le téléphone montre la fiche de son personnage, la grille d'élimination est cachée derrière un bouton. |
-| Duel de mages | Combat de profil, 2 rounds gagnants, élément tiré au hasard (feu, glace, foudre) avec effets et ultimes. La Foudre utilise des illustrations (`sorciere-*.webp`). |
+| Duel de mages | Combat de plateformes vu de côté, façon « Smash » : chaque coup fait monter le pourcentage de l'autre, plus il est haut plus il vole loin ; sortir l'autre de l'écran lui prend une vie (3 vies). Joystick pour bouger et viser, SORT (taper = tir rapide, tenir = boule chargée), DASH (traverse et frappe, sert aussi à revenir), double saut, ULTIME de l'élément tiré au hasard (feu : pluie de météores, glace : blizzard qui gèle, foudre : tempête d'éclairs). Caméra qui suit et zoome. Elle est la sorcière illustrée (`sorciere-*.webp`), Lui un mage dessiné. |
 | La Traque | Vue de dessus : Kendrick (Lui) chasse Emilia (Elle) dans un cimetière. Pouvoirs, barils d'eau bénite, gargouilles, cryptes, ronces, fioles. Joystick sur le téléphone. |
 
 Sur téléphone, les jeux d'action (Mini circuit, Duel de bolides, Grand Prix, Sumo, Duel de mages, La Traque) se jouent **à l'horizontale, à deux mains** : direction ou joystick sous le pouce gauche, boutons d'action sous le pouce droit. En vertical, la manette demande de tourner le téléphone (sur Android, bouton « Plein écran horizontal » ; « Rester en vertical » garde l'ancienne disposition).
@@ -113,7 +113,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=42` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=43` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

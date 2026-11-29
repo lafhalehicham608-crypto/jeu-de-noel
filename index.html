@@ -7,7 +7,7 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=42">
+<link rel="stylesheet" href="style.css?v=43">
 </head>
 <body>
 
@@ -354,22 +354,16 @@
   <section id="m-mages" hidden>
     <div class="mg-haut">
       <p class="mg-info" id="mMgInfo"></p>
-      <div class="mg-barre"><i id="mMgPv"></i></div>
       <div class="mg-barre en"><i id="mMgEn"></i></div>
     </div>
-    <div class="mg-ligne">
-      <button class="mg-btn" data-a="saut"><small>sauter</small>▲</button>
-      <button class="mg-btn" data-a="bouclier"><small>parer</small>🛡</button>
-    </div>
-    <div class="mg-ligne mg-fleches">
-      <button class="pad pad4 b" data-side="b" data-d="-1"><span>◀</span></button>
-      <button class="pad pad4 b" data-side="b" data-d="1"><span>▶</span></button>
-      <button class="pad pad4 v" data-side="v" data-d="-1"><span>◀</span></button>
-      <button class="pad pad4 v" data-side="v" data-d="1"><span>▶</span></button>
-    </div>
-    <div class="mg-ligne">
-      <button class="mg-btn sort" id="mMgSort" data-a="sort"><small>Feu</small>SORT</button>
-      <button class="mg-btn ulti" id="mMgUlti" data-a="ulti" disabled>Ultime</button>
+    <div class="mg-bas">
+      <div class="tq-joy" id="mMgJoy"><div class="tq-bouton" id="mMgBouton"></div></div>
+      <div class="mg-boutons">
+        <button class="mg-btn mg-dash" data-a="dash"><small>dash</small><b>»</b></button>
+        <button class="mg-btn mg-ulti" id="mMgUlti" data-a="ulti" disabled><small>ultime</small><b>Ultime</b></button>
+        <button class="mg-btn mg-saut" data-a="saut"><small>sauter</small><b>▲</b></button>
+        <button class="mg-btn mg-sort" id="mMgSort" data-a="sort"><small>taper · tenir</small><b>SORT</b></button>
+      </div>
     </div>
   </section>
   <section id="m-duel" hidden>
@@ -445,21 +439,21 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=42"></script>
-<script src="js/base.js?v=42"></script>
-<script src="js/tv.js?v=42"></script>
-<script src="js/jeux/quiz.js?v=42"></script>
-<script src="js/personnages.js?v=42"></script>
-<script src="js/jeux/qui-est-ce.js?v=42"></script>
-<script src="js/jeux/mages.js?v=42"></script>
-<script src="js/jeux/traque.js?v=42"></script>
-<script src="js/jeux/classiques.js?v=42"></script>
-<script src="js/jeux/bolides.js?v=42"></script>
-<script src="js/jeux/grandprix.js?v=42"></script>
-<script src="js/jeux/sumo.js?v=42"></script>
-<script src="js/gage.js?v=42"></script>
-<script src="js/labo.js?v=42"></script>
-<script src="js/manette.js?v=42"></script>
-<script src="js/demarrage.js?v=42"></script>
+<script src="config.js?v=43"></script>
+<script src="js/base.js?v=43"></script>
+<script src="js/tv.js?v=43"></script>
+<script src="js/jeux/quiz.js?v=43"></script>
+<script src="js/personnages.js?v=43"></script>
+<script src="js/jeux/qui-est-ce.js?v=43"></script>
+<script src="js/jeux/mages.js?v=43"></script>
+<script src="js/jeux/traque.js?v=43"></script>
+<script src="js/jeux/classiques.js?v=43"></script>
+<script src="js/jeux/bolides.js?v=43"></script>
+<script src="js/jeux/grandprix.js?v=43"></script>
+<script src="js/jeux/sumo.js?v=43"></script>
+<script src="js/gage.js?v=43"></script>
+<script src="js/labo.js?v=43"></script>
+<script src="js/manette.js?v=43"></script>
+<script src="js/demarrage.js?v=43"></script>
 </body>
 </html>

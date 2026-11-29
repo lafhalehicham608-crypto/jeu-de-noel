@@ -66,11 +66,7 @@ function etat(){
           elim:{b:Object.keys(U.elim.b).map(Number), v:Object.keys(U.elim.v).map(Number)}, joker:U.joker, tour:U.tour, type:U.type, n:U.n,
           phase:U.phase, rep:{b:U.rep.b||"", v:U.rep.v||""}, theme:U.theme||null, question:U.question||null, acc:U.acc||null};
   }
-  var mg = null;
-  if(S.ecran==="mages" && U && U.id==="mages"){
-    var ms = function(c){ return {el:c.el, pv:Math.round(c.pv), en:Math.round(c.en)}; };
-    mg = {round:U.round, wins:U.wins, m:{b:ms(U.m.b), v:ms(U.m.v)}, coups:U.coups, phase:U.phase};
-  }
+  var mg = (S.ecran==="mages" && U && U.id==="mages") ? mgResume() : null;
   var tq = null;
   if(S.ecran==="traque" && U && U.id==="traque") tq = {manche:U.manche, wins:U.wins, pret:tqEtatPouvoirs(), proche:!!U.proche, phase:U.phase};
   return {traque:tq, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, noms:S.noms, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, oblig:S.ecran==="gage" && !!S.oblig};
@@ -202,7 +198,7 @@ function rendreManette(e){
   $("mPadB").textContent = noms.b || "Bleu"; $("mPadV").textContent = noms.v || "Violet";
   neon(COTE);
   $("mCrB").textContent = noms.b || "Bleu"; $("mCrV").textContent = noms.v || "Violet";
-  if((M.ecran==="traque" || M.ecran==="sumo") && e.ecran!==M.ecran) envoyerJoy(0, 0, true);
+  if((M.ecran==="traque" || M.ecran==="sumo" || M.ecran==="mages") && e.ecran!==M.ecran) envoyerJoy(0, 0, true);
   if((M.ecran==="course" || M.ecran==="duel" || M.ecran==="gp" || M.ecran==="sumo" || M.ecran==="mages") && e.ecran!==M.ecran){ tenu = {b:{}, v:{}}; envoyerDir(); }
   if(e.ecran==="quiz" && e.quiz){
     mMontrer("m-quiz");
