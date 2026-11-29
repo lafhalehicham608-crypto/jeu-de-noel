@@ -51,6 +51,8 @@ Code couleur partout : **bleu = Lui**, **violet = Elle**.
 | Duel de mages | Combat de profil, 2 rounds gagnants, élément tiré au hasard (feu, glace, foudre) avec effets et ultimes. La Foudre utilise des illustrations (`sorciere-*.webp`). |
 | La Traque | Vue de dessus : Kendrick (Lui) chasse Emilia (Elle) dans un cimetière. Pouvoirs, barils d'eau bénite, gargouilles, cryptes, ronces, fioles. Joystick sur le téléphone. |
 
+Sur téléphone, les jeux d'action (Mini circuit, Duel de bolides, Grand Prix, Sumo, Duel de mages, La Traque) se jouent **à l'horizontale, à deux mains** : direction ou joystick sous le pouce gauche, boutons d'action sous le pouce droit. En vertical, la manette demande de tourner le téléphone (sur Android, bouton « Plein écran horizontal » ; « Rester en vertical » garde l'ancienne disposition).
+
 Les touches clavier pour tester sans téléphone sont indiquées dans le code de chaque jeu (`js/jeux/…`).
 
 ### Les gages
@@ -111,7 +113,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=41` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=42` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

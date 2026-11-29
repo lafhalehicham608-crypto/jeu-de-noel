@@ -171,8 +171,10 @@ Array.prototype.forEach.call(document.querySelectorAll(".pad4"), function(p){
     p.addEventListener(ev, function(){ if(tenu[s][d]){ tenu[s][d] = false; p.classList.remove("appui"); envoyerDir(); } });
   });
 });
+var M_ACTION = ["m-course","m-duel","m-gp","m-sumo","m-mages","m-traque"];
 function mMontrer(id){
   MV.forEach(function(v){$(v).hidden = v!==id});
+  document.body.classList.toggle("m-action", M_ACTION.indexOf(id)>=0);
   var a = $("mAvatar");
   if(a){ if(["m-attente","m-ok","m-noms"].indexOf(id)>=0){ var sec = $(id); if(a.parentNode!==sec) sec.insertBefore(a, sec.firstChild); a.hidden = false; } else a.hidden = true; }
 }
@@ -337,3 +339,15 @@ $("mQuitter").onclick = function(){
   mqT=setTimeout(function(){ b.classList.remove("confirme"); b.textContent="Arrêter le jeu"; },3000);
 };
 $("btnRetourTV").onclick = function(){ location.href = location.pathname; };
+
+/* ---------- Manette horizontale : invitation à tourner le téléphone ---------- */
+(function(){
+  var b = $("mtPleinEcran"), v = $("mtVertical"), el = document.documentElement;
+  try{ if(sessionStorage.getItem("jdn-vertical")==="1") document.body.classList.add("m-vertical-ok"); }catch(e){}
+  /* Android : plein écran puis verrouillage en paysage. iPhone : pas possible, on demande de tourner. */
+  if(b && el.requestFullscreen && screen.orientation && screen.orientation.lock) b.hidden = false;
+  if(b) b.onclick = function(){
+    el.requestFullscreen({navigationUI:"hide"}).then(function(){ return screen.orientation.lock("landscape"); }).catch(function(){});
+  };
+  if(v) v.onclick = function(){ document.body.classList.add("m-vertical-ok"); try{ sessionStorage.setItem("jdn-vertical","1"); }catch(e){} };
+})();

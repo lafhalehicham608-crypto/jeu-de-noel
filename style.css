@@ -615,3 +615,57 @@ button.vp-pm{width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);padding:
 .su-bas{display:grid;grid-template-columns:1.2fr 1fr;gap:14px;align-items:end}
 .su-charge{min-height:46vh;border-radius:26px;touch-action:none;min-width:0;box-shadow:inset 0 0 0 3px #ffd24a,inset 0 0 50px rgba(255,210,74,.25)}
 .su-charge span{font-size:26px;letter-spacing:.12em;color:#ffe08a}
+
+/* ---------- Manette horizontale (jeux d'action) ---------- */
+#mTourner{display:none}
+@media (orientation:portrait){
+  body.m-action:not(.m-vertical-ok) #mTourner{display:flex;position:fixed;inset:0;z-index:30;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+    padding:24px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px));background:var(--bg);text-align:center}
+}
+.mt-tel{width:64px;height:110px;border:4px solid var(--fg);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;animation:mtTourne 2.2s ease-in-out infinite}
+@keyframes mtTourne{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+@media (prefers-reduced-motion:reduce){.mt-tel{animation:none;transform:rotate(-90deg)}}
+.mt-titre{margin:8px 0 0;font-size:24px;font-weight:800}
+.mt-sub{margin:0;color:var(--mute);max-width:30ch}
+#mTourner .petit{margin-top:6px;font-size:13px;color:var(--mute);border-color:var(--line)}
+
+@media (orientation:landscape) and (max-height:600px){
+  /* boutons du haut : plus discrets */
+  #mQuitter,#mPasser{font-size:11px;padding:.35em .9em;top:max(6px,env(safe-area-inset-top,0px))}
+  /* Mini circuit : pouce gauche ◀, pouce droit ▶ */
+  #m-course .pads4{padding:40px max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px));gap:28vw}
+  #m-course .pad{border-radius:24px}
+  /* Bolides : ◀ ▶ à gauche · NITRO + FEU à droite */
+  .pads-duel{grid-template-columns:1fr 1fr 0.35fr 1fr 1.15fr;grid-template-rows:1fr;grid-template-areas:"g d . n f";gap:8px;
+    padding:40px max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+  .pads-duel .bl-f span{font-size:30px}
+  /* Grand Prix : ◀ ▶ à gauche · NITRO à droite */
+  .pads-gp{grid-template-columns:1fr 1fr 0.5fr 1.4fr;grid-template-rows:1fr;grid-template-areas:"g d . n";gap:8px;
+    padding:40px max(10px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+  /* Sumo : joystick à gauche · CHARGE à droite */
+  #m-sumo{grid-template-rows:1fr;grid-template-columns:minmax(0,1fr);padding:38px max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+  #m-sumo .su-info{position:absolute;left:50%;top:44px;transform:translateX(-50%);width:34vw;font-size:15px}
+  #m-sumo .su-info small{font-size:11px}
+  .su-bas{grid-template-columns:auto 1fr auto;align-items:center;height:100%}
+  .su-bas .tq-joy{width:min(72vh,36vw);max-width:none;grid-column:1}
+  .su-charge{grid-column:3;width:min(66vh,30vw);min-height:0;aspect-ratio:1/1;border-radius:50%}
+  /* Traque : joystick à gauche · pouvoirs à droite */
+  #m-traque{grid-template-rows:1fr;padding:38px max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+  #m-traque .tq-haut{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:36vw}
+  #m-traque .tq-role{font-size:15px} #m-traque .mg-info{font-size:12px}
+  .tq-bas{grid-template-columns:auto 1fr min(34vw,260px);align-items:center;height:100%;padding:0}
+  .tq-bas .tq-joy{width:min(72vh,36vw);max-width:none;grid-column:1}
+  .tq-pouvoirs{grid-column:3;gap:6px}
+  .tq-btn{min-height:0;height:calc((100vh - 70px)/3);padding:4px;flex-direction:row;gap:8px}
+  .tq-btn .tq-ic{font-size:24px}
+  /* Mages : ◀ ▶ à gauche · 4 boutons d'action à droite */
+  #m-mages{grid-template-columns:minmax(0,1fr) minmax(0,0.5fr) minmax(0,1fr);grid-template-rows:auto 1fr 1fr;
+    grid-template-areas:"haut haut haut" "fl . a1" "fl . a3";gap:8px;padding:36px max(12px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+  #m-mages > .mg-haut{grid-area:haut;width:40vw;justify-self:center}
+  #m-mages > :nth-child(2){grid-area:a1}
+  #m-mages > .mg-fleches{grid-area:fl}
+  #m-mages > :nth-child(4){grid-area:a3}
+  #m-mages .mg-btn.sort{order:2}
+  .mg-btn{font-size:24px} .mg-btn.sort{font-size:26px} .mg-btn small{font-size:10px}
+  .mg-fleches .pad span{font-size:44px}
+}
