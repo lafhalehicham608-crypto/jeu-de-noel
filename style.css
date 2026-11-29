@@ -147,12 +147,44 @@ button.petit{font-size:clamp(13px,1.3vw,18px);padding:.55em 1.3em;border-color:v
 /* Carte haute */
 .duo{display:flex;gap:clamp(24px,8vw,140px);justify-content:center;flex-wrap:wrap}
 .pc{display:flex;flex-direction:column;align-items:center;gap:14px}
-.carte{--c:var(--bleu);width:clamp(110px,15vw,220px);aspect-ratio:5/7;max-width:100%;border-radius:16px;border:2px solid var(--c);
-  display:flex;align-items:center;justify-content:center;font-size:clamp(44px,7vw,110px);font-weight:800;color:var(--c);
-  background:repeating-linear-gradient(45deg,var(--bg2) 0 10px,var(--bg) 10px 20px);box-shadow:0 0 14px color-mix(in srgb,var(--c) 60%,transparent)}
+.carte{--c:var(--bleu);width:clamp(150px,17vw,290px);aspect-ratio:5/7;max-width:42vw;perspective:1400px;position:relative}
 .carte.v{--c:var(--violet)}
-.carte.face{background:var(--fg);color:var(--bg);animation:flip .35s ease-out}
-@keyframes flip{0%{transform:rotateY(90deg)}100%{transform:none}}
+.ch-in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.25,1.15)}
+.carte.retournee .ch-in{transform:rotateY(180deg)}
+.carte.distribuee{animation:chDistrib .55s cubic-bezier(.2,.8,.3,1) both}
+#cV.distribuee{animation-delay:.12s}
+@keyframes chDistrib{0%{transform:translateY(-60vh) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+.ch-dos,.ch-recto{position:absolute;inset:0;border-radius:6%/4.3%;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
+  box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 2px var(--c),0 0 26px color-mix(in srgb,var(--c) 55%,transparent)}
+.ch-recto{transform:rotateY(180deg)}
+/* dos : rouge de Noël, cadre doré, losanges et flocon */
+.ch-dos{background:#fbf3dd;padding:5.5%}
+.ch-motif{width:100%;height:100%;border-radius:4%;border:2px solid #d9a43b;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.18),transparent 35%),
+    repeating-linear-gradient(45deg,rgba(217,164,59,.55) 0 2px,transparent 2px 14px),repeating-linear-gradient(-45deg,rgba(217,164,59,.55) 0 2px,transparent 2px 14px),#a3122e}
+.ch-motif span{font-size:clamp(34px,4.5vw,70px);color:#fbf3dd;width:44%;aspect-ratio:1;border-radius:50%;background:#a3122e;border:3px solid #d9a43b;display:flex;align-items:center;justify-content:center;line-height:1;box-shadow:0 0 0 6px #a3122e}
+/* recto */
+.ch-face{position:absolute;inset:0;background:linear-gradient(160deg,#fffdf6,#f4ecd6);color:#1b1b22;font-family:"Playfair Display",Georgia,serif;container-type:inline-size}
+.ch-face.rouge{color:#c8102e}
+.ch-coin{position:absolute;top:4%;left:6%;display:flex;flex-direction:column;align-items:center;line-height:.95;z-index:1}
+.ch-coin.bas{top:auto;left:auto;bottom:4%;right:6%;transform:rotate(180deg)}
+.ch-v{font-weight:800;font-size:15cqw;letter-spacing:-.04em}
+.ch-s{font-size:12cqw;font-family:Georgia,"Times New Roman",serif}
+.ch-pips{position:absolute;inset:8% 16%}
+.ch-pip{position:absolute;transform:translate(-50%,-50%);font-size:19cqw;line-height:1;font-family:Georgia,"Times New Roman",serif}
+.ch-pip.bas{transform:translate(-50%,-50%) rotate(180deg)}
+.ch-as{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:Georgia,"Times New Roman",serif}
+.ch-as span{font-size:52cqw;line-height:1}
+.grand-as .ch-as span{font-size:66cqw;filter:drop-shadow(0 0 0 #d9a43b) drop-shadow(0 2px 0 rgba(0,0,0,.15))}
+.ch-figure{position:absolute;inset:15% 17%}
+.ch-fig{width:100%;height:100%;display:block}
+/* résultat */
+.carte.gagne .ch-in{transform:rotateY(180deg) translateZ(30px);transition:transform .4s}
+.carte.gagne{animation:chGagne .9s ease-in-out infinite alternate}
+@keyframes chGagne{to{filter:drop-shadow(0 0 24px #ffd24a)}}
+.carte.perd{filter:grayscale(.5) brightness(.6);transition:filter .5s}
+@media (prefers-reduced-motion:reduce){.ch-in{transition:none}.carte.distribuee{animation:none}}
+
 .pc .nom{font-weight:600;font-size:clamp(14px,1.6vw,24px)}
 
 /* Gage */

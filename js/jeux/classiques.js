@@ -418,9 +418,75 @@ function carteHaute(){
   montrer("carte");
   resetCartes();
 }
+/* ---------- Une vraie carte à jouer ---------- */
+var CH_COUL = [{s:"♠", r:false, n:"pique"}, {s:"♥", r:true, n:"cœur"}, {s:"♦", r:true, n:"carreau"}, {s:"♣", r:false, n:"trèfle"}];
+/* positions des symboles : [colonne 0..2, rangée 1..7] comme sur un vrai jeu */
+var CH_PIPS = {
+  2:[[1,1],[1,7]], 3:[[1,1],[1,4],[1,7]], 4:[[0,1],[2,1],[0,7],[2,7]], 5:[[0,1],[2,1],[1,4],[0,7],[2,7]],
+  6:[[0,1],[2,1],[0,4],[2,4],[0,7],[2,7]], 7:[[0,1],[2,1],[1,2.5],[0,4],[2,4],[0,7],[2,7]],
+  8:[[0,1],[2,1],[1,2.5],[0,4],[2,4],[1,5.5],[0,7],[2,7]],
+  9:[[0,1],[2,1],[0,3],[2,3],[1,4],[0,5],[2,5],[0,7],[2,7]],
+  10:[[0,1],[2,1],[1,2],[0,3],[2,3],[0,5],[2,5],[1,6],[0,7],[2,7]]
+};
+function chSym(c){ return c.s+"\uFE0E"; }
+function chFigure(v, c){
+  /* portrait en miroir (haut / bas) comme les figures d'un vrai jeu */
+  var coul = c.r ? "#c8102e" : "#1b1b22", or = "#d9a43b", peau = "#f3d2b3";
+  var cheveux = v===12 ? "#7a3b12" : v===13 ? "#e8e2d4" : "#3b2414";
+  var chapeau = v===13
+    ? '<path d="M28 30 L32 14 L40 24 L50 10 L60 24 L68 14 L72 30 Z" fill="'+or+'" stroke="#7a5a12" stroke-width="1.2"/><circle cx="50" cy="12" r="3" fill="'+coul+'"/>'
+    : v===12
+    ? '<path d="M32 30 Q50 6 68 30 Z" fill="'+or+'" stroke="#7a5a12" stroke-width="1.2"/><circle cx="40" cy="22" r="2.4" fill="'+coul+'"/><circle cx="50" cy="18" r="2.4" fill="'+coul+'"/><circle cx="60" cy="22" r="2.4" fill="'+coul+'"/>'
+    : '<path d="M30 30 Q34 16 50 16 Q66 16 70 30 Z" fill="'+coul+'"/><path d="M62 18 Q78 6 74 26" fill="none" stroke="'+or+'" stroke-width="3"/>';
+  var barbe = v===13 ? '<path d="M38 50 Q50 66 62 50 Q56 56 50 56 Q44 56 38 50 Z" fill="'+cheveux+'"/>' : '';
+  var moitie = '<g>'+
+    '<path d="M14 96 Q16 70 34 64 L66 64 Q84 70 86 96 Z" fill="'+coul+'"/>'+
+    '<path d="M34 64 L50 82 L66 64" fill="none" stroke="'+or+'" stroke-width="3"/>'+
+    '<path d="M22 96 L30 72 M78 96 L70 72" stroke="'+or+'" stroke-width="2"/>'+
+    '<rect x="44" y="52" width="12" height="12" fill="'+peau+'"/>'+
+    '<path d="M32 40 Q32 26 50 26 Q68 26 68 40 L66 44 L34 44 Z" fill="'+cheveux+'"/>'+
+    '<ellipse cx="50" cy="42" rx="13" ry="15" fill="'+peau+'"/>'+
+    (v===12 ? '<path d="M36 40 Q34 60 30 66 M64 40 Q66 60 70 66" stroke="'+cheveux+'" stroke-width="5" fill="none"/>' : '')+
+    '<circle cx="45" cy="41" r="1.6" fill="#1b1b22"/><circle cx="55" cy="41" r="1.6" fill="#1b1b22"/>'+
+    '<path d="M46 49 Q50 52 54 49" stroke="#9a3b2b" stroke-width="1.6" fill="none"/>'+
+    barbe+chapeau+
+    '<text x="82" y="44" font-size="20" text-anchor="middle" fill="'+(c.r ? "#c8102e" : "#1b1b22")+'" font-family="serif">'+c.s+'&#xFE0E;</text>'+
+    (v===11 ? '<path d="M14 92 L30 60" stroke="#8a8f9c" stroke-width="3"/>' : v===12 ? '<circle cx="22" cy="74" r="5" fill="#e8406a"/><path d="M22 79 L22 92" stroke="#2c7a3a" stroke-width="2"/>' : '<path d="M18 94 L18 58" stroke="'+or+'" stroke-width="3"/><circle cx="18" cy="56" r="4" fill="'+or+'"/>')+
+    '</g>';
+  return '<svg class="ch-fig" viewBox="0 0 100 192" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+
+    '<rect x="1" y="1" width="98" height="190" rx="4" fill="#fbf3dd" stroke="'+or+'" stroke-width="2"/>'+
+    '<clipPath id="chclip'+v+c.n+'"><rect x="2" y="2" width="96" height="94"/></clipPath>'+
+    '<g clip-path="url(#chclip'+v+c.n+')">'+moitie+'</g>'+
+    '<g transform="rotate(180 50 96)" clip-path="url(#chclip'+v+c.n+')">'+moitie+'</g>'+
+    '<line x1="4" y1="96" x2="96" y2="96" stroke="'+or+'" stroke-width="1.5"/></svg>';
+}
+function chFace(v, c){
+  var idx = (VALEURS[v]||String(v)), coin = '<span class="ch-v">'+idx+'</span><span class="ch-s">'+chSym(c)+'</span>';
+  var centre = "";
+  if(v<=10){
+    centre = '<div class="ch-pips">'+CH_PIPS[v].map(function(p){
+      var x = 22+p[0]*28, y = 9+(p[1]-1)*(82/6), bas = p[1]>4;
+      return '<span class="ch-pip'+(bas ? " bas" : "")+'" style="left:'+x+'%;top:'+y+'%">'+chSym(c)+'</span>';
+    }).join("")+'</div>';
+  } else if(v===14){
+    centre = '<div class="ch-as"><span>'+chSym(c)+'</span></div>';
+  } else {
+    centre = '<div class="ch-figure">'+chFigure(v, c)+'</div>';
+  }
+  return '<div class="ch-face'+(c.r ? " rouge" : "")+(v===14 && c.n==="pique" ? " grand-as" : "")+'">'+
+    '<div class="ch-coin">'+coin+'</div>'+centre+'<div class="ch-coin bas">'+coin+'</div></div>';
+}
+function chDos(){
+  return '<div class="ch-dos"><div class="ch-motif"><span>❄\uFE0E</span></div></div>';
+}
+function preparerCarte(el){
+  el.classList.remove("retournee","gagne","perd","distribuee");
+  el.innerHTML = '<div class="ch-in">'+chDos()+'<div class="ch-recto"></div></div>';
+  void el.offsetWidth; el.classList.add("distribuee");
+}
 function resetCartes(){
   S.jeu.c = {b:null,v:null}; S.jeu.phase = "tirage";
-  ["B","V"].forEach(function(x){ var c=$("c"+x); c.classList.remove("face"); c.textContent="?"; });
+  ["B","V"].forEach(function(x){ preparerCarte($("c"+x)); });
   $("cnB").textContent = S.noms.b; $("cnV").textContent = S.noms.v;
   $("cSub").textContent = "Chacun tape sur sa moitié pour retourner sa carte";
   diffuser();
@@ -449,12 +515,17 @@ function appui(side){
     if(S.jeu.t.b!==null && S.jeu.t.v!==null) revelerChrono();
   } else if(S.ecran==="carte" && S.jeu.phase==="tirage" && S.jeu.c[side]===null){
     var v = 2 + rnd(13); S.jeu.c[side] = v;
-    var el = $(side==="b"?"cB":"cV"); el.textContent = VALEURS[v]||String(v); el.classList.add("face");
+    var el = $(side==="b"?"cB":"cV"), coul = CH_COUL[rnd(4)];
+    el.querySelector(".ch-recto").innerHTML = chFace(v, coul); el.classList.add("retournee");
+    bip(v>=11 ? 990 : 660, 0.08, 0.05);
     if(S.jeu.c.b!==null && S.jeu.c.v!==null){
       S.jeu.phase = "compare";
       plus_tard(function(){
         if(S.jeu.c.b===S.jeu.c.v){ $("cSub").textContent = "Égalité ! On retire."; plus_tard(resetCartes,1600); }
-        else { var perd = S.jeu.c.b < S.jeu.c.v ? "b" : "v"; finManche(perd, "Carte la plus basse"); }
+        else { var perd = S.jeu.c.b < S.jeu.c.v ? "b" : "v";
+          $(perd==="b"?"cB":"cV").classList.add("perd"); $(perd==="b"?"cV":"cB").classList.add("gagne");
+          $("cSub").textContent = S.noms[autre(perd)]+" a la plus haute carte";
+          plus_tard(function(){ finManche(perd, "Carte la plus basse"); }, 1300); }
       }, 900);
     }
   }
