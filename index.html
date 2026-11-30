@@ -14,7 +14,7 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=47">
+<link rel="stylesheet" href="style.css?v=48">
 </head>
 <body>
 
@@ -54,16 +54,17 @@
     <p class="eyebrow">Qui joue ce soir ?</p>
     <div class="cartes">
       <div class="joueur b" id="carteB">
-        <span class="role">Joueur</span>
+        <span class="role">Joueur</span><span class="badge-pret">Prêt ✓</span>
         <svg viewBox="0 0 100 110" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="50" cy="32" r="18"/><path d="M32 24c4-10 30-12 36 0"/><path d="M14 106c2-26 16-40 36-40s34 14 36 40"/><path d="M40 66l10 14 10-14"/></svg>
         <input id="nomB" maxlength="16" placeholder="Prénom" autocomplete="off">
       </div>
       <div class="joueur v" id="carteV">
-        <span class="role">Joueuse</span>
+        <span class="role">Joueuse</span><span class="badge-pret">Prête ✓</span>
         <svg viewBox="0 0 100 110" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="50" cy="32" r="17"/><path d="M33 30c-4 18-6 30-12 34M67 30c4 18 6 30 12 34"/><path d="M33 28c2-16 32-16 34 0"/><path d="M18 106c3-24 15-36 32-36s29 12 32 36"/><path d="M42 72c4 6 12 6 16 0"/></svg>
         <input id="nomV" maxlength="16" placeholder="Prénom" autocomplete="off">
       </div>
     </div>
+    <p class="j-depart" id="jDepart" aria-live="polite">Validez vos prénoms sur vos téléphones : la partie démarre quand vous êtes prêts tous les deux.</p>
     <button class="plein" data-primary id="btnParti" disabled>C'est parti</button>
   </section>
 
@@ -357,7 +358,12 @@
       <input id="mNomB" maxlength="16" placeholder="Prénom (bleu)" autocomplete="off">
       <input id="mNomV" class="v" maxlength="16" placeholder="Prénom (violet)" autocomplete="off">
     </div>
-    <button class="plein m-gros" id="mValiderNoms">Valider</button>
+    <button class="plein m-gros" id="mValiderNoms">Valider · je suis prêt</button>
+    <div class="m-pret" id="mPretBloc" hidden>
+      <p class="m-pret-ok">✓ Prêt !</p>
+      <p class="m-pret-txt" id="mPretTxt">En attente de l'autre…</p>
+      <button class="petit" id="mPasPret">Modifier mon prénom</button>
+    </div>
   </section>
   <section id="m-pads" hidden>
     <div class="pads">
@@ -498,23 +504,23 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=47"></script>
-<script src="js/base.js?v=47"></script>
-<script src="js/tv.js?v=47"></script>
-<script src="js/jeux/quiz.js?v=47"></script>
-<script src="js/personnages.js?v=47"></script>
-<script src="js/jeux/qui-est-ce.js?v=47"></script>
-<script src="js/jeux/mages.js?v=47"></script>
-<script src="js/jeux/traque.js?v=47"></script>
-<script src="js/jeux/classiques.js?v=47"></script>
-<script src="js/jeux/bolides.js?v=47"></script>
-<script src="js/jeux/grandprix.js?v=47"></script>
-<script src="js/jeux/sumo.js?v=47"></script>
-<script src="js/jeux/dessin.js?v=47"></script>
-<script src="js/jeux/bombe.js?v=47"></script>
-<script src="js/gage.js?v=47"></script>
-<script src="js/labo.js?v=47"></script>
-<script src="js/manette.js?v=47"></script>
-<script src="js/demarrage.js?v=47"></script>
+<script src="config.js?v=48"></script>
+<script src="js/base.js?v=48"></script>
+<script src="js/tv.js?v=48"></script>
+<script src="js/jeux/quiz.js?v=48"></script>
+<script src="js/personnages.js?v=48"></script>
+<script src="js/jeux/qui-est-ce.js?v=48"></script>
+<script src="js/jeux/mages.js?v=48"></script>
+<script src="js/jeux/traque.js?v=48"></script>
+<script src="js/jeux/classiques.js?v=48"></script>
+<script src="js/jeux/bolides.js?v=48"></script>
+<script src="js/jeux/grandprix.js?v=48"></script>
+<script src="js/jeux/sumo.js?v=48"></script>
+<script src="js/jeux/dessin.js?v=48"></script>
+<script src="js/jeux/bombe.js?v=48"></script>
+<script src="js/gage.js?v=48"></script>
+<script src="js/labo.js?v=48"></script>
+<script src="js/manette.js?v=48"></script>
+<script src="js/demarrage.js?v=48"></script>
 </body>
 </html>

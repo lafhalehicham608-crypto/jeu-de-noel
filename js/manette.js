@@ -71,7 +71,7 @@ function etat(){
   if(S.ecran==="traque" && U && U.id==="traque") tq = {manche:U.manche, wins:U.wins, pret:tqEtatPouvoirs(), proche:!!U.proche, phase:U.phase};
   var ds = (S.ecran==="dessin" && U && U.id==="dessin") ? dsResume() : null;
   var bm = (S.ecran==="bombe" && U && U.id==="bombe") ? bmResume() : null;
-  return {bombe:bm, dessin:ds, traque:tq, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, noms:S.noms, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, oblig:S.ecran==="gage" && !!S.oblig};
+  return {bombe:bm, dessin:ds, traque:tq, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, oblig:S.ecran==="gage" && !!S.oblig};
 }
 function diffuser(){
   if(room && !estManette){ room.emit("etat", etat()).catch(function(){}); }
@@ -113,8 +113,9 @@ function brancherTV(){
     if(!m.data) return;
     if(typeof m.data.b==="string") $("nomB").value = m.data.b.slice(0,16);
     if(typeof m.data.v==="string") $("nomV").value = m.data.v.slice(0,16);
-    majNoms();
+    if((m.data.side==="b" || m.data.side==="v") && typeof m.data.pret==="boolean"){ if(!S.prets) S.prets = {b:false, v:false}; S.prets[m.data.side] = m.data.pret; }
     if(S.ecran==="accueil") montrer("joueurs");
+    majNoms(); diffuser();
   });
   room.onPeers(function(c){ majEtatManette(); lireDirManette(c.peers); if((c.joined.length || c.left.length) && S.ecran==="uno") rendreUno(); if(c.joined.length) diffuser(); });
   setInterval(diffuser, 4000);
@@ -252,6 +253,9 @@ function rendreManette(e){
   } else if(e.ecran==="joueurs"){
     if(M.ecran!=="joueurs"){ $(COTE==="b"?"mNomB":"mNomV").value = noms[COTE]||""; }
     mMontrer("m-noms");
+    var pret = !!(e.prets && e.prets[COTE]), autreS = COTE==="b" ? "v" : "b";
+    $("mPretBloc").hidden = !pret; $("mValiderNoms").hidden = pret; $(COTE==="b"?"mNomB":"mNomV").disabled = pret;
+    if(pret) $("mPretTxt").textContent = e.prets[autreS] ? "Vous êtes prêts tous les deux, ça commence !" : "En attente de "+(noms[autreS] || (autreS==="v" ? "elle" : "lui"))+"…";
   } else if(e.ecran==="reflexe" || e.ecran==="carte" || e.ecran==="chrono" || e.ecran==="corde"){
     mMontrer("m-pads");
   } else if(e.ecran==="gage" && (e.perdant==="b"||e.perdant==="v")){
@@ -318,7 +322,13 @@ Array.prototype.forEach.call(document.querySelectorAll(".pad:not(.pad4)"), funct
     envoyer("tap",{side:s});
   });
 });
-$("mValiderNoms").onclick = function(){ var d = {}; d[COTE] = $(COTE==="b"?"mNomB":"mNomV").value.trim(); envoyer("nom", d); };
+$("mValiderNoms").onclick = function(){
+  var n = $(COTE==="b"?"mNomB":"mNomV").value.trim();
+  if(!n){ $(COTE==="b"?"mNomB":"mNomV").focus(); return; }
+  var d = {side:COTE, pret:true}; d[COTE] = n; envoyer("nom", d);
+  if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+};
+$("mPasPret").onclick = function(){ envoyer("nom", {side:COTE, pret:false}); };
 $("mOk").onclick = function(){ envoyer("ok",{}); };
 var mqT=null, mpT=null;
 /* Minuteur affiché sur le téléphone, recalé à chaque état reçu de la télé */

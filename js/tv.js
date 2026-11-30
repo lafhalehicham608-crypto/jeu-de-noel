@@ -152,7 +152,7 @@ $("btnQuitter").onclick = function(){
 };
 
 /* Accueil */
-$("btnJouer").onclick = function(){ montrer("joueurs"); majNoms(); };
+$("btnJouer").onclick = function(){ S.prets = {b:false, v:false}; montrer("joueurs"); majNoms(); };
 $("btnBanqueAccueil").onclick = function(){ ouvrirBanque(); };
 
 /* Joueurs */
@@ -165,6 +165,29 @@ function majNoms(){
     if(im && apres && !avant){ im.className = "av"; void im.offsetWidth; im.className = "av hop"; }
   });
   $("btnParti").disabled = !(S.noms.b && S.noms.v);
+  /* mode « prêt » : les deux ont validé leur prénom sur leur téléphone → la partie démarre seule */
+  if(!S.prets) S.prets = {b:false, v:false};
+  ["b","v"].forEach(function(s){ if(!S.noms[s]) S.prets[s] = false; });
+  $("carteB").classList.toggle("valide", !!S.prets.b); $("carteV").classList.toggle("valide", !!S.prets.v);
+  var tous = S.ecran==="joueurs" && S.prets.b && S.prets.v && S.noms.b && S.noms.v;
+  if(tous && !S.departT){
+    var g = gen, n = 3;
+    $("jDepart").classList.add("go");
+    var tic = function(){
+      if(g!==gen || S.ecran!=="joueurs" || !(S.prets.b && S.prets.v)){ S.departT = null; majDepart(); return; }
+      if(n<=0){ S.departT = null; S.prets = {b:false, v:false}; $("jDepart").classList.remove("go"); $("btnClassique").onclick(); return; }
+      $("jDepart").textContent = "Vous êtes prêts tous les deux : la partie commence dans "+n+"…"; bip(660+(3-n)*120, 0.1, 0.05);
+      n--; S.departT = setTimeout(tic, 1000);
+    };
+    tic();
+  } else if(!tous && S.departT){ clearTimeout(S.departT); S.departT = null; }
+  if(!S.departT) majDepart();
+}
+function majDepart(){
+  var p = S.prets || {}, el2 = $("jDepart"); el2.classList.remove("go");
+  if(p.b && !p.v) el2.textContent = (S.noms.b||"Lui")+" est prêt. On attend "+(S.noms.v||"elle")+"…";
+  else if(p.v && !p.b) el2.textContent = (S.noms.v||"Elle")+" est prête. On attend "+(S.noms.b||"lui")+"…";
+  else el2.textContent = "Validez vos prénoms sur vos téléphones : la partie démarre quand vous êtes prêts tous les deux.";
 }
 $("nomB").oninput = majNoms; $("nomV").oninput = majNoms;
 $("btnParti").onclick = function(){ majNoms(); if(S.noms.b&&S.noms.v) montrer("modes"); };
