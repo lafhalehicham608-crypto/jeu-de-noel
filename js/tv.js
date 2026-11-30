@@ -313,8 +313,8 @@ function appliquerVisuel(v){
     b.style.animationDelay = (-Math.random()*22)+"s, "+(Math.random()*1.5)+"s"; b.style.animationDuration = (16+Math.random()*14)+"s, 3s";
     d.appendChild(b); }
   /* cœurs qui tombent (visibles seulement avec le Visuel 3) */
-  var cz = $("decorCoeurs"), cc = ["#ff3d63","#d2143a","#ffb3c4","#e8b4a0","#ff5c9a"];
-  for(var h=0;h<18;h++){ var c = document.createElement("i"); c.className = "coeur";
+  var cz = $("decorCoeurs"), cc = ["#d9b46e","#f6e3b4","#b98d44","#d9b46e","#b3122f","#f6e3b4"];
+  for(var h=0;h<12;h++){ var c = document.createElement("i"); c.className = "coeur";
     c.style.left = (Math.random()*100)+"%"; c.style.setProperty("--t", (8+Math.random()*16)+"px"); c.style.setProperty("--c", cc[h%cc.length]);
     c.style.setProperty("--d", (11+Math.random()*12)+"s"); c.style.setProperty("--r", (-Math.random()*20)+"s"); c.style.setProperty("--x", ((Math.random()-0.5)*160)+"px"); c.style.setProperty("--o", (0.35+Math.random()*0.45).toFixed(2));
     cz.appendChild(c); }

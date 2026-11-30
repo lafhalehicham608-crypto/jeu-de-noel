@@ -71,7 +71,7 @@ Dans le texte d'un gage :
 - **Z** = l'endroit où s'écrit la partie du corps tirée.
 
 ### Visuels
-- **Visuel 3 · Velours & gui** (brouillon) : Noël et sexy. Velours rouge presque noir avec reflet de satin, dentelle noire en haut et en bas, gui suspendu qui se balance, cœurs et neige qui tombent, lueurs de bougies, or rose, boutons satin rouge à lèvres, nœuds de ruban sur les cartes, empreinte de rouge à lèvres sur l'écran de gage. Titres en Bodoni Moda italique, touches manuscrites en Pinyon Script. Elle passe en rose fuchsia. Fichier `visuel-3.css`.
+- **Visuel 3 · Noir & or** : Noël et sexy façon lingerie chic. Noir profond satiné, dentelle brodée de fil d'or en haut et en bas, gui doré, cœurs dorés qui tombent avec la neige, boutons or, nœuds de satin noir liseré d'or, contour de lèvres doré sur l'écran de gage. Titres en Bodoni Moda italique, touches manuscrites en Pinyon Script. Le rouge n'est qu'une petite touche. Fichier `visuel-3.css`.
 - **Visuel 2 · Nuit dorée** (par défaut) : velours prune, or champagne, titres en Cormorant Garamond, interface en Manrope, verre dépoli, bokeh de guirlandes et neige fine. Fichier `visuel-2.css`, actif quand la page a `data-visuel="2"`.
 - **Visuel 1 · Néon** : le visuel d'origine (`style.css` seul). On choisit le visuel en bas de l'écran **Modes** (1, 2 ou 3). Le choix est gardé sur la télé et suivi par les téléphones.
 - Une copie complète du site tel qu'il était avant la refonte visuelle est gardée dans la branche `visuel-1`.
@@ -114,7 +114,7 @@ js/jeux/dessin.js     Dessine-moi (et sa liste de mots)
 js/jeux/bombe.js      La Bombe
 sorciere-*.webp       illustrations de la sorcière (Duel de mages)
 visuel-2.css          Visuel 2 « Nuit dorée » (surcharge de style.css)
-visuel-3.css          Visuel 3 « Velours & gui » (surcharge de style.css)
+visuel-3.css          Visuel 3 « Noir & or » (surcharge de style.css)
 manifest.webmanifest  fiche de l'appli installable (nom, icônes, plein écran)
 icone-*.png, apple-touch-icon.png  icônes de l'appli
 ```
@@ -129,7 +129,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=51` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=52` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.
