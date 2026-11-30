@@ -5,6 +5,7 @@ var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","
 function montrer(id){
   gen++;
   S.ecran = id;
+  document.body.classList.toggle("ecran-canvas", ["course","duel","gp","sumo","mages","traque","bombe"].indexOf(id)>=0);
   ECRANS.forEach(function(e){$(e).hidden = e!==id});
   $("hud").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","qui","mages","traque","libre","resultat","gage","modes","labo","fin"].indexOf(id)<0;
   if($("hud").hidden && !$("verresPanneau").hidden) fermerVerres();
@@ -293,3 +294,25 @@ function atterrir(choix){
   plus_tard(function(){ demarrer(JEUX[choix].id); }, 2200);
 }
 function demarrer(id){ if(id==="reflexe") reflexe(); else if(id==="chrono") chrono(); else if(id==="course") course(); else if(id==="uno") uno(); else if(id==="corde") corde(); else if(id==="duel") duel(); else if(id==="gp") grandprix(); else if(id==="sumo") sumo(); else if(id==="dessin") dessin(); else if(id==="bombe") bombe(); else if(id==="quiz") quiz(); else if(id==="qui") qui(); else if(id==="mages") mages(); else if(id==="traque") traque(); else carteHaute(); }
+
+/* ---------- Visuel : 1 (néon) ou 2 (nuit dorée) ---------- */
+function visuelActuel(){ return document.documentElement.getAttribute("data-visuel")||"2"; }
+function appliquerVisuel(v){
+  v = v==="1" ? "1" : "2";
+  document.documentElement.setAttribute("data-visuel", v);
+  Array.prototype.forEach.call(document.querySelectorAll("#choixVisuel [data-vis]"), function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-vis")===v)); });
+}
+(function(){
+  /* bokeh de guirlandes, placé au hasard */
+  var d = $("decor"), cl = ["or","or","rose","bleu","mauve","or"];
+  for(var i=0;i<16;i++){ var b = document.createElement("i"), t = 60+Math.random()*260;
+    b.className = "bokeh "+cl[i%cl.length]; b.style.width = b.style.height = t+"px";
+    b.style.left = (Math.random()*100-8)+"%"; b.style.top = (Math.random()*100-8)+"%";
+    b.style.setProperty("--o", (0.22+Math.random()*0.38).toFixed(2));
+    b.style.animationDelay = (-Math.random()*22)+"s, "+(Math.random()*1.5)+"s"; b.style.animationDuration = (16+Math.random()*14)+"s, 3s";
+    d.appendChild(b); }
+  appliquerVisuel(visuelActuel());
+  Array.prototype.forEach.call(document.querySelectorAll("#choixVisuel [data-vis]"), function(b){
+    b.onclick = function(){ var v = b.getAttribute("data-vis"); try{ localStorage.setItem("jdn-visuel", v); }catch(e){} appliquerVisuel(v); if(typeof diffuser==="function") diffuser(); };
+  });
+})();
