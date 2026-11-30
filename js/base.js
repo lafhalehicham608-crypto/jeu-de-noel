@@ -40,6 +40,7 @@ var JEUX = [
   {id:"gp",      type:"Course",  nom:"Grand Prix de Noël"},
   {id:"sumo",    type:"Combat",  nom:"Sumo sur la glace"},
   {id:"dessin",  type:"Dessin",  nom:"Dessine-moi"},
+  {id:"bombe",   type:"Stress",  nom:"La Bombe"},
   {id:"quiz",    type:"Culture", nom:"Quiz culture G"},
   {id:"qui",     type:"Déduction", nom:"Qui est-ce ?"},
   {id:"mages",   type:"Combat", nom:"Duel de mages"},

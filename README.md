@@ -47,6 +47,7 @@ Code couleur partout : **bleu = Lui**, **violet = Elle**.
 | Grand Prix de Noël | Course en fausse 3D, écran partagé (Lui en haut, Elle en bas), route de nuit enneigée, 3 tours. La voiture accélère seule : on tourne, on évite le trafic et le décor (sortir de la route ralentit). Nitro à tenir, aspiration derrière l'autre pour la remplir, plaques de boost. Petit coup de pouce au joueur très en retard. |
 | Sumo sur la glace | Vue de dessus, deux sumos sur un lac gelé. Joystick pour glisser, CHARGE à tenir puis lâcher pour foncer : plus c'est chargé, plus l'autre part loin. La glace se fissure puis casse depuis le bord, de plus en plus vite. Tomber à l'eau = manche perdue ; 3 manches gagnantes. |
 | Dessine-moi | L'un dessine au doigt sur son téléphone un mot secret (couleurs, tailles, gomme, annuler), le dessin apparaît en direct sur la télé ; l'autre devine à voix haute, le dessinateur appuie sur « Trouvé ». 75 s, indices de lettres à 35 s et 55 s, un mot peut être passé (−10 s). On inverse : celui qui a fait deviner le plus vite gagne. |
+| La Bombe | Une bombe de Noël passe d'un téléphone à l'autre. Pour la renvoyer : réussir une mini-épreuve (chiffre ou calcul, intrus, flèche ou flèche opposée, couleur de l'écriture, plus grand / plus petit, toucher dans l'ordre, compter). Erreur = nouvelle épreuve et la mèche saute de 2,5 s. Mèche de 34 à 52 s (cachée, et la mèche affichée ment un peu), épreuves de plus en plus dures. Elle explose chez le perdant. |
 | Quiz culture G | 4 choix, premier à 2 bonnes réponses, jamais deux fois la même question. |
 | Qui est-ce ? | 16 personnages ; thèmes imposés ou questions à deux ; accuser faux = éliminé. Le téléphone montre la fiche de son personnage, la grille d'élimination est cachée derrière un bouton. |
 | Duel de mages | Combat de plateformes vu de côté, façon « Smash » : chaque coup fait monter le pourcentage de l'autre, plus il est haut plus il vole loin ; sortir l'autre de l'écran lui prend une vie (3 vies). Joystick pour bouger et viser, SORT (taper = tir rapide, tenir = boule chargée), DASH (traverse et frappe, sert aussi à revenir), double saut, ULTIME de l'élément tiré au hasard (feu : pluie de météores, glace : blizzard qui gèle, foudre : tempête d'éclairs). Caméra qui suit et zoome. Elle est la sorcière illustrée (`sorciere-*.webp`), Lui un mage dessiné. |
@@ -104,6 +105,7 @@ js/jeux/bolides.js    Duel de bolides
 js/jeux/grandprix.js  Grand Prix de Noël
 js/jeux/sumo.js       Sumo sur la glace
 js/jeux/dessin.js     Dessine-moi (et sa liste de mots)
+js/jeux/bombe.js      La Bombe
 sorciere-*.webp       illustrations de la sorcière (Duel de mages)
 manifest.webmanifest  fiche de l'appli installable (nom, icônes, plein écran)
 icone-*.png, apple-touch-icon.png  icônes de l'appli
@@ -119,7 +121,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=46` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=47` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.
