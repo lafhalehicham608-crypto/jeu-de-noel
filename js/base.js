@@ -180,13 +180,13 @@ function rendreBanque(){
       /* triés par classe : d'abord les non classés (à ranger), puis dans l'ordre de la roue */
       [{id:"", nom:"Non classé", emoji:"❔"}].concat(CLASSES).forEach(function(c){
         var grp = items.filter(function(g){ return (CLASSE[g.classe] ? g.classe : "")===c.id; });
-        if(!grp.length) return;
-        var t = el("li","bq-groupe"+(c.id ? "" : " non"), c.emoji+"  "+c.nom+" · "+grp.length);
+        if(!grp.length && !c.id) return;
+        var t = el("li","bq-groupe"+(c.id ? "" : " non")+(grp.length ? "" : " vide"), c.emoji+"  "+c.nom+" · "+grp.length);
         if(c.c1){ t.style.setProperty("--c1", c.c1); t.style.setProperty("--c2", c.c2); }
         liste.appendChild(t);
+        if(c.id) liste.appendChild(blocAjoutIci(p, n, c.id));
         grp.forEach(function(g){ liste.appendChild(ligneGage(g)); });
       });
-      if(!items.length) liste.appendChild(el("li","bq-rien","Aucun gage pour l'instant."));
       det.appendChild(liste); bloc.appendChild(det);
     });
     ul.appendChild(bloc);
@@ -320,7 +320,39 @@ function ajouterGages(){
   $("bqTexte").value = "";
   remplirSelectDuree($("bqDmin"), 0); remplirSelectDuree($("bqDmax"), 0); remplirSelectCorps($("bqCorps"), ""); remplirSelectJeu($("bqJeu"), ""); $("bqOblig").checked = false;
 }
-function ouvrirBanque(){ deverrouille = {lui:false, elle:false}; codeSaisi = {}; codeErreur = {}; editId = null; montrer("banque"); $("bqMsg").textContent = ""; rendreBanque(); try{ $("bqTexte").focus({preventScroll:true}); }catch(e){} }
+/* Ajout direct sous une classe : le gage prend la classe, le niveau et le joueur de l'endroit où on clique */
+var ajoutIci = null, ajoutBrouillon = "", ajoutFocus = false;
+function blocAjoutIci(p, n, cl){
+  var key = p+"|"+n+"|"+cl, li = el("li","bq-ajout-ici");
+  if(ajoutIci!==key){
+    var bt = el("button","mini bq-plus","+ Ajouter");
+    bt.disabled = !db || !CLE;
+    bt.onclick = function(){ ajoutIci = key; ajoutBrouillon = ""; ajoutFocus = true; rendreBanque(); };
+    li.appendChild(bt); return li;
+  }
+  li.classList.add("ouvert");
+  var ta = el("textarea"); ta.rows = 2; ta.value = ajoutBrouillon;
+  ta.placeholder = CLASSE[cl].emoji+" "+CLASSE[cl].nom+" · "+NOM_NIV[n]+" · "+nomPour(p)+" : écris le gage (un par ligne)";
+  ta.oninput = function(){ ajoutBrouillon = ta.value; };
+  var ok = el("button","mini plein","Ajouter"), non = el("button","mini","Fermer");
+  function valider(){
+    var lignes = ta.value.split(/\r?\n/).map(function(l){ return l.trim(); }).filter(Boolean);
+    if(!lignes.length || !db) return;
+    var base = Date.now();
+    Promise.all(lignes.map(function(l,i){ return gagesCol().add({texte:l.slice(0,300), pour:p, niveau:n, classe:cl, cree:base+i}); }))
+      .then(function(){ $("bqMsg").textContent = (lignes.length===1 ? "Gage ajouté" : lignes.length+" gages ajoutés")+" dans "+CLASSE[cl].nom+" · "+NOM_NIV[n]+"."; })
+      .catch(function(){ $("bqMsg").textContent = "Certains gages n'ont pas été enregistrés, vérifie la liste."; });
+    ajoutBrouillon = ""; ta.value = ""; ajoutFocus = true; try{ ta.focus(); }catch(e){}
+  }
+  ok.onclick = valider;
+  ta.addEventListener("keydown", function(e){ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); valider(); } if(e.key==="Escape"){ ajoutIci = null; rendreBanque(); } });
+  non.onclick = function(){ ajoutIci = null; ajoutBrouillon = ""; rendreBanque(); };
+  var bts = el("div","bq-ajout-bts"); bts.appendChild(ok); bts.appendChild(non);
+  li.appendChild(ta); li.appendChild(bts);
+  if(ajoutFocus){ ajoutFocus = false; setTimeout(function(){ try{ ta.focus({preventScroll:true}); ta.setSelectionRange(ta.value.length, ta.value.length); }catch(e){} }, 0); }
+  return li;
+}
+function ouvrirBanque(){ ajoutIci = null; deverrouille = {lui:false, elle:false}; codeSaisi = {}; codeErreur = {}; editId = null; montrer("banque"); $("bqMsg").textContent = ""; rendreBanque(); try{ $("bqTexte").focus({preventScroll:true}); }catch(e){} }
 $("bqRetour").onclick = function(){ editId = null; deverrouille = {lui:false, elle:false}; montrer(S.noms.b && S.noms.v ? "modes" : "accueil"); };
 $("bqAjouter").onclick = ajouterGages;
 $("bqTexte").addEventListener("keydown", function(e){ if(e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); ajouterGages(); } });
