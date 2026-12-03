@@ -12,7 +12,8 @@ function montrer(id){
   if($("hud").hidden && !$("verresPanneau").hidden) fermerVerres();
   if(id!=="gage") neon(null);
   $("btnQuitter").hidden = id==="accueil" || id==="banque" || id==="persos";
-  $("btnPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","qui","mages","traque"].indexOf(id)<0; $("btnPasser").classList.remove("confirme"); $("btnPasser").textContent = "Passer ce jeu";
+  $("btnPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","qui","mages","traque"].indexOf(id)<0;
+  $("btnAutreJeu").hidden = $("btnPasser").hidden; $("btnPasser").classList.remove("confirme"); $("btnPasser").textContent = "Jeu libre";
   annulerQuitter();
   majHud();
   var p = $(id).querySelector("[data-primary]:not([disabled])") || $(id).querySelector("input,button:not([disabled])");
@@ -64,12 +65,20 @@ function libreGagne(g){
 }
 $("libreB").onclick = function(){ libreGagne("b"); };
 $("libreV").onclick = function(){ libreGagne("v"); };
+/* Passer ⏭ : on abandonne ce mini-jeu et on en tire un autre (jamais le même) */
+function autreJeu(){
+  if(ECRANS_JEUX.indexOf(S.ecran)<0) return;
+  var actuel = S.jeu && S.jeu.id ? S.jeu.id : (S.ecran!=="roulette" ? S.ecran : null);
+  S.jeu = null; touches = {}; DIRK = {b:0,v:0};
+  roulette(actuel);
+}
+$("btnAutreJeu").onclick = autreJeu;
 var passerT = null;
 $("btnPasser").onclick = function(){
   var b = $("btnPasser");
   if(b.classList.contains("confirme")){ clearTimeout(passerT); passerJeu(); return; }
-  b.classList.add("confirme"); b.textContent = "Appuie encore pour passer";
-  passerT = setTimeout(function(){ b.classList.remove("confirme"); b.textContent = "Passer ce jeu"; }, 3000);
+  b.classList.add("confirme"); b.textContent = "Appuie encore : jeu libre";
+  passerT = setTimeout(function(){ b.classList.remove("confirme"); b.textContent = "Jeu libre"; }, 3000);
 };
 /* Verres de toute la soirée : ne se remettent pas à zéro entre les parties.
    Gardés dans le navigateur de la télé, remis à zéro après 12 h sans nouveau verre. */
@@ -267,8 +276,8 @@ function construireRoue(){
 function ampoules(fn){ Array.prototype.forEach.call($("roueSvg").querySelectorAll(".ampoule"), fn); }
 /* Tirage du mini-jeu : "shuffle" (les noms défilent puis se figent) ou "roue" (l'ancienne roue) */
 var TIRAGE_JEU = "shuffle";
-function roulette(){
-  if(TIRAGE_JEU==="shuffle"){ shuffleJeu(); return; }
+function roulette(exclure){
+  if(TIRAGE_JEU==="shuffle"){ shuffleJeu(exclure); return; }
   $("roulette").classList.remove("mode-shuffle"); $("shuffle").hidden = true;
   montrer("roulette");
   $("rouletteTitre").textContent = "Manche "+S.manche+" · tirage du mini-jeu";
@@ -276,7 +285,7 @@ function roulette(){
   construireRoue();
   JEUX.forEach(function(j,i){ $("seg"+i).classList.remove("gagne"); $("lbl"+i).classList.remove("gagne-t"); $("typ"+i).classList.remove("gagne-t"); });
   var n = JEUX.length, seg = 360/n, permis = [];
-  JEUX.forEach(function(j,i){ if(!S.cpu || CPU_SANS.indexOf(j.id)<0) permis.push(i); });
+  JEUX.forEach(function(j,i){ if((!S.cpu || CPU_SANS.indexOf(j.id)<0) && j.id!==exclure) permis.push(i); });
   var choix = permis[rnd(permis.length)];
   var cible = (((-(choix*seg + seg/2 + (Math.random()-0.5)*seg*0.6)) % 360) + 360) % 360;
   var depart = rot, fin = depart + 360*5 + (((cible - depart) % 360) + 360) % 360;
@@ -301,14 +310,14 @@ function atterrir(choix){
   (function flash(){ var on = c%2===0; ampoules(function(a){ a.classList.toggle("on", on); }); c++; if(c<10) plus_tard(flash, 140); })();
   plus_tard(function(){ demarrer(JEUX[choix].id); }, 2200);
 }
-function shuffleJeu(){
+function shuffleJeu(exclure){
   montrer("roulette");
   $("roulette").classList.add("mode-shuffle"); $("shuffle").hidden = false;
   $("rouletteTitre").textContent = "Manche "+S.manche+" · tirage du mini-jeu";
   $("rouletteNom").textContent = ""; $("shType").textContent = ""; $("shType").className = "sh-type";
   var sh = $("shuffle"); sh.classList.remove("fige");
   var permis = [];
-  JEUX.forEach(function(j,i){ if(!S.cpu || CPU_SANS.indexOf(j.id)<0) permis.push(i); });
+  JEUX.forEach(function(j,i){ if((!S.cpu || CPU_SANS.indexOf(j.id)<0) && j.id!==exclure) permis.push(i); });
   var choix = permis[rnd(permis.length)];
   /* une suite de noms qui ne répète jamais deux fois de suite le même, et finit sur le jeu tiré */
   var N = 26, suite = [], prev = -1;
