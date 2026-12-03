@@ -34,7 +34,7 @@ function majCpuBouton(){
 setInterval(function(){
   if(!cpuActif() || estManette) return;
   var J = S.jeu;
-  if(!J || ["reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","bombe","quiz","mages","traque"].indexOf(S.ecran)<0){
+  if(!J || ["reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","bombe","quiz","casino","mages","traque"].indexOf(S.ecran)<0){
     if(CPU.jeu){ cpuReset(); } return;
   }
   if(CPU.jeu!==J){ cpuReset(); CPU.jeu = J; }
@@ -47,6 +47,7 @@ setInterval(function(){
     else if(S.ecran==="course") cpuCourse(J);
     else if(S.ecran==="uno") cpuUno(J, M, t);
     else if(S.ecran==="quiz") cpuQuiz(J, M, t);
+    else if(S.ecran==="casino") cpuCasino(J, M, t);
     else if(S.ecran==="bombe") cpuBombe(J, M, t);
     else if(S.ecran==="duel") cpuDuel(J, M, t);
     else if(S.ecran==="gp") cpuGp(J, M, t);
@@ -114,6 +115,14 @@ function cpuQuiz(J, M, t){
   var i = J.q.bonne;
   if(!M.bon){ var autres = []; for(var k=0;k<J.q.opts.length;k++) if(k!==J.q.bonne) autres.push(k); i = autres[rnd(autres.length)]; }
   quizRepondre("v", i);
+}
+
+/* ---------- Rouge ou Noir ---------- */
+function cpuCasino(J, M, t){
+  if(J.phase!=="mise" || J.mises.v){ return; }
+  if(M.n!==J.n){ M.n = J.n; M.quand = t + cpuAlea(1200, 4000); }
+  if(t<M.quand) return;
+  var r = Math.random(); csMiser("v", r<0.06 ? "vert" : (r<0.53 ? "rouge" : "noir"));
 }
 
 /* ---------- La Bombe ---------- */

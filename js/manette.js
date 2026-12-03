@@ -11,6 +11,11 @@ document.addEventListener("keydown", function(e){
   var enJeu = S.ecran==="reflexe" || S.ecran==="carte" || S.ecran==="chrono" || S.ecran==="corde";
   var k = e.key;
   if((k==="Escape"||k==="Backspace"||k==="GoBack"||k==="BrowserBack") && S.ecran!=="accueil" && document.activeElement.tagName!=="INPUT" && document.activeElement.tagName!=="TEXTAREA"){ e.preventDefault(); $("btnQuitter").click(); return; }
+  if(S.ecran==="casino"){
+    var cb = {"1":"rouge","2":"noir","3":"vert"}[k], cv = {"8":"rouge","9":"noir","0":"vert"}[k];
+    if(cb){ e.preventDefault(); csMiser("b", cb); } else if(cv){ e.preventDefault(); csMiser("v", cv); }
+    return;
+  }
   if(S.ecran==="quiz"){
     var qi = "1234".indexOf(k), qv = "7890".indexOf(k);
     if(qi>=0){ e.preventDefault(); quizRepondre("b", qi); } else if(qv>=0){ e.preventDefault(); quizRepondre("v", qv); }
@@ -71,7 +76,7 @@ function etat(){
   if(S.ecran==="traque" && U && U.id==="traque") tq = {manche:U.manche, wins:U.wins, pret:tqEtatPouvoirs(), proche:!!U.proche, phase:U.phase};
   var ds = (S.ecran==="dessin" && U && U.id==="dessin") ? dsResume() : null;
   var bm = (S.ecran==="bombe" && U && U.id==="bombe") ? bmResume() : null;
-  return {bombe:bm, dessin:ds, traque:tq, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null};
+  return {casino:csResume(), bombe:bm, dessin:ds, traque:tq, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null};
 }
 function diffuser(){
   if(room && !estManette){ room.emit("etat", etat()).catch(function(){}); }
@@ -102,6 +107,7 @@ function brancherTV(){
   room.on("quitter", function(){ if(S.ecran!=="accueil") quitter(); });
   room.on("passer", function(){ passerJeu(); });
   room.on("quiz", function(m){ if(m.data) quizRepondre(m.data.side, m.data.i); });
+  room.on("casino", function(m){ if(m.data) csMiser(m.data.side, m.data.c); });
   room.on("qui", function(m){ if(m.data && S.ecran==="qui") quiAction(m.data); });
   room.on("traque", function(m){ if(m.data && S.ecran==="traque") pouvoirTraque(m.data.side, m.data.p); });
   room.on("bombe", function(m){ if(m.data && S.ecran==="bombe") bmRepondre(m.data.side, m.data.i, m.data.ok); });
@@ -126,7 +132,7 @@ function brancherTV(){
 var M = {ecran:null};
 var COTE = null;  /* "b" (Lui) ou "v" (Elle) pour ce téléphone */
 var SALLE = null; /* identifiant du salon temps réel */
-var MV = ["m-attente","m-noms","m-pads","m-course","m-duel","m-gp","m-sumo","m-dessin","m-bombe","m-mages","m-traque","m-uno","m-quiz","m-qui","m-libre","m-gage","m-ok"];
+var MV = ["m-attente","m-noms","m-pads","m-course","m-duel","m-gp","m-sumo","m-dessin","m-bombe","m-mages","m-traque","m-uno","m-quiz","m-casino","m-qui","m-libre","m-gage","m-ok"];
 function rendreUnoManette(u, noms){
   mMontrer("m-uno");
   var box = $("mUnoCorps"); box.innerHTML = "";
@@ -211,7 +217,9 @@ function rendreManette(e){
   $("mCrB").textContent = noms.b || "Bleu"; $("mCrV").textContent = noms.v || "Violet";
   if((M.ecran==="traque" || M.ecran==="sumo" || M.ecran==="mages") && e.ecran!==M.ecran) envoyerJoy(0, 0, true);
   if((M.ecran==="course" || M.ecran==="duel" || M.ecran==="gp" || M.ecran==="sumo" || M.ecran==="mages") && e.ecran!==M.ecran){ tenu = {b:{}, v:{}}; envoyerDir(); }
-  if(e.ecran==="quiz" && e.quiz){
+  if(e.ecran==="casino" && e.casino){
+    rendreCasinoManette(e.casino, noms);
+  } else if(e.ecran==="quiz" && e.quiz){
     mMontrer("m-quiz");
     var z = e.quiz, moi = z.rep ? z.rep[COTE] : null, cleQ = z.n+"|"+z.phase+"|"+moi;
     var bx = $("mQzBtns");
@@ -318,7 +326,7 @@ function rendreManette(e){
     $("mOk").textContent = e.ecran==="accueil" ? "Jouer" : e.ecran==="modes" ? "Mode classique" : e.ecran==="intro" ? "Lancer la partie" : "Continuer";
   }
   $("mQuitter").hidden = e.ecran==="accueil";
-  $("mPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","qui","mages","traque"].indexOf(e.ecran)<0;
+  $("mPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","casino","qui","mages","traque"].indexOf(e.ecran)<0;
   M.ecran = e.ecran;
 }
 function brancherManette(){

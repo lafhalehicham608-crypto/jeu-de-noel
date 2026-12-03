@@ -894,3 +894,29 @@ body.m-action #mInstaller{display:none}
 .sh-type{min-height:1.4em;font-size:clamp(14px,1.5vw,22px);letter-spacing:.28em;text-transform:uppercase;color:var(--mute);opacity:0;transform:translateY(8px);transition:opacity .4s .15s,transform .4s .15s}
 .sh-type.on{opacity:1;transform:none}
 @keyframes orReflet{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+/* Mini-jeu Rouge ou Noir */
+#casino{gap:1.2vh}
+.cs-table{display:flex;align-items:center;justify-content:center;gap:3vw;width:100%}
+.cs-roue{width:min(58vh,46vw);aspect-ratio:1;position:relative}
+.cs-roue::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(circle,rgba(16,110,60,.55),rgba(16,110,60,0) 70%);filter:blur(10px)}
+.cs-roue canvas{position:relative;width:100%;height:100%;display:block}
+.cs-joueur{display:flex;flex-direction:column;align-items:center;gap:.5em;min-width:min(20vw,260px);padding:1.4em 1em;border-radius:24px;border:1px solid var(--line);background:rgba(255,255,255,.035);transition:box-shadow .3s,border-color .3s,opacity .3s}
+.cs-joueur.b{border-color:color-mix(in srgb,var(--bleu) 55%,transparent)} .cs-joueur.v{border-color:color-mix(in srgb,var(--violet) 55%,transparent)}
+.cs-nom{font-weight:800;font-size:clamp(18px,1.9vw,30px)} .cs-joueur.b .cs-nom{color:var(--bleu)} .cs-joueur.v .cs-nom{color:var(--violet)}
+.cs-pts{letter-spacing:.2em;font-size:clamp(16px,1.6vw,26px);color:var(--or,#e7c27d)}
+.cs-mise{min-width:7em;text-align:center;padding:.5em 1em;border-radius:999px;font-weight:800;letter-spacing:.06em;font-size:clamp(14px,1.4vw,22px);color:var(--mute);border:1px dashed var(--line)}
+.cs-mise.cache{color:var(--fg);border-style:solid}
+.cs-mise.rouge{background:linear-gradient(180deg,#e0304a,#8e0c20);color:#fff;border:0;box-shadow:0 6px 20px rgba(200,20,45,.45)}
+.cs-mise.noir{background:linear-gradient(180deg,#3a3a3a,#0c0c0c);color:#fff;border:1px solid #666}
+.cs-mise.vert{background:linear-gradient(180deg,#22b360,#0b6a33);color:#fff;border:0;box-shadow:0 6px 20px rgba(20,160,80,.45)}
+.cs-joueur.gagne{box-shadow:0 0 0 3px rgba(231,194,125,.5),0 0 50px rgba(231,194,125,.35)} .cs-joueur.perd{opacity:.55}
+.cs-res{font-family:var(--display,inherit);font-weight:700;font-size:clamp(26px,3.4vw,56px);min-height:1.2em;margin:0}
+.cs-res.rouge{color:#ff4d63;text-shadow:0 0 24px rgba(255,60,80,.5)} .cs-res.noir{color:#f2f2f2;text-shadow:0 0 18px rgba(255,255,255,.35)} .cs-res.vert{color:#3ddc84;text-shadow:0 0 24px rgba(61,220,132,.5)}
+.cs-hist{display:flex;gap:.4em;min-height:1.8em}
+.cs-h{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:50%;font-weight:800;font-size:clamp(11px,1vw,15px);color:#fff}
+.cs-h.rouge{background:#b3122a} .cs-h.noir{background:#151515;border:1px solid #555} .cs-h.vert{background:#0e7a3a}
+.m-cs{display:flex;flex-direction:column;gap:14px;width:100%}
+.cs-btn{font-size:24px;font-weight:800;padding:22px;border-radius:22px;color:#fff;border:0}
+.cs-btn.rouge{background:linear-gradient(180deg,#e0304a,#8e0c20)} .cs-btn.noir{background:linear-gradient(180deg,#3a3a3a,#0c0c0c);border:1px solid #555} .cs-btn.vert{background:linear-gradient(180deg,#22b360,#0b6a33);font-size:19px}
+.cs-btn:disabled{opacity:.35} .cs-btn.choisie{opacity:1;box-shadow:0 0 0 4px #fff}
+@media (orientation:landscape) and (max-height:600px){ .m-cs{flex-direction:row} .cs-btn{flex:1} }
