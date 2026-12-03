@@ -177,7 +177,15 @@ function rendreBanque(){
       det.addEventListener("toggle", function(){ ouverts[key] = det.open; });
       det.appendChild(el("summary",null,NOM_NIV[n]+" · "+items.length));
       var liste = el("ul");
-      items.forEach(function(g){ liste.appendChild(ligneGage(g)); });
+      /* triés par classe : d'abord les non classés (à ranger), puis dans l'ordre de la roue */
+      [{id:"", nom:"Non classé", emoji:"❔"}].concat(CLASSES).forEach(function(c){
+        var grp = items.filter(function(g){ return (CLASSE[g.classe] ? g.classe : "")===c.id; });
+        if(!grp.length) return;
+        var t = el("li","bq-groupe"+(c.id ? "" : " non"), c.emoji+"  "+c.nom+" · "+grp.length);
+        if(c.c1){ t.style.setProperty("--c1", c.c1); t.style.setProperty("--c2", c.c2); }
+        liste.appendChild(t);
+        grp.forEach(function(g){ liste.appendChild(ligneGage(g)); });
+      });
       if(!items.length) liste.appendChild(el("li","bq-rien","Aucun gage pour l'instant."));
       det.appendChild(liste); bloc.appendChild(det);
     });

@@ -856,3 +856,8 @@ body.m-action #mInstaller{display:none}
   background:linear-gradient(180deg,var(--c1,#888),var(--c2,#444));box-shadow:0 6px 24px color-mix(in srgb,var(--c2,#444) 60%,transparent);text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .bq-classe{display:inline-block;margin-right:.5em;padding:.05em .6em;border-radius:999px;font-size:.8em;font-weight:700;background:rgba(255,255,255,.1)}
 .bq-classe.non{opacity:.55;font-style:italic}
+/* Banque : titres de groupe par classe */
+.bq-groupe{list-style:none;margin:1.1em 0 .35em;padding:.25em .9em;border-radius:999px;display:inline-block;font-weight:800;font-size:.85em;letter-spacing:.06em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(180deg,var(--c1,#666),var(--c2,#333));text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.bq-groupe:first-child{margin-top:.4em}
+.bq-groupe.non{background:rgba(255,255,255,.1);color:var(--mute)}
