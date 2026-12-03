@@ -315,26 +315,30 @@ function shuffleJeu(){
   for(var k=0;k<N-1;k++){ var x; do { x = permis[rnd(permis.length)]; } while(x===prev && permis.length>1); suite.push(x); prev = x; }
   if(suite[N-2]===choix && permis.length>1){ suite[N-2] = permis[(permis.indexOf(choix)+1) % permis.length]; }
   suite.push(choix);
-  /* les pas ralentissent : 45 ms au début, environ 420 ms à la fin */
-  var pile = $("shPile"), g0 = gen, i = 0;
+  /* bande de noms qui défile en continu (requestAnimationFrame + transform) et ralentit jusqu'au jeu tiré */
+  var pile = $("shPile"), g0 = gen;
   pile.innerHTML = "";
-  var nom = el("div","sh-nom"); pile.appendChild(nom);
-  function poser(idx, fin, ms){
-    nom.innerHTML = ""; nom.appendChild(el("span", null, JEUX[idx].nom));
-    nom.className = "sh-nom"; void nom.offsetWidth;
-    nom.className = "sh-nom "+(fin ? "fin" : "tic");
-    if(!fin) nom.style.animationDuration = Math.round(ms)+"ms"; else nom.style.animationDuration = "";
+  var bande = el("div","sh-bande"); pile.appendChild(bande);
+  suite.unshift(suite[N-1]===permis[0] && permis.length>1 ? permis[1] : permis[0]);
+  suite.forEach(function(idx, k){ var d = el("div","sh-nom"+(k===suite.length-1 ? " fin" : "")); d.appendChild(el("span", null, JEUX[idx].nom)); bande.appendChild(d); });
+  var H = pile.offsetHeight / 2.4, centre = (pile.offsetHeight - H) / 2;
+  Array.prototype.forEach.call(bande.children, function(d){ d.style.height = H+"px"; });
+  var total = suite.length-1, duree = 4300, t0 = null, dernier = 0;
+  function pose(pos){
+    bande.style.transform = "translate3d(0,"+(centre - pos*H).toFixed(2)+"px,0)";
+    var k = Math.round(pos);
+    if(k!==dernier){ dernier = k; bip(900 + (k%2)*180, 0.025, 0.04); }
   }
-  function pas(){
+  pose(0);
+  function frame(now){
     if(g0!==gen) return;
-    var fin = i===N-1, p = i/(N-1), attente = 55 + Math.pow(p, 2.6)*380;
-    poser(suite[i], fin, Math.min(160, attente*0.55));
-    if(!fin){
-      bip(900 + (i%2)*180, 0.025, 0.045);
-      i++; plus_tard(pas, attente);
-    } else fige(choix);
+    if(t0===null) t0 = now;
+    var p = Math.min(1, (now-t0)/duree);
+    var e = 1 - Math.pow(1-p, 3.2);
+    pose(e*total);
+    if(p<1) requestAnimationFrame(frame); else fige(choix);
   }
-  plus_tard(pas, 450);
+  plus_tard(function(){ requestAnimationFrame(frame); }, 350);
 }
 function fige(choix){
   var sh = $("shuffle"); sh.classList.add("fige");
