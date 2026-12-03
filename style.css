@@ -840,7 +840,7 @@ body.m-action #mInstaller{display:none}
 .cl-seg{stroke:rgba(0,0,0,.35);stroke-width:.6;transition:opacity .4s,filter .4s}
 .cl-seg.vide{opacity:.32;filter:saturate(.3)}
 .cl-sep{stroke:rgba(255,236,190,.75);stroke-width:1.2}
-.cl-emoji{font-size:16px}
+.cl-emoji{font-size:14px}
 .cl-nom{font-family:var(--text,system-ui);font-weight:800;fill:#fff;letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:2.2px}
 .cl-amp{fill:rgba(255,240,210,.25);transition:fill .1s}
 .cl-amp.on{fill:#fff4d6}
