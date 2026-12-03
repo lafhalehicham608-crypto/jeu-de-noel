@@ -4,6 +4,7 @@ var CLASSES = [
   {id:"oral",        nom:"Oral",        emoji:"👄", c1:"#ff6b9a", c2:"#b3124a"},
   {id:"preli",       nom:"Préli",       emoji:"🔥", c1:"#ffb15c", c2:"#c2410c"},
   {id:"penetration", nom:"Pénétration", emoji:"❤️‍🔥", c1:"#ff5a5a", c2:"#8f0f1f"},
+  {id:"anal",        nom:"Anal",        emoji:"🍑", c1:"#ff9a7a", c2:"#9c3a1c"},
   {id:"objet",       nom:"Objet",       emoji:"🎁", c1:"#c58bff", c2:"#5b21b6"},
   {id:"edging",      nom:"Edging",      emoji:"⏳", c1:"#5fd8e8", c2:"#0e6a7a"},
   {id:"violence",    nom:"Violence",    emoji:"💥", c1:"#ff7a45", c2:"#7a1d06"},
