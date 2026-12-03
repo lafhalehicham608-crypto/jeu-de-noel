@@ -14,9 +14,9 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=67">
-<link rel="stylesheet" href="visuel-2.css?v=67">
-<link rel="stylesheet" href="visuel-3.css?v=67">
+<link rel="stylesheet" href="style.css?v=68">
+<link rel="stylesheet" href="visuel-2.css?v=68">
+<link rel="stylesheet" href="visuel-3.css?v=68">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}</script>
 </head>
 <body>
@@ -31,8 +31,8 @@
 
 <div id="neon"></div>
 <button id="btnQuitter" hidden>Arrêter le jeu</button>
-<button id="btnPasser" hidden>Jeu libre</button>
-<button id="btnAutreJeu" hidden title="Tire un autre mini-jeu">Passer ⏭</button>
+<button id="btnPasser" hidden>Passer ce jeu</button>
+<button id="btnPasserMinuteur" hidden title="Arrête le minuteur et passe à la manche suivante">Passer ⏭</button>
 <div id="hud" hidden><span id="hudG"></span><span id="hudD"></span></div>
 <div id="verresPanneau" hidden role="dialog" aria-modal="true" aria-labelledby="vpTitre">
   <div class="vp-boite">
@@ -369,7 +369,7 @@
 <!-- ============ MANETTE ============ -->
 <div id="manette" class="manette" hidden>
   <button id="mQuitter" hidden>Arrêter le jeu</button>
-  <button id="mPasser" hidden>Jeu libre</button>
+  <button id="mPasser" hidden>Passer ce jeu</button>
   <div id="mTourner" aria-live="polite">
     <div class="mt-tel"><span>🎮</span></div>
     <p class="mt-titre">Tourne ton téléphone</p>
@@ -535,25 +535,25 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=67"></script>
-<script src="js/classes.js?v=67"></script>
-<script src="js/base.js?v=67"></script>
-<script src="js/tv.js?v=67"></script>
-<script src="js/jeux/quiz.js?v=67"></script>
-<script src="js/personnages.js?v=67"></script>
-<script src="js/jeux/qui-est-ce.js?v=67"></script>
-<script src="js/jeux/mages.js?v=67"></script>
-<script src="js/jeux/traque.js?v=67"></script>
-<script src="js/jeux/classiques.js?v=67"></script>
-<script src="js/jeux/bolides.js?v=67"></script>
-<script src="js/jeux/grandprix.js?v=67"></script>
-<script src="js/jeux/sumo.js?v=67"></script>
-<script src="js/jeux/dessin.js?v=67"></script>
-<script src="js/jeux/bombe.js?v=67"></script>
-<script src="js/gage.js?v=67"></script>
-<script src="js/labo.js?v=67"></script>
-<script src="js/cpu.js?v=67"></script>
-<script src="js/manette.js?v=67"></script>
-<script src="js/demarrage.js?v=67"></script>
+<script src="config.js?v=68"></script>
+<script src="js/classes.js?v=68"></script>
+<script src="js/base.js?v=68"></script>
+<script src="js/tv.js?v=68"></script>
+<script src="js/jeux/quiz.js?v=68"></script>
+<script src="js/personnages.js?v=68"></script>
+<script src="js/jeux/qui-est-ce.js?v=68"></script>
+<script src="js/jeux/mages.js?v=68"></script>
+<script src="js/jeux/traque.js?v=68"></script>
+<script src="js/jeux/classiques.js?v=68"></script>
+<script src="js/jeux/bolides.js?v=68"></script>
+<script src="js/jeux/grandprix.js?v=68"></script>
+<script src="js/jeux/sumo.js?v=68"></script>
+<script src="js/jeux/dessin.js?v=68"></script>
+<script src="js/jeux/bombe.js?v=68"></script>
+<script src="js/gage.js?v=68"></script>
+<script src="js/labo.js?v=68"></script>
+<script src="js/cpu.js?v=68"></script>
+<script src="js/manette.js?v=68"></script>
+<script src="js/demarrage.js?v=68"></script>
 </body>
 </html>

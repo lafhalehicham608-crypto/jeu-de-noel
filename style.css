@@ -383,8 +383,8 @@ button.uc:disabled{filter:grayscale(.85) brightness(.55);transform:none;box-shad
 #btnPasser,#mPasser{position:fixed;z-index:8;right:max(24px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));font-size:clamp(12px,1.1vw,16px);padding:.5em 1.2em;border-color:var(--line);color:var(--mute);background:var(--bg)}
 #mPasser{bottom:auto;top:max(10px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));font-size:12px}
 #btnPasser.confirme,#mPasser.confirme{border-color:var(--fg);color:var(--fg)}
-#btnAutreJeu{position:fixed;z-index:8;right:max(24px,env(safe-area-inset-right,0px));bottom:calc(max(20px,env(safe-area-inset-bottom,0px)) + clamp(40px,3.6vw,54px));font-size:clamp(12px,1.1vw,16px);padding:.5em 1.2em;border-color:var(--line);color:var(--mute);background:var(--bg)}
-#btnAutreJeu:hover,#btnAutreJeu:focus-visible{color:var(--fg)}
+#btnPasserMinuteur{position:fixed;z-index:8;right:max(24px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));font-size:clamp(12px,1.1vw,16px);padding:.5em 1.2em;border-color:var(--line);color:var(--mute);background:var(--bg)}
+#btnPasserMinuteur:hover,#btnPasserMinuteur:focus-visible{color:var(--fg)}
 .libre-choix{display:flex;gap:clamp(14px,3vw,40px);flex-wrap:wrap;justify-content:center}
 .libre-choix .b{background:var(--bleu);border-color:var(--bleu);color:var(--bg)} .libre-choix .v{background:var(--violet);border-color:var(--violet);color:var(--bg)}
 #btnQuitter,#mQuitter{position:fixed;z-index:8;left:max(24px,env(safe-area-inset-left,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));font-size:clamp(12px,1.1vw,16px);padding:.5em 1.2em;border-color:var(--line);color:var(--mute);background:var(--bg)}

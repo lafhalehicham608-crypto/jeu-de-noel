@@ -98,7 +98,7 @@ function rendreLabo(){
   LB_GAGES.forEach(function(t){ lbTuile(g, t.nom, t.info, function(){ laboGage(t); }, t.id.indexOf("oblig")>=0 ? "or" : ""); });
   var a = $("lbAutres"); a.innerHTML = "";
   lbTuile(a, "Roulette", "Tire un mini-jeu au hasard", function(){ laboAutre("roulette"); });
-  lbTuile(a, "Choix libre", "L'écran « Jeu libre »", function(){ laboAutre("libre"); });
+  lbTuile(a, "Choix libre", "L'écran « Passer ce jeu »", function(){ laboAutre("libre"); });
   lbTuile(a, "Fin de partie", "Tableau avec des chiffres d'exemple", function(){ laboAutre("fin"); });
 }
 $("btnLabo").onclick = function(){ retourLabo(); };

@@ -28,7 +28,7 @@ Site en ligne : https://lafhalehicham608-crypto.github.io/jeu-de-noel/
 5. **Une manche** : le mini-jeu est tiré en « shuffle » (une bande de noms défile en continu de haut en bas dans un cadre doré, ralentit et s'arrête sur le jeu tiré ; l'ancienne roue reste dans le code, `TIRAGE_JEU = "roue"` dans `js/tv.js`) → on joue → le perdant reçoit un gage.
 6. **Fin de partie** : tableau par joueur (manches perdues, gages faits, verres bus).
 7. **Compteur de verres** en haut à droite, sur toute la soirée.
-8. **Passer ⏭** (petit bouton à droite, sur la télé) : abandonne le mini-jeu en cours et en tire un autre (jamais le même). **Jeu libre** (juste en dessous, et sur les téléphones) : remplace le mini-jeu par un « choix libre » joué en vrai (on indique ensuite qui a gagné).
+8. **Passer ce jeu** : remplace le mini-jeu par un « choix libre » joué en vrai (on indique ensuite qui a gagné).
 9. **Arrêter le jeu** : bouton en bas à gauche (double appui), touche Retour ou Échap.
 
 Code couleur partout : **bleu = Lui**, **violet = Elle**.
@@ -64,7 +64,7 @@ Les touches clavier pour tester sans téléphone sont indiquées dans le code de
 Ordre à l'écran :
 1. Le gage s'affiche, avec la fourchette de durée et la roue du corps s'il y en a.
 2. **Je le fais / Je bois** (seulement « Je le fais » pour un gage obligatoire).
-3. Si accepté : **roue du corps** → **tirage de la durée** (arrondie à 15 s) → **lancer le minuteur** (pause possible) → alarme « ARRÊTEZ ! » → manche suivante.
+3. Si accepté : **roue du corps** → **tirage de la durée** (arrondie à 15 s) → **lancer le minuteur** (pause possible) → alarme « ARRÊTEZ ! » → manche suivante. Pendant le minuteur, un petit bouton **Passer ⏭** en bas à droite arrête tout de suite le minuteur et passe à la manche suivante (le gage compte comme fait).
 4. **Classes de gages** : avant chaque gage, une **roue des classes** tourne sur la télé (Oral, Préli, Pénétration, Anal, Objet, Edging, Violence, Humiliation publique, Orgasme, Free use, Autres) et s'arrête sur la classe du gage tiré : le gage est tiré en premier, chaque gage disponible pour le perdant et le niveau de la partie a la même chance de tomber (une classe avec beaucoup de gages tombe donc plus souvent). Toutes les cases restent identiques pendant la rotation. Un gage non classé compte comme « Autres ». Si la banque est vide, la roue est sautée. La classe s'affiche en badge sur l'écran du gage et sur les téléphones. Dans la banque, chaque gage a un menu **Classe** (à l'ajout et dans « Modifier »), et la liste est triée par classe (les non classés en premier). Sous chaque classe, un petit bouton **+ Ajouter** ajoute un gage directement dans cette classe, ce niveau et pour ce joueur (Entrée pour valider, Maj+Entrée pour une nouvelle ligne).
 5. **Gages-jeux** : un gage peut avoir un mini-jeu qui se joue pendant son minuteur. Premier : **🚦 Feu vert · feu rouge** : la télé alterne au hasard le vert (4 à 13 s : on fait le gage) et le rouge (2,5 à 8 s : on s'arrête net), avec un son et l'écran qui se teinte ; les téléphones l'affichent aussi (et vibrent sur Android). La pause fige aussi les feux. Sans durée choisie, le gage dure entre 1 et 3 min.
 
@@ -136,7 +136,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=67` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=68` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

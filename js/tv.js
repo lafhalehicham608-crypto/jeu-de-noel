@@ -13,7 +13,7 @@ function montrer(id){
   if(id!=="gage") neon(null);
   $("btnQuitter").hidden = id==="accueil" || id==="banque" || id==="persos";
   $("btnPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","qui","mages","traque"].indexOf(id)<0;
-  $("btnAutreJeu").hidden = $("btnPasser").hidden; $("btnPasser").classList.remove("confirme"); $("btnPasser").textContent = "Jeu libre";
+  $("btnPasserMinuteur").hidden = true; $("btnPasser").classList.remove("confirme"); $("btnPasser").textContent = "Passer ce jeu";
   annulerQuitter();
   majHud();
   var p = $(id).querySelector("[data-primary]:not([disabled])") || $(id).querySelector("input,button:not([disabled])");
@@ -65,20 +65,12 @@ function libreGagne(g){
 }
 $("libreB").onclick = function(){ libreGagne("b"); };
 $("libreV").onclick = function(){ libreGagne("v"); };
-/* Passer ⏭ : on abandonne ce mini-jeu et on en tire un autre (jamais le même) */
-function autreJeu(){
-  if(ECRANS_JEUX.indexOf(S.ecran)<0) return;
-  var actuel = S.jeu && S.jeu.id ? S.jeu.id : (S.ecran!=="roulette" ? S.ecran : null);
-  S.jeu = null; touches = {}; DIRK = {b:0,v:0};
-  roulette(actuel);
-}
-$("btnAutreJeu").onclick = autreJeu;
 var passerT = null;
 $("btnPasser").onclick = function(){
   var b = $("btnPasser");
   if(b.classList.contains("confirme")){ clearTimeout(passerT); passerJeu(); return; }
-  b.classList.add("confirme"); b.textContent = "Appuie encore : jeu libre";
-  passerT = setTimeout(function(){ b.classList.remove("confirme"); b.textContent = "Jeu libre"; }, 3000);
+  b.classList.add("confirme"); b.textContent = "Appuie encore pour passer";
+  passerT = setTimeout(function(){ b.classList.remove("confirme"); b.textContent = "Passer ce jeu"; }, 3000);
 };
 /* Verres de toute la soirée : ne se remettent pas à zéro entre les parties.
    Gardés dans le navigateur de la télé, remis à zéro après 12 h sans nouveau verre. */

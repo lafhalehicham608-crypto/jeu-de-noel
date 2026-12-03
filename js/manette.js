@@ -353,9 +353,9 @@ setInterval(function(){
 $("mPasser").addEventListener("pointerdown", function(e){ e.stopPropagation(); });
 $("mPasser").onclick = function(){
   var b = $("mPasser");
-  if(b.classList.contains("confirme")){ clearTimeout(mpT); b.classList.remove("confirme"); b.textContent = "Jeu libre"; envoyer("passer",{}); return; }
-  b.classList.add("confirme"); b.textContent = "Appuie encore : jeu libre";
-  mpT = setTimeout(function(){ b.classList.remove("confirme"); b.textContent = "Jeu libre"; }, 3000);
+  if(b.classList.contains("confirme")){ clearTimeout(mpT); b.classList.remove("confirme"); b.textContent = "Passer ce jeu"; envoyer("passer",{}); return; }
+  b.classList.add("confirme"); b.textContent = "Appuie encore pour passer";
+  mpT = setTimeout(function(){ b.classList.remove("confirme"); b.textContent = "Passer ce jeu"; }, 3000);
 };
 $("mQuitter").addEventListener("pointerdown", function(e){ e.stopPropagation(); });
 $("mQuitter").onclick = function(){

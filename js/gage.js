@@ -191,6 +191,7 @@ function basculerPause(){
   else { gt.reste = Math.max(0, gt.fin - Date.now()); gt.pause = true; }
   boutonsGage(); diffuser();
 }
+$("btnPasserMinuteur").onclick = function(){ choisir("passer"); };
 function finMinuteur(){
   var gt = S.gt; gt.fini = true; feuEteindre();
   majMontre($("gMontre"), "ARRÊTEZ !", 1, "stop", "");
@@ -201,6 +202,7 @@ function finMinuteur(){
 function boutonsGage(){
   var a = $("gActions"); a.innerHTML = "";
   var gt = S.gt, gc = S.gc;
+  $("btnPasserMinuteur").hidden = !(S.ecran==="gage" && gt && gt.lance && !gt.fini);
   function bouton(txt, c, plein){ var b = document.createElement("button"); if(plein!==false){ b.className = "plein"; b.setAttribute("data-primary",""); } b.textContent = txt; b.onclick = function(){ choisir(c); }; a.appendChild(b); return b; }
   if(!S.fait){
     var f = bouton(S.oblig ? "Je le fais (obligatoire)" : "Je le fais", "fais"); if(!S.oblig) bouton("Je bois", "bois", false);
@@ -222,6 +224,11 @@ function choisir(c){
   if(c==="corps"){ tournerCorps(); return; }
   if(c==="duree"){ tirerDuree(); return; }
   if(c==="pause"){ basculerPause(); return; }
+  if(c==="passer"){
+    if(!gt || !gt.lance || gt.fini) return;
+    gt.fini = true; $("btnPasserMinuteur").hidden = true;
+    S.st[S.perdant].fait++; S.tot[S.perdant].fait++; bip(990, 0.12, 0.06); mancheSuivante(); return;
+  }
   if(c==="go"){
     if(S.fait!==true || !gt || !gt.duree || gt.lance || (gc && !gc.vu)) return;
     gt.lance = true; demarrerMinuteur(); bip(1320, 0.15, 0.07); boutonsGage(); diffuser(); return;
