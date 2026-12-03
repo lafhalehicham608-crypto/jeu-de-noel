@@ -77,9 +77,16 @@ function clAmpoules(fn){ Array.prototype.forEach.call($("clSvg").querySelectorAl
 
 /* ---------- Tirage : la roue tourne, puis le gage de la classe tombe ---------- */
 function roueClasses(demo){
-  var dispo = demo ? CLASSES.map(function(c){ return c.id; }) : classesDispo();
-  if(!dispo.length){ S.gclasse = null; afficherGage(); return; }
-  var choix = dispo[rnd(dispo.length)], idx = CLASSES.findIndex(function(c){ return c.id===choix; });
+  /* Le gage est tiré d'abord, chaque gage disponible a la même chance ; la roue tombe ensuite sur sa classe */
+  var gage = null, choix;
+  if(demo){ choix = CLASSES[rnd(CLASSES.length)].id; }
+  else {
+    if(!classesDispo().length){ S.gclasse = null; afficherGage(); return; }
+    gage = tirerGage();
+    if(gage.exemple){ S.gclasse = null; afficherGage(gage); return; }
+    choix = classeDe(gage);
+  }
+  var idx = CLASSES.findIndex(function(c){ return c.id===choix; });
   S.gclasse = null;
   montrer("classe");
   $("classe").className = "screen "+S.perdant;
@@ -101,11 +108,11 @@ function roueClasses(demo){
     $("clRoue").setAttribute("transform","rotate("+rotCl.toFixed(2)+")");
     var s = Math.floor(((((-rotCl) % 360) + 360) % 360) / seg);
     if(s!==dernier){ dernier = s; bip(1400 + s*60, 0.035, 0.05); var k=0; clAmpoules(function(a){ a.classList.toggle("on", (k++ + s) % 2 === 0); }); $("clCentre").textContent = CLASSES[s].emoji; }
-    if(p<1) requestAnimationFrame(frame); else { rotCl = rotCl % 360; arriveeClasse(choix, idx, g0); }
+    if(p<1) requestAnimationFrame(frame); else { rotCl = rotCl % 360; arriveeClasse(choix, idx, g0, gage); }
   }
   plus_tard(function(){ requestAnimationFrame(frame); }, 600);
 }
-function arriveeClasse(choix, idx, g0){
+function arriveeClasse(choix, idx, g0, gage){
   var c = CLASSE[choix];
   $("clSvg").classList.add("pose");
   $("clSeg"+idx).classList.add("gagne"); $("clEt"+idx).classList.add("gagne");
@@ -118,7 +125,6 @@ function arriveeClasse(choix, idx, g0){
   plus_tard(function(){
     if(g0!==gen) return;
     $("clSvg").classList.remove("pose");
-    var g = tirerGage(choix);
-    afficherGage(g);
+    afficherGage(gage || tirerGage(choix));
   }, 2600);
 }
