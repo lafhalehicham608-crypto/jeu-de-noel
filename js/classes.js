@@ -11,7 +11,7 @@ var CLASSES = [
   {id:"humiliation", nom:"Humiliation publique", court:"Humiliation", emoji:"🙈", c1:"#7fe0a0", c2:"#14603a"},
   {id:"orgasme",     nom:"Orgasme",     emoji:"💦", c1:"#6fb6ff", c2:"#123f8a"},
   {id:"freeuse",     nom:"Free use",    emoji:"🔓", c1:"#ffd166", c2:"#8a5a00"},
-  {id:"autres",      nom:"Autres",      emoji:"🎲", c1:"#f3d98b", c2:"#9a7330"}
+  {id:"autres",      nom:"Autres",      emoji:"🎲", c1:"#a9a3c2", c2:"#3b3652"}
 ];
 var CLASSE = {}; CLASSES.forEach(function(c){ CLASSE[c.id] = c; });
 /* un gage sans classe compte comme « Autres » */
@@ -86,7 +86,7 @@ function roueClasses(demo){
   $("clQui").textContent = "Gage pour "+S.noms[S.perdant];
   $("clNom").textContent = ""; $("clNom").className = "";
   construireRoueClasses();
-  CLASSES.forEach(function(c,i){ $("clSeg"+i).classList.toggle("vide", dispo.indexOf(c.id)<0); });
+  /* toutes les cases restent pareilles pendant que ça tourne : on ne devine rien avant l'arrêt */
   neon(S.perdant);
   var n = CLASSES.length, seg = 360/n;
   var cible = (((-(idx*seg + seg/2 + (Math.random()-0.5)*seg*0.7)) % 360) + 360) % 360;
