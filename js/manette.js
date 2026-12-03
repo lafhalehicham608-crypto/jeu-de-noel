@@ -150,6 +150,11 @@ function rendreUnoManette(u, noms){
   }
 }
 function lireDirManette(peers){
+  var garde = S.cpu ? {j:JOY[S.cpu], d:DIRM[S.cpu], n:NITM[S.cpu]} : null;
+  lireDirManette2(peers);
+  if(garde){ JOY[S.cpu] = garde.j; DIRM[S.cpu] = garde.d; NITM[S.cpu] = garde.n; }
+}
+function lireDirManette2(peers){
   var d = {b:0,v:0}, joy = {b:{x:0,y:0}, v:{x:0,y:0}};
   peers.forEach(function(p){ var pr = p.presence; if(pr && pr.role==="manette" && pr.joy && (pr.cote==="b" || pr.cote==="v")) joy[pr.cote] = {x:+pr.joy.x||0, y:+pr.joy.y||0}; });
   JOY = joy;

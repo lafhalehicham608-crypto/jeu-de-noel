@@ -90,6 +90,7 @@ function rendreLabo(){
   lbChoix($("lbApres"), [{v:"gage", nom:"Gage puis retour"},{v:"retour", nom:"Retour direct"}], LABO.apres, function(v){ LABO.apres = v; });
   var els = [{v:"", nom:"Hasard"}]; Object.keys(ELEMENTS).forEach(function(k){ els.push({v:k, nom:ELEMENTS[k].nom || (k.charAt(0).toUpperCase()+k.slice(1))}); });
   lbChoix($("lbElement"), els, LABO.el, function(v){ LABO.el = v; });
+  lbChoix($("lbCpu"), [{v:"", nom:"Humain"},{v:"v", nom:"🤖 CPU"}], S.cpu||"", function(v){ S.cpu = v||null; if(!v) cpuReset(); majCpuBouton(); });
   lbChoix($("lbPerdant"), [{v:"b", nom:S.noms.b||"Lui", cls:"b"},{v:"v", nom:S.noms.v||"Elle", cls:"v"}], LABO.perdant, function(v){ LABO.perdant = v; });
   var j = $("lbJeux"); j.innerHTML = "";
   JEUX.forEach(function(x){ lbTuile(j, x.nom, LB_JEUX_INFO[x.id]||x.type, function(){ laboJeu(x.id); }); });

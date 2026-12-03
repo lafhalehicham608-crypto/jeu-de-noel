@@ -169,6 +169,7 @@ function majNoms(){
   $("btnParti").disabled = !(S.noms.b && S.noms.v);
   /* mode « prêt » : les deux ont validé leur prénom sur leur téléphone → la partie démarre seule */
   if(!S.prets) S.prets = {b:false, v:false};
+  if(S.cpu && S.noms.v) S.prets.v = true;
   ["b","v"].forEach(function(s){ if(!S.noms[s]) S.prets[s] = false; });
   $("carteB").classList.toggle("valide", !!S.prets.b); $("carteV").classList.toggle("valide", !!S.prets.v);
   var tous = S.ecran==="joueurs" && S.prets.b && S.prets.v && S.noms.b && S.noms.v;
@@ -270,7 +271,9 @@ function roulette(){
   $("rouletteNom").textContent = "";
   construireRoue();
   JEUX.forEach(function(j,i){ $("seg"+i).classList.remove("gagne"); $("lbl"+i).classList.remove("gagne-t"); $("typ"+i).classList.remove("gagne-t"); });
-  var n = JEUX.length, seg = 360/n, choix = rnd(n);
+  var n = JEUX.length, seg = 360/n, permis = [];
+  JEUX.forEach(function(j,i){ if(!S.cpu || CPU_SANS.indexOf(j.id)<0) permis.push(i); });
+  var choix = permis[rnd(permis.length)];
   var cible = (((-(choix*seg + seg/2 + (Math.random()-0.5)*seg*0.6)) % 360) + 360) % 360;
   var depart = rot, fin = depart + 360*5 + (((cible - depart) % 360) + 360) % 360;
   var duree = 5200, g0 = gen, dernier = null, t0 = null;
