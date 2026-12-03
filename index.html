@@ -14,9 +14,9 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=52">
-<link rel="stylesheet" href="visuel-2.css?v=52">
-<link rel="stylesheet" href="visuel-3.css?v=52">
+<link rel="stylesheet" href="style.css?v=53">
+<link rel="stylesheet" href="visuel-2.css?v=53">
+<link rel="stylesheet" href="visuel-3.css?v=53">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}</script>
 </head>
 <body>
@@ -251,6 +251,7 @@
     <p class="texte" id="gTexte"></p>
     <p class="sub" id="gDuree"></p>
     <div class="rc" id="gCorps" hidden></div>
+    <div class="feu" id="gFeu" hidden><span class="feu-lampe"></span><span class="feu-txt" id="gFeuTxt"></span></div>
     <div class="montre" id="gMontre" hidden></div>
     <p class="sub" id="gNote"></p>
     <div class="actions" id="gActions"></div>
@@ -288,6 +289,7 @@
         <textarea id="bqTexte" rows="3" maxlength="6000" placeholder="Écris un gage. Pour en ajouter plusieurs d'un coup, mets-en un par ligne."></textarea>
         <div class="bq-duree"><span class="sub">Minuteur (facultatif) : entre</span><select id="bqDmin" aria-label="Durée minimale"></select><span class="sub">et</span><select id="bqDmax" aria-label="Durée maximale"></select></div>
         <div class="bq-duree"><span class="sub">Roue du corps (facultatif) :</span><select id="bqCorps" aria-label="Roue du corps"></select></div>
+        <div class="bq-duree"><span class="sub">Mini-jeu (facultatif) :</span><select id="bqJeu" aria-label="Mini-jeu du gage"></select></div>
         <label class="bq-oblig"><input type="checkbox" id="bqOblig"> <span>🔒 Gage obligatoire</span> <small id="bqObligN"></small></label>
         <p class="bq-astuce">Avec un minuteur, écris X à l'endroit du temps. Avec la roue du corps, écris Z à l'endroit de la partie du corps. Exemple : « Embrasse-moi sur Z pendant X ».</p>
         <div class="row"><button class="plein" id="bqAjouter" data-primary>Ajouter</button><span class="sub" id="bqMsg"></span></div>
@@ -516,23 +518,23 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=52"></script>
-<script src="js/base.js?v=52"></script>
-<script src="js/tv.js?v=52"></script>
-<script src="js/jeux/quiz.js?v=52"></script>
-<script src="js/personnages.js?v=52"></script>
-<script src="js/jeux/qui-est-ce.js?v=52"></script>
-<script src="js/jeux/mages.js?v=52"></script>
-<script src="js/jeux/traque.js?v=52"></script>
-<script src="js/jeux/classiques.js?v=52"></script>
-<script src="js/jeux/bolides.js?v=52"></script>
-<script src="js/jeux/grandprix.js?v=52"></script>
-<script src="js/jeux/sumo.js?v=52"></script>
-<script src="js/jeux/dessin.js?v=52"></script>
-<script src="js/jeux/bombe.js?v=52"></script>
-<script src="js/gage.js?v=52"></script>
-<script src="js/labo.js?v=52"></script>
-<script src="js/manette.js?v=52"></script>
-<script src="js/demarrage.js?v=52"></script>
+<script src="config.js?v=53"></script>
+<script src="js/base.js?v=53"></script>
+<script src="js/tv.js?v=53"></script>
+<script src="js/jeux/quiz.js?v=53"></script>
+<script src="js/personnages.js?v=53"></script>
+<script src="js/jeux/qui-est-ce.js?v=53"></script>
+<script src="js/jeux/mages.js?v=53"></script>
+<script src="js/jeux/traque.js?v=53"></script>
+<script src="js/jeux/classiques.js?v=53"></script>
+<script src="js/jeux/bolides.js?v=53"></script>
+<script src="js/jeux/grandprix.js?v=53"></script>
+<script src="js/jeux/sumo.js?v=53"></script>
+<script src="js/jeux/dessin.js?v=53"></script>
+<script src="js/jeux/bombe.js?v=53"></script>
+<script src="js/gage.js?v=53"></script>
+<script src="js/labo.js?v=53"></script>
+<script src="js/manette.js?v=53"></script>
+<script src="js/demarrage.js?v=53"></script>
 </body>
 </html>

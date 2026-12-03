@@ -11,6 +11,9 @@ function finManche(perdant, detail){
 }
 function afficherGage(g){
   g = (g && g.texte) ? g : tirerGage(); S.fait = false;
+  S.gj = JEUX_GAGE[g.jeu] ? g.jeu : null;
+  if(S.gj && !(g.dmin && g.dmax)){ g.dmin = JEUX_GAGE[S.gj].dmin; g.dmax = JEUX_GAGE[S.gj].dmax; }
+  feuEteindre();
   S.gtexte = g.texte;
   S.gt = (g.dmin && g.dmax) ? {dmin:g.dmin, dmax:g.dmax, duree:0, tirage:false, fin:0, reste:0, pause:false, fini:false} : null;
   S.gc = CORPS[g.corps] ? {type:g.corps, res:"", tourne:false, vu:false} : null;
@@ -43,6 +46,7 @@ function afficherTexteGage(){
   if(gt && !gt.duree) notes.push(gt.dmin===gt.dmax ? "⏱ Ce gage dure "+fmtDuree(gt.dmin) : "⏱ Ce gage durera entre "+fmtDuree(gt.dmin)+" et "+fmtDuree(gt.dmax)+", tiré au hasard");
   else if(gt && !aX) notes.push("Pendant "+fmtDuree(gt.duree));
   if(gc && !gc.res) notes.push("◎ La partie du corps sera tirée à la roue");
+  if(S.gj) notes.push(JEUX_GAGE[S.gj].icone+" "+JEUX_GAGE[S.gj].nom+" : "+JEUX_GAGE[S.gj].regle);
   if(notes.length) info.appendChild(document.createTextNode((info.textContent ? "   ·   " : "") + notes.join("   ·   ")));
 }
 function etiquetteCorps(gc){
@@ -173,6 +177,7 @@ function demarrerMinuteur(){
     if(g0!==gen || S.gt!==gt || gt.fini) return;
     var r = resteMinuteur(gt);
     if(r<=0){ finMinuteur(); return; }
+    if(S.gj==="feu" && !gt.pause) feuTick(gt, r);
     majMontre($("gMontre"), fmtChrono(r), r/(gt.duree*1000), gt.pause ? "pause" : (r<=10000 ? "urgent" : ""), gt.pause ? "pause" : "");
     setTimeout(tick, 200);
   })();
@@ -184,7 +189,7 @@ function basculerPause(){
   boutonsGage(); diffuser();
 }
 function finMinuteur(){
-  var gt = S.gt; gt.fini = true;
+  var gt = S.gt; gt.fini = true; feuEteindre();
   majMontre($("gMontre"), "ARRÊTEZ !", 1, "stop", "");
   var n = 0; (function sonne(){ if(n>=10) return; bip(n%2 ? 1175 : 880, 0.2, 0.09); n++; plus_tard(sonne, 260); })();
   boutonsGage(); diffuser();
@@ -228,7 +233,28 @@ function choisir(c){
     S.st[S.perdant].fait++; S.tot[S.perdant].fait++; mancheSuivante();
   }
 }
+/* Feu vert · feu rouge : les changements sont calés sur le temps restant, donc la pause les fige aussi */
+function feuTick(gt, r){
+  if(!gt.feu){ gt.feu = "vert"; gt.feuSeuil = r - feuDuree("vert"); feuAfficher(gt.feu); diffuser(); return; }
+  if(r > gt.feuSeuil) return;
+  gt.feu = gt.feu==="vert" ? "rouge" : "vert";
+  gt.feuSeuil = r - feuDuree(gt.feu);
+  feuAfficher(gt.feu); diffuser();
+}
+function feuDuree(c){ return c==="vert" ? 4000 + Math.random()*9000 : 2500 + Math.random()*5500; }
+function feuAfficher(c){
+  var f = $("gFeu"); f.hidden = false; f.className = "feu "+c;
+  $("gFeuTxt").textContent = c==="vert" ? "Feu vert · vas-y" : "Feu rouge · stop !";
+  $("gage").classList.toggle("feu-vert", c==="vert"); $("gage").classList.toggle("feu-rouge", c==="rouge");
+  if(c==="vert"){ bip(660, 0.12, 0.08); plus_tard(function(){ bip(990, 0.18, 0.08); }, 120); }
+  else { bip(330, 0.35, 0.12); plus_tard(function(){ bip(247, 0.4, 0.12); }, 180); }
+}
+function feuEteindre(){
+  var f = $("gFeu"); if(f) f.hidden = true;
+  var g = $("gage"); if(g){ g.classList.remove("feu-vert"); g.classList.remove("feu-rouge"); }
+}
 function mancheSuivante(){
+  feuEteindre(); S.gj = null;
   S.jeu = null; S.perdant = null; S.fait = false; S.gt = null; S.gc = null; S.oblig = false;
   if(S.labo){ retourLabo(); return; }
   if(S.manche >= nbManches()){ finPartie(); return; }

@@ -65,6 +65,7 @@ Ordre à l'écran :
 1. Le gage s'affiche, avec la fourchette de durée et la roue du corps s'il y en a.
 2. **Je le fais / Je bois** (seulement « Je le fais » pour un gage obligatoire).
 3. Si accepté : **roue du corps** → **tirage de la durée** (arrondie à 15 s) → **lancer le minuteur** (pause possible) → alarme « ARRÊTEZ ! » → manche suivante.
+4. **Gages-jeux** : un gage peut avoir un mini-jeu qui se joue pendant son minuteur. Premier : **🚦 Feu vert · feu rouge** : la télé alterne au hasard le vert (4 à 13 s : on fait le gage) et le rouge (2,5 à 8 s : on s'arrête net), avec un son et l'écran qui se teinte ; les téléphones l'affichent aussi (et vibrent sur Android). La pause fige aussi les feux. Sans durée choisie, le gage dure entre 1 et 3 min.
 
 Dans le texte d'un gage :
 - **X** = l'endroit où s'écrit la durée tirée ;
@@ -81,7 +82,7 @@ Dans le texte d'un gage :
 ## 2. Banque à gages
 
 - Objectif : 500 gages. Classement **Lui / Elle** et **Medium / Hard / Impossible**.
-- Options par gage : **minuteur** (durée min / max), **roue du corps** (féminine ou masculine), **gage obligatoire** (pas de « Je bois », **3 maximum par personne**, badge doré).
+- Options par gage : **minuteur** (durée min / max), **roue du corps** (féminine ou masculine), **gage obligatoire** (pas de « Je bois », **3 maximum par personne**, badge doré), **mini-jeu** (gage-jeu, voir plus bas).
 - Écrire est libre ; lire les gages est protégé par un code.
 - **Personnages** : bouton en haut de la banque. Liste des personnages de « Qui est-ce ? », ajout d'images (Ctrl+V ou photo), thèmes et questions personnalisés.
 - **Mode banque seule** : ajouter `#banque` à l'adresse (avec le lien privé la première fois) pour remplir la banque depuis un téléphone sans prendre la place de la télé.
@@ -129,7 +130,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=52` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=53` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

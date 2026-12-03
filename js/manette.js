@@ -58,7 +58,7 @@ function etat(){
     qz = {n:U.n, texte:U.q.texte, opts:U.q.opts, phase:U.phase, rep:U.rep, bonne: U.phase==="revele" ? U.q.bonne : null, score:U.score, msg:U.msg||""};
   }
   var gt = null;
-  if(S.ecran==="gage" && S.gt){ var G = S.gt; gt = {dmin:G.dmin, dmax:G.dmax, duree:G.duree, tirage:G.tirage, pause:G.pause, fini:G.fini, lance:!!G.lance, reste: G.lance ? resteMinuteur(G) : 0}; }
+  if(S.ecran==="gage" && S.gt){ var G = S.gt; gt = {dmin:G.dmin, dmax:G.dmax, duree:G.duree, tirage:G.tirage, pause:G.pause, fini:G.fini, lance:!!G.lance, reste: G.lance ? resteMinuteur(G) : 0, jeu:S.gj||"", feu:G.feu||""}; }
   var gc = (S.ecran==="gage" && S.gc) ? {type:S.gc.type, res:S.gc.res, tourne:S.gc.tourne, vu:S.gc.vu} : null;
   var qq = null;
   if(S.ecran==="qui" && U && U.id==="qui"){
@@ -265,7 +265,7 @@ function rendreManette(e){
     var box = $("mGageBtns"); box.className = "m-gage "+e.perdant;
     var gt = e.gt, gc = e.gc, moi = e.perdant===COTE, qui = noms[e.perdant]||"L'autre";
     if(gt && gt.lance && !gt.fini){ mChrono.fin = Date.now() + (gt.reste||0); mChrono.pause = !!gt.pause; mChrono.reste = gt.reste||0; mChrono.total = (gt.duree||1)*1000; }
-    var cle = e.perdant+"|"+e.fait+"|"+e.manche+"|"+(e.oblig?1:0)+"|"+(gt ? [gt.duree, gt.tirage, gt.pause, gt.fini, gt.lance].join(",") : "")+"|"+(gc ? [gc.res, gc.tourne, gc.vu].join(",") : "");
+    var cle = e.perdant+"|"+e.fait+"|"+e.manche+"|"+(e.oblig?1:0)+"|"+(gt ? [gt.duree, gt.tirage, gt.pause, gt.fini, gt.lance, gt.feu].join(",") : "")+"|"+(gc ? [gc.res, gc.tourne, gc.vu].join(",") : "");
     if(box.getAttribute("data-k")!==cle){
       box.setAttribute("data-k",cle); box.innerHTML = "";
       var btn = function(txt, c, plein){ var b = el("button", (plein===false ? "" : "plein ")+"m-gros", txt); b.onclick = function(){ envoyer("choix", c==="pause" ? {c:"pause"} : {c:c, side:COTE}); }; box.appendChild(b); return b; };
@@ -276,6 +276,7 @@ function rendreManette(e){
       else if(e.fait===false){
         if(gt && !gt.duree) info(gt.dmin===gt.dmax ? "⏱ Ce gage dure "+fmtDuree(gt.dmin) : "⏱ Ce gage durera entre "+fmtDuree(gt.dmin)+" et "+fmtDuree(gt.dmax)+", tiré au hasard");
         if(gc && !gc.res) info("◎ La partie du corps sera tirée à la roue");
+        if(gt && JEUX_GAGE[gt.jeu]) info(JEUX_GAGE[gt.jeu].icone+" "+JEUX_GAGE[gt.jeu].nom+" : "+JEUX_GAGE[gt.jeu].regle);
         if(e.oblig){ var ob = el("p","m-oblig","🔒 Gage exceptionnel · obligatoire"); box.appendChild(ob); info("Impossible de boire pour y échapper."); }
         if(moi){ btn(e.oblig ? "Je le fais (obligatoire)" : "Je le fais", "fais"); if(!e.oblig) btn("Je bois", "bois", false); }
         else info("C'est à "+qui+" de choisir : le faire ou boire.");
@@ -290,6 +291,7 @@ function rendreManette(e){
       } else if(gt && !gt.lance){
         if(moi) btn("Lancer le minuteur", "go"); else info(qui+" va lancer le minuteur.");
       } else if(gt){
+        if(gt.feu && !gt.fini){ var fz = el("div","feu "+gt.feu); fz.appendChild(el("span","feu-lampe")); fz.appendChild(el("span","feu-txt", gt.feu==="vert" ? "Feu vert · vas-y" : "Feu rouge · stop !")); box.appendChild(fz); try{ if(navigator.vibrate) navigator.vibrate(gt.feu==="rouge" ? [120,60,120] : 60); }catch(err){} }
         var mc = el("div","montre m-montre"); mc.id = "mChrono"; mc.style.color = "var(--"+(e.perdant==="b"?"bleu":"violet")+")"; box.appendChild(mc);
         if(gt.fini){ majMontre(mc, "ARRÊTEZ !", 1, "stop", ""); if(moi) btn("Manche suivante", "fait"); }
         else { majMontre(mc, fmtChrono(gt.reste||0), (gt.reste||0)/((gt.duree||1)*1000), gt.pause ? "pause" : "", gt.pause ? "pause" : ""); btn(gt.pause ? "Reprendre" : "Pause", "pause", false); }
