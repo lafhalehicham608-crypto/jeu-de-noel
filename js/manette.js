@@ -71,7 +71,7 @@ function etat(){
   if(S.ecran==="traque" && U && U.id==="traque") tq = {manche:U.manche, wins:U.wins, pret:tqEtatPouvoirs(), proche:!!U.proche, phase:U.phase};
   var ds = (S.ecran==="dessin" && U && U.id==="dessin") ? dsResume() : null;
   var bm = (S.ecran==="bombe" && U && U.id==="bombe") ? bmResume() : null;
-  return {bombe:bm, dessin:ds, traque:tq, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, oblig:S.ecran==="gage" && !!S.oblig};
+  return {bombe:bm, dessin:ds, traque:tq, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null};
 }
 function diffuser(){
   if(room && !estManette){ room.emit("etat", etat()).catch(function(){}); }
@@ -261,7 +261,7 @@ function rendreManette(e){
     mMontrer("m-pads");
   } else if(e.ecran==="gage" && (e.perdant==="b"||e.perdant==="v")){
     mMontrer("m-gage");
-    $("mGageQui").textContent = "Gage pour "+(noms[e.perdant]||"");
+    $("mGageQui").textContent = "Gage pour "+(noms[e.perdant]||"")+(CLASSE[e.gclasse] ? "  ·  "+CLASSE[e.gclasse].emoji+" "+CLASSE[e.gclasse].nom : "");
     var box = $("mGageBtns"); box.className = "m-gage "+e.perdant;
     var gt = e.gt, gc = e.gc, moi = e.perdant===COTE, qui = noms[e.perdant]||"L'autre";
     if(gt && gt.lance && !gt.fini){ mChrono.fin = Date.now() + (gt.reste||0); mChrono.pause = !!gt.pause; mChrono.reste = gt.reste||0; mChrono.total = (gt.duree||1)*1000; }
@@ -299,6 +299,10 @@ function rendreManette(e){
         if(moi) btn("C'est fait", "fait"); else info(qui+" fait son gage. Surveille bien !");
       }
     }
+  } else if(e.ecran==="classe"){
+    mMontrer("m-ok"); $("mOk").hidden = true;
+    var ce = CLASSE[e.gclasse];
+    $("mOkTitre").textContent = ce ? "Classe du gage : "+ce.emoji+" "+ce.nom : "La roue des gages tourne…";
   } else if(e.ecran==="roulette" || e.ecran==="resultat" || e.ecran==="banque" || e.ecran==="persos" || e.ecran==="qui" || e.ecran==="labo"){
     mMontrer("m-ok"); $("mOkTitre").textContent = e.ecran==="roulette" ? "Tirage du mini-jeu…" : e.ecran==="banque" ? "Banque à gages ouverte sur la télé" : e.ecran==="persos" ? "Personnages ouverts sur la télé" : e.ecran==="labo" ? "Labo ouvert sur la télé" : e.ecran==="qui" ? "Qui est-ce ? · regarde la télé" : "Résultat à l'écran";
     $("mOk").hidden = true;

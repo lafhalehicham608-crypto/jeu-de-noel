@@ -7,11 +7,12 @@ function finManche(perdant, detail){
   if(S.labo && LABO.apres==="retour"){ $("resTitre").textContent = S.noms[autre(perdant)]+" gagne la manche"; $("resSub").textContent = detail; plus_tard(retourLabo, 2600); return; }
   $("resTitre").textContent = S.noms[autre(perdant)]+" gagne la manche";
   $("resSub").textContent = detail;
-  plus_tard(afficherGage, 2400);
+  plus_tard(function(){ roueClasses(); }, 2400);
 }
 function afficherGage(g){
   g = (g && g.texte) ? g : tirerGage(); S.fait = false;
   S.gj = JEUX_GAGE[g.jeu] ? g.jeu : null;
+  S.gclasse = g.exemple ? null : (g.labo ? (CLASSE[g.classe] ? g.classe : null) : classeDe(g));
   if(S.gj && !(g.dmin && g.dmax)){ g.dmin = JEUX_GAGE[S.gj].dmin; g.dmax = JEUX_GAGE[S.gj].dmax; }
   feuEteindre();
   S.gtexte = g.texte;
@@ -21,6 +22,8 @@ function afficherGage(g){
   montrer("gage");
   $("gage").className = "screen "+S.perdant;
   $("gQui").textContent = S.noms[S.perdant];
+  var gcl = $("gClasse"), cl = CLASSE[S.gclasse]; gcl.hidden = !cl;
+  if(cl){ gcl.textContent = cl.emoji+"  "+cl.nom; gcl.style.setProperty("--c1", cl.c1); gcl.style.setProperty("--c2", cl.c2); }
   $("gMontre").hidden = true; $("gCorps").hidden = true; $("gCorps").innerHTML = "";
   afficherTexteGage();
   $("gOblig").hidden = !S.oblig; $("gage").classList.toggle("oblig", S.oblig);
@@ -254,7 +257,7 @@ function feuEteindre(){
   var g = $("gage"); if(g){ g.classList.remove("feu-vert"); g.classList.remove("feu-rouge"); }
 }
 function mancheSuivante(){
-  feuEteindre(); S.gj = null;
+  feuEteindre(); S.gj = null; S.gclasse = null;
   S.jeu = null; S.perdant = null; S.fait = false; S.gt = null; S.gc = null; S.oblig = false;
   if(S.labo){ retourLabo(); return; }
   if(S.manche >= nbManches()){ finPartie(); return; }

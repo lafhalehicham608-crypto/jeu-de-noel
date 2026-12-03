@@ -831,3 +831,28 @@ body.m-action #mInstaller{display:none}
 #gage.feu-vert .texte,#gage.feu-rouge .texte{font-size:clamp(22px,3.2vw,52px)!important}
 #gage.feu-vert #gDuree,#gage.feu-rouge #gDuree,#gage.feu-vert #gNote,#gage.feu-rouge #gNote{display:none}
 #gage.feu-vert .montre,#gage.feu-rouge .montre{--w:min(24vh,230px);margin:1.5vh auto 0}
+/* Roue des classes de gages */
+#classe .eyebrow{margin-bottom:1vh}
+.cl-zone{width:min(66vh,84vw);aspect-ratio:1;max-width:100%;position:relative}
+.cl-zone::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(255,200,140,.22),transparent 70%);filter:blur(30px);animation:clHalo 2.4s ease-in-out infinite alternate}
+@keyframes clHalo{to{transform:scale(1.12);opacity:.6}}
+.cl-zone svg{position:relative;width:100%;height:100%;overflow:visible;display:block}
+.cl-seg{stroke:rgba(0,0,0,.35);stroke-width:.6;transition:opacity .4s,filter .4s}
+.cl-seg.vide{opacity:.32;filter:saturate(.3)}
+.cl-sep{stroke:rgba(255,236,190,.75);stroke-width:1.2}
+.cl-emoji{font-size:19px}
+.cl-nom{font-family:var(--text,system-ui);font-weight:800;fill:#fff;letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:2.2px}
+.cl-amp{fill:rgba(255,240,210,.25);transition:fill .1s}
+.cl-amp.on{fill:#fff4d6}
+.cl-centre{font-size:17px}
+.cl-zone svg.pose .cl-seg:not(.gagne){opacity:.35;filter:saturate(.4) brightness(.7)}
+.cl-seg.gagne{filter:brightness(1.25) drop-shadow(0 0 10px #fff)}
+.cl-et.gagne{animation:clPulse .55s ease-in-out 4 alternate}
+@keyframes clPulse{to{opacity:.55}}
+#clNom{min-height:1.3em;margin-top:1vh;font-family:var(--display,inherit);font-size:clamp(34px,5.4vw,84px);font-weight:700;letter-spacing:.02em;opacity:0;transform:scale(.6);
+  background:linear-gradient(100deg,var(--c1,#fff),#fff 45%,var(--c1,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px var(--c2,#fff))}
+#clNom.on{opacity:1;transform:scale(1);transition:opacity .35s,transform .55s cubic-bezier(.2,1.6,.4,1)}
+.g-classe{display:inline-block;margin:0 auto .6em;padding:.3em 1.1em;border-radius:999px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:clamp(14px,1.5vw,22px);color:#fff;
+  background:linear-gradient(180deg,var(--c1,#888),var(--c2,#444));box-shadow:0 6px 24px color-mix(in srgb,var(--c2,#444) 60%,transparent);text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.bq-classe{display:inline-block;margin-right:.5em;padding:.05em .6em;border-radius:999px;font-size:.8em;font-weight:700;background:rgba(255,255,255,.1)}
+.bq-classe.non{opacity:.55;font-style:italic}

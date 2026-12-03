@@ -1,14 +1,14 @@
 /* Le Jeu de Noël · Écrans de la télé : accueil, joueurs, modes, intro de partie, roulette des mini-jeux */
 "use strict";
 /* ---------- Affichage TV ---------- */
-var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","qui","mages","traque","libre","resultat","gage","fin","banque","persos","labo"];
+var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","qui","mages","traque","libre","resultat","classe","gage","fin","banque","persos","labo"];
 function montrer(id){
   gen++;
   S.ecran = id;
   document.body.setAttribute("data-ecran", id);
   document.body.classList.toggle("ecran-canvas", ["course","duel","gp","sumo","mages","traque","bombe"].indexOf(id)>=0);
   ECRANS.forEach(function(e){$(e).hidden = e!==id});
-  $("hud").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","qui","mages","traque","libre","resultat","gage","modes","labo","fin"].indexOf(id)<0;
+  $("hud").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","qui","mages","traque","libre","resultat","classe","gage","modes","labo","fin"].indexOf(id)<0;
   if($("hud").hidden && !$("verresPanneau").hidden) fermerVerres();
   if(id!=="gage") neon(null);
   $("btnQuitter").hidden = id==="accueil" || id==="banque" || id==="persos";

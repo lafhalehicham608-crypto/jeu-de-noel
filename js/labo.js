@@ -18,6 +18,7 @@ var LB_GAGES = [
   {id:"complet", nom:"Minuteur + roue", info:"Roue, puis durée, puis minuteur", g:{texte:"Gage test : masse Z de l'autre pendant X.", dmin:15, dmax:60, corps:"auto"}},
   {id:"feu", nom:"Feu vert · feu rouge", info:"Gage-jeu : vert tu fais, rouge tu t'arrêtes", g:{texte:"Gage test : fais des squats, au rouge tu te figes.", dmin:45, dmax:45, jeu:"feu"}},
   {id:"oblig", nom:"Gage obligatoire", info:"Pas de « Je bois », cadre doré", g:{texte:"Gage test obligatoire : fais 10 squats.", obligatoire:true}},
+  {id:"classes", nom:"Roue des classes", info:"La roue tourne, puis un gage de la classe tombe", g:null},
   {id:"banque", nom:"Tiré de la banque", info:"Un vrai gage, selon le niveau choisi", g:null},
   {id:"bq-oblig", nom:"Obligatoire de la banque", info:"Un des gages obligatoires enregistrés", g:null}
 ];
@@ -38,6 +39,7 @@ function laboJeu(id){ reinitLabo(); demarrer(id); }
 function laboGage(t){
   reinitLabo();
   var s = LABO.perdant, pour = s==="b" ? "lui" : "elle", g = null;
+  if(t.id==="classes"){ S.perdant = s; roueClasses(!classesDispo().length); return; }
   if(t.id==="banque"){
     var niv = SEQUENCE[S.partie].niveaux, dispo = BANQUE.filter(function(x){ return x.pour===pour && niv.indexOf(x.niveau)>=0; });
     if(!dispo.length){ laboMessage("La banque n'a pas de gage "+niv.map(function(n){ return NOM_NIV[n]; }).join(" ou ")+" pour "+pour+"."); return; }
@@ -52,7 +54,7 @@ function laboGage(t){
     g.labo = true; g.niveau = "medium";
   }
   S.perdant = s;
-  afficherGage({niveau:g.niveau, texte:g.texte, dmin:g.dmin, dmax:g.dmax, corps:g.corps, jeu:g.jeu, obligatoire:!!g.obligatoire, labo:!!g.labo});
+  afficherGage({niveau:g.niveau, texte:g.texte, dmin:g.dmin, dmax:g.dmax, corps:g.corps, jeu:g.jeu, classe:g.classe, obligatoire:!!g.obligatoire, labo:!!g.labo});
 }
 function laboAutre(id){
   reinitLabo();
