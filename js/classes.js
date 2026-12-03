@@ -6,6 +6,8 @@ var CLASSES = [
   {id:"penetration", nom:"Pénétration", emoji:"❤️‍🔥", c1:"#ff5a5a", c2:"#8f0f1f"},
   {id:"objet",       nom:"Objet",       emoji:"🎁", c1:"#c58bff", c2:"#5b21b6"},
   {id:"edging",      nom:"Edging",      emoji:"⏳", c1:"#5fd8e8", c2:"#0e6a7a"},
+  {id:"violence",    nom:"Violence",    emoji:"💥", c1:"#ff7a45", c2:"#7a1d06"},
+  {id:"humiliation", nom:"Humiliation publique", court:"Humiliation", court2:"publique", emoji:"🙈", c1:"#7fe0a0", c2:"#14603a"},
   {id:"autres",      nom:"Autres",      emoji:"🎲", c1:"#f3d98b", c2:"#9a7330"}
 ];
 var CLASSE = {}; CLASSES.forEach(function(c){ CLASSE[c.id] = c; });
@@ -51,8 +53,10 @@ function construireRoueClasses(){
     var d = "M0 0 L"+(R*Math.cos(a0)).toFixed(2)+" "+(R*Math.sin(a0)).toFixed(2)+" A"+R+" "+R+" 0 0 1 "+(R*Math.cos(a1)).toFixed(2)+" "+(R*Math.sin(a1)).toFixed(2)+" Z";
     E(g,"path",{d:d,id:"clSeg"+i,class:"cl-seg",fill:"url(#clG-"+c.id+")"});
     var mid = i*seg+seg/2, gg = E(g,"g",{transform:"rotate("+mid+")",id:"clEt"+i,class:"cl-et"});
-    var em = E(gg,"text",{x:"0",y:"-77",class:"cl-emoji","text-anchor":"middle","dominant-baseline":"central"}); em.textContent = c.emoji;
-    var nm = E(gg,"text",{x:"0",y:"-53",class:"cl-nom","text-anchor":"middle","dominant-baseline":"central",style:"font-size:"+(c.nom.length>8 ? 6.8 : 10)+"px"}); nm.textContent = c.nom;
+    var em = E(gg,"text",{x:"0",y:"-80",class:"cl-emoji","text-anchor":"middle","dominant-baseline":"central"}); em.textContent = c.emoji;
+    var lib = c.court || c.nom, fs = Math.min(9.5, 46/(lib.length*0.74));
+    var nm = E(gg,"text",{x:"0",y:"-61",class:"cl-nom","text-anchor":"middle","dominant-baseline":"central",style:"font-size:"+fs.toFixed(2)+"px"}); nm.textContent = lib;
+    if(c.court2){ var n2 = E(gg,"text",{x:"0",y:(-61+fs*1.05).toFixed(2),class:"cl-nom","text-anchor":"middle","dominant-baseline":"central",style:"font-size:"+(fs*0.8).toFixed(2)+"px"}); n2.textContent = c.court2; }
     E(g,"line",{x1:"0",y1:"0",x2:(R*Math.cos(a0)).toFixed(2),y2:(R*Math.sin(a0)).toFixed(2),class:"cl-sep"});
   });
   E(g,"circle",{r:R,fill:"url(#clVerre)","pointer-events":"none"});
