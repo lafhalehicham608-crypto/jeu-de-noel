@@ -867,3 +867,29 @@ body.m-action #mInstaller{display:none}
 .bq-ajout-ici.ouvert{display:flex;gap:.6em;align-items:flex-start;flex-wrap:wrap}
 .bq-ajout-ici textarea{flex:1 1 320px;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:rgba(0,0,0,.35);border:1px solid var(--line,rgba(255,255,255,.2));border-radius:14px;padding:.6em .8em;resize:vertical}
 .bq-ajout-bts{display:flex;gap:.4em}
+/* Tirage du mini-jeu en shuffle */
+#roulette.mode-shuffle .roue-zone,#roulette.mode-shuffle #rouletteNom{display:none}
+.shuffle{display:flex;flex-direction:column;align-items:center;gap:3vh;width:min(1100px,90vw)}
+.sh-cadre{position:relative;width:100%;padding:4vh 3vw;border-radius:28px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  border:1px solid rgba(231,194,125,.35);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 0 60px rgba(0,0,0,.5)}
+.sh-cadre::before,.sh-cadre::after{content:"";position:absolute;left:4%;right:4%;height:1px;background:linear-gradient(90deg,transparent,rgba(231,194,125,.8),transparent)}
+.sh-cadre::before{top:30%} .sh-cadre::after{bottom:30%}
+.sh-coin{position:absolute;width:26px;height:26px;border:2px solid #e7c27d;opacity:.8}
+.sh-coin.hg{top:12px;left:12px;border-right:0;border-bottom:0;border-top-left-radius:10px}
+.sh-coin.hd{top:12px;right:12px;border-left:0;border-bottom:0;border-top-right-radius:10px}
+.sh-coin.bg{bottom:12px;left:12px;border-right:0;border-top:0;border-bottom-left-radius:10px}
+.sh-coin.bd{bottom:12px;right:12px;border-left:0;border-top:0;border-bottom-right-radius:10px}
+.sh-fenetre{position:relative;height:clamp(70px,13vh,140px);overflow:hidden;
+  -webkit-mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+.sh-pile{position:absolute;inset:0}
+.sh-nom{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;white-space:nowrap;
+  font-family:var(--display,inherit);font-weight:700;font-size:clamp(38px,6.4vw,104px);letter-spacing:-.01em;line-height:1;color:var(--fg)}
+.sh-nom.tic{animation:shTic 100ms ease-out}
+@keyframes shTic{from{transform:translateY(45%);opacity:.35}to{transform:none;opacity:1}}
+.shuffle.fige .sh-nom.fin{animation:shFige .6s cubic-bezier(.2,1.6,.4,1);filter:drop-shadow(0 0 26px rgba(231,194,125,.55))}
+.shuffle.fige .sh-nom.fin span{display:inline-block;padding:0 .1em;background:linear-gradient(100deg,#a8823f,#fff1c9 30%,#e7c27d 50%,#fff1c9 70%,#a8823f);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:orReflet 3s ease-in-out infinite}
+@keyframes shFige{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+.shuffle.fige .sh-cadre{border-color:rgba(231,194,125,.8);box-shadow:0 30px 80px rgba(0,0,0,.55),0 0 70px rgba(231,194,125,.28),inset 0 0 60px rgba(0,0,0,.5);transition:box-shadow .4s,border-color .4s}
+.sh-type{min-height:1.4em;font-size:clamp(14px,1.5vw,22px);letter-spacing:.28em;text-transform:uppercase;color:var(--mute);opacity:0;transform:translateY(8px);transition:opacity .4s .15s,transform .4s .15s}
+.sh-type.on{opacity:1;transform:none}
+@keyframes orReflet{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}

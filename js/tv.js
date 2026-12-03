@@ -265,7 +265,11 @@ function construireRoue(){
   svg.appendChild(sv("polygon",{class:"pointeur",points:"0,-84 -9,-112 9,-112",filter:"url(#lueur)"}));
 }
 function ampoules(fn){ Array.prototype.forEach.call($("roueSvg").querySelectorAll(".ampoule"), fn); }
+/* Tirage du mini-jeu : "shuffle" (les noms défilent puis se figent) ou "roue" (l'ancienne roue) */
+var TIRAGE_JEU = "shuffle";
 function roulette(){
+  if(TIRAGE_JEU==="shuffle"){ shuffleJeu(); return; }
+  $("roulette").classList.remove("mode-shuffle"); $("shuffle").hidden = true;
   montrer("roulette");
   $("rouletteTitre").textContent = "Manche "+S.manche+" · tirage du mini-jeu";
   $("rouletteNom").textContent = "";
@@ -296,6 +300,47 @@ function atterrir(choix){
   var c = 0;
   (function flash(){ var on = c%2===0; ampoules(function(a){ a.classList.toggle("on", on); }); c++; if(c<10) plus_tard(flash, 140); })();
   plus_tard(function(){ demarrer(JEUX[choix].id); }, 2200);
+}
+function shuffleJeu(){
+  montrer("roulette");
+  $("roulette").classList.add("mode-shuffle"); $("shuffle").hidden = false;
+  $("rouletteTitre").textContent = "Manche "+S.manche+" · tirage du mini-jeu";
+  $("rouletteNom").textContent = ""; $("shType").textContent = ""; $("shType").className = "sh-type";
+  var sh = $("shuffle"); sh.classList.remove("fige");
+  var permis = [];
+  JEUX.forEach(function(j,i){ if(!S.cpu || CPU_SANS.indexOf(j.id)<0) permis.push(i); });
+  var choix = permis[rnd(permis.length)];
+  /* une suite de noms qui ne répète jamais deux fois de suite le même, et finit sur le jeu tiré */
+  var N = 26, suite = [], prev = -1;
+  for(var k=0;k<N-1;k++){ var x; do { x = permis[rnd(permis.length)]; } while(x===prev && permis.length>1); suite.push(x); prev = x; }
+  if(suite[N-2]===choix && permis.length>1){ suite[N-2] = permis[(permis.indexOf(choix)+1) % permis.length]; }
+  suite.push(choix);
+  /* les pas ralentissent : 45 ms au début, environ 420 ms à la fin */
+  var pile = $("shPile"), g0 = gen, i = 0;
+  pile.innerHTML = "";
+  var nom = el("div","sh-nom"); pile.appendChild(nom);
+  function poser(idx, fin, ms){
+    nom.innerHTML = ""; nom.appendChild(el("span", null, JEUX[idx].nom));
+    nom.className = "sh-nom"; void nom.offsetWidth;
+    nom.className = "sh-nom "+(fin ? "fin" : "tic");
+    if(!fin) nom.style.animationDuration = Math.round(ms)+"ms"; else nom.style.animationDuration = "";
+  }
+  function pas(){
+    if(g0!==gen) return;
+    var fin = i===N-1, p = i/(N-1), attente = 55 + Math.pow(p, 2.6)*380;
+    poser(suite[i], fin, Math.min(160, attente*0.55));
+    if(!fin){
+      bip(900 + (i%2)*180, 0.025, 0.045);
+      i++; plus_tard(pas, attente);
+    } else fige(choix);
+  }
+  plus_tard(pas, 450);
+}
+function fige(choix){
+  var sh = $("shuffle"); sh.classList.add("fige");
+  $("shType").textContent = JEUX[choix].type || ""; $("shType").className = "sh-type on";
+  bip(660, 0.12, 0.07); plus_tard(function(){ bip(990, 0.15, 0.07); }, 110); plus_tard(function(){ bip(1320, 0.3, 0.07); }, 230);
+  plus_tard(function(){ demarrer(JEUX[choix].id); }, 1900);
 }
 function demarrer(id){ if(id==="reflexe") reflexe(); else if(id==="chrono") chrono(); else if(id==="course") course(); else if(id==="uno") uno(); else if(id==="corde") corde(); else if(id==="duel") duel(); else if(id==="gp") grandprix(); else if(id==="sumo") sumo(); else if(id==="dessin") dessin(); else if(id==="bombe") bombe(); else if(id==="quiz") quiz(); else if(id==="qui") qui(); else if(id==="mages") mages(); else if(id==="traque") traque(); else carteHaute(); }
 
