@@ -106,6 +106,7 @@ style.css             tous les styles
 config.js             configuration Firebase (non secrète)
 js/base.js            contenu de base, outils, état du jeu, banque (données), avatars, durées, roues du corps
 js/tv.js              écrans de la télé : accueil, joueurs, modes, intro, roulette
+js/nouveautes.js      panneau « Nouveautés » de l'accueil (liste NOUVEAUTES, la plus récente en haut)
 js/personnages.js     personnages, fiches, page Personnages, éditeur d'image, thèmes et questions
 js/gage.js            résultat de manche, page de gage, fin de partie
 js/labo.js            Labo : tests des mini-jeux et des écrans de gage
@@ -140,10 +141,11 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=75` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=76` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.
 5. **Rien de personnel dans le dépôt** : il est public.
 6. Publication : un commit sur `main` ; GitHub Pages met le site à jour en une minute environ.
 7. **Images 3D** (`img/`) : rendues dans Blender par des scripts de scène gardés hors du dépôt. Elles gardent le cadre du dessin qu'elles remplacent (voiture 92 x 52, avant vers la droite ; bombe 2,6 rayons de côté ; mages 560 px, pieds au même point ; île calée sur le monde 1600 x 1000) ; si une image ne charge pas, le jeu reprend son dessin à la main.
+8. **Nouveautés** : à chaque mise à jour visible, ajouter une entrée en haut de `NOUVEAUTES` dans `js/nouveautes.js` (version, date, titre, points). Le point doré du bouton se rallume tout seul.

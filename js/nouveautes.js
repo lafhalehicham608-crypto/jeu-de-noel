@@ -1,0 +1,82 @@
+/* ============ NOUVEAUTÉS : panneau « patch notes » ============
+   Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
+   img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
+var NOUVEAUTES = [
+  { v:"76", date:"4 décembre", titre:"Le panneau Nouveautés", img:"",
+    points:["Ce panneau ! Toutes les dernières mises à jour, depuis l'accueil",
+            "Une petite étoile s'allume tant que vous n'avez pas vu la dernière nouveauté"] },
+  { v:"75", date:"4 décembre", titre:"Le Duel de mages, tout en 3D", img:"img/mage-elle-portrait.webp",
+    points:["Les deux mages refaits en vraie 3D, avec une pose pour chaque action : attaque, saut, coup reçu, ultime, victoire",
+            "Une nouvelle île flottante dans les nuages, ses cristaux et ses lanternes qui brillent",
+            "Un ciel de nuit avec aurore, lune et château, qui bouge doucement avec la caméra",
+            "Nouvelles cartes de joueur : portrait, élément, vies, pourcentage et jauge d'ultime"] },
+  { v:"74", date:"4 décembre", titre:"Un site plus beau, rendu avec Blender", img:"img/bombe.webp",
+    points:["Nouveau salon de Noël en fond d'écran",
+            "Les bolides et la bombe deviennent de vrais objets 3D",
+            "Le menu des modes rangé en grille, plus lisible sur la télé",
+            "Retouches du visuel « Velours & Gui »"] },
+  { v:"", date:"4 décembre", titre:"Blackjack", img:"",
+    points:["Nouveau mini-jeu : le Blackjack, sur une vraie table de casino",
+            "Nouveau bouton « Révéler le gage » à la fin d'une manche"] },
+  { v:"", date:"4 décembre", titre:"Rouge ou Noir et la manette", img:"",
+    points:["Nouveau mini-jeu : Rouge ou Noir",
+            "La Banque à gages s'ouvre aussi depuis le téléphone",
+            "Bouton « Passer ⏭ » pendant le minuteur d'un gage"] },
+  { v:"", date:"3 décembre", titre:"Tirage et roue des classes", img:"",
+    points:["« Passer ⏭ » tire un autre mini-jeu au hasard",
+            "Le tirage du mini-jeu mélange les cartes en douceur",
+            "Nouvelle roue des classes"] }
+];
+
+(function(){
+  var CLE = "jdn-notes-vu";
+  function derniere(){ return NOUVEAUTES.length ? (NOUVEAUTES[0].v || NOUVEAUTES[0].titre) : ""; }
+  function vue(){ try{ return localStorage.getItem(CLE) === derniere(); }catch(e){ return true; } }
+  function majPoint(){ var b = document.getElementById("btnNotes"); if(b) b.classList.toggle("non-vu", !vue()); }
+  function echap(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
+  function rendre(){
+    var box = document.getElementById("npListe"); if(!box || box.dataset.ok) return;
+    box.innerHTML = NOUVEAUTES.map(function(n, i){
+      return '<article class="np-maj'+(i===0?' np-recent':'')+'">'
+        + (n.img ? '<img class="np-img" src="'+echap(n.img)+'?v='+(window.VERSION_SITE||"1")+'" alt="" loading="lazy">' : '<span class="np-img np-etoile" aria-hidden="true">✦</span>')
+        + '<div class="np-corps"><p class="np-meta">'+(n.v?'<span class="np-v">v'+echap(n.v)+'</span>':'')+'<span>'+echap(n.date)+'</span>'+(i===0?'<span class="np-new">Nouveau</span>':'')+'</p>'
+        + '<h3 class="np-titre">'+echap(n.titre)+'</h3>'
+        + '<ul>'+n.points.map(function(p){ return '<li>'+echap(p)+'</li>'; }).join("")+'</ul></div></article>';
+    }).join("");
+    box.dataset.ok = "1";
+  }
+  var avant = null;
+  window.ouvrirNotes = function(){
+    rendre(); avant = document.activeElement;
+    var p = document.getElementById("notesPanneau"); p.hidden = false;
+    document.getElementById("npListe").scrollTop = 0;
+    try{ localStorage.setItem(CLE, derniere()); }catch(e){}
+    majPoint();
+    try{ document.getElementById("npFermer").focus({preventScroll:true}); }catch(e){}
+  };
+  window.fermerNotes = function(){
+    document.getElementById("notesPanneau").hidden = true;
+    try{ if(avant && avant.focus) avant.focus({preventScroll:true}); }catch(e){}
+  };
+  function brancher(){
+    var b = document.getElementById("btnNotes"), p = document.getElementById("notesPanneau");
+    if(!b || !p) return;
+    b.onclick = window.ouvrirNotes;
+    document.getElementById("npFermer").onclick = window.fermerNotes;
+    p.onclick = function(e){ if(e.target === p) window.fermerNotes(); };
+    window.addEventListener("keydown", function(e){
+      if(p.hidden) return;
+      if(e.key==="Escape" || e.key==="Backspace" || e.key==="GoBack" || e.key==="BrowserBack" || e.key==="Enter"){ e.preventDefault(); e.stopImmediatePropagation(); window.fermerNotes(); return; }
+      /* Flèches haut/bas de la télécommande : faire défiler la liste */
+      if(e.key==="ArrowDown" || e.key==="ArrowUp" || e.key==="PageDown" || e.key==="PageUp"){
+        e.preventDefault(); e.stopImmediatePropagation();
+        var l = document.getElementById("npListe"), pas = (e.key.indexOf("Page")===0 ? 0.85 : 0.35) * l.clientHeight;
+        l.scrollTop += (e.key==="ArrowDown"||e.key==="PageDown") ? pas : -pas;
+        return;
+      }
+      e.stopImmediatePropagation();
+    }, true);
+    majPoint();
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", brancher); else brancher();
+})();

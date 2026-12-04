@@ -14,9 +14,9 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=75">
-<link rel="stylesheet" href="visuel-2.css?v=75">
-<link rel="stylesheet" href="visuel-3.css?v=75">
+<link rel="stylesheet" href="style.css?v=76">
+<link rel="stylesheet" href="visuel-2.css?v=76">
+<link rel="stylesheet" href="visuel-3.css?v=76">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}</script>
 </head>
 <body>
@@ -45,6 +45,14 @@
   </div>
 </div>
 
+<div id="notesPanneau" hidden role="dialog" aria-modal="true" aria-labelledby="npTitre">
+  <div class="np-boite">
+    <p class="eyebrow" id="npTitre">Nouveautés</p>
+    <h2 class="np-h">Les dernières mises à jour</h2>
+    <div id="npListe" tabindex="-1"></div>
+    <button class="plein" id="npFermer">Fermer</button>
+  </div>
+</div>
 <!-- ============ TV ============ -->
 <div id="tv">
   <section class="screen" id="accueil">
@@ -56,7 +64,7 @@
       <div class="txt">
         <p class="etat-manette">Chacun scanne son code avec son téléphone pour en faire sa manette</p>
         <p class="etat-manette" id="etatManette">Manettes : en attente</p>
-        <button class="petit" id="btnBanqueAccueil">Banque à gages</button>
+        <div class="acc-boutons"><button class="petit" id="btnBanqueAccueil">Banque à gages</button><button class="petit" id="btnNotes">Nouveautés</button></div>
       </div>
       <div class="qr-joueur v" id="qrBoxV"><div class="qr" id="qrV" aria-label="QR code de la manette d'Elle"></div><span class="qr-nom">Elle</span><span class="qr-etat" id="etatV">en attente</span></div>
     </div>
@@ -601,27 +609,28 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=75"></script>
-<script src="js/classes.js?v=75"></script>
-<script src="js/base.js?v=75"></script>
-<script src="js/tv.js?v=75"></script>
-<script src="js/jeux/quiz.js?v=75"></script>
-<script src="js/jeux/casino.js?v=75"></script>
-<script src="js/jeux/blackjack.js?v=75"></script>
-<script src="js/personnages.js?v=75"></script>
-<script src="js/jeux/qui-est-ce.js?v=75"></script>
-<script src="js/jeux/mages.js?v=75"></script>
-<script src="js/jeux/traque.js?v=75"></script>
-<script src="js/jeux/classiques.js?v=75"></script>
-<script src="js/jeux/bolides.js?v=75"></script>
-<script src="js/jeux/grandprix.js?v=75"></script>
-<script src="js/jeux/sumo.js?v=75"></script>
-<script src="js/jeux/dessin.js?v=75"></script>
-<script src="js/jeux/bombe.js?v=75"></script>
-<script src="js/gage.js?v=75"></script>
-<script src="js/labo.js?v=75"></script>
-<script src="js/cpu.js?v=75"></script>
-<script src="js/manette.js?v=75"></script>
-<script src="js/demarrage.js?v=75"></script>
+<script src="config.js?v=76"></script>
+<script src="js/classes.js?v=76"></script>
+<script src="js/base.js?v=76"></script>
+<script src="js/tv.js?v=76"></script>
+<script src="js/nouveautes.js?v=76"></script>
+<script src="js/jeux/quiz.js?v=76"></script>
+<script src="js/jeux/casino.js?v=76"></script>
+<script src="js/jeux/blackjack.js?v=76"></script>
+<script src="js/personnages.js?v=76"></script>
+<script src="js/jeux/qui-est-ce.js?v=76"></script>
+<script src="js/jeux/mages.js?v=76"></script>
+<script src="js/jeux/traque.js?v=76"></script>
+<script src="js/jeux/classiques.js?v=76"></script>
+<script src="js/jeux/bolides.js?v=76"></script>
+<script src="js/jeux/grandprix.js?v=76"></script>
+<script src="js/jeux/sumo.js?v=76"></script>
+<script src="js/jeux/dessin.js?v=76"></script>
+<script src="js/jeux/bombe.js?v=76"></script>
+<script src="js/gage.js?v=76"></script>
+<script src="js/labo.js?v=76"></script>
+<script src="js/cpu.js?v=76"></script>
+<script src="js/manette.js?v=76"></script>
+<script src="js/demarrage.js?v=76"></script>
 </body>
 </html>

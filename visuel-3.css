@@ -184,3 +184,5 @@ html[data-visuel="3"] .mt-titre{font-family:var(--display);font-style:italic;fon
 html[data-visuel="3"].tel #decor .gui{display:none!important}
 html[data-visuel="3"].tel #decor .dentelle{height:30px;background-size:32px 30px}
 html[data-visuel="3"].tel #neon.on::before{content:none}
+html[data-visuel="3"] .np-boite{background:linear-gradient(180deg,#151113,#080707)}
+html[data-visuel="3"] .np-h,html[data-visuel="3"] .np-titre{font-family:var(--display);font-style:italic;font-weight:500}
