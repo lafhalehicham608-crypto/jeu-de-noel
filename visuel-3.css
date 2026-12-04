@@ -40,13 +40,15 @@ html[data-visuel="3"] #decor .dentelle{display:block;position:absolute;left:0;ri
 html[data-visuel="3"] #decor .dentelle.haut{top:0}
 html[data-visuel="3"] #decor .dentelle.bas{bottom:0;transform:scaleY(-1)}
 /* gui suspendu au milieu, avec son nœud */
-html[data-visuel="3"] #decor .gui{display:block;position:absolute;top:0;left:50%;width:clamp(90px,9vw,150px);transform:translateX(-50%);transform-origin:50% 0;animation:v3Balance 6s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
+html[data-visuel="3"] #decor .gui{display:block;position:absolute;top:0;left:50%;width:clamp(64px,5.6vw,104px);transform:translateX(-50%);transform-origin:50% 0;animation:v3Balance 6s ease-in-out infinite;filter:drop-shadow(0 8px 16px rgba(0,0,0,.6))}
 @keyframes v3Balance{0%,100%{transform:translateX(-50%) rotate(-2.5deg)}50%{transform:translateX(-50%) rotate(2.5deg)}}
 /* le gui ne s'affiche que sur les écrans où il ne gêne aucun texte */
 html[data-visuel="3"] body[data-ecran] #decor .gui{display:none}
 html[data-visuel="3"] body:not([data-ecran]) #decor .gui,html[data-visuel="3"] body[data-ecran="accueil"] #decor .gui,html[data-visuel="3"] body[data-ecran="joueurs"] #decor .gui,
 html[data-visuel="3"] body[data-ecran="intro"] #decor .gui,html[data-visuel="3"] body[data-ecran="resultat"] #decor .gui,html[data-visuel="3"] body[data-ecran="gage"] #decor .gui{display:block}
 html[data-visuel="3"] #decor .gui svg{width:100%;height:auto;display:block}
+/* le gui pend au-dessus du sur-titre : on laisse la place pour qu'il ne le cache pas */
+html[data-visuel="3"]:not(.tel) body:is(:not([data-ecran]),[data-ecran="accueil"],[data-ecran="joueurs"],[data-ecran="intro"],[data-ecran="resultat"],[data-ecran="gage"]) .screen > .eyebrow:first-child{margin-top:clamp(40px,8vh,84px)}
 /* bokeh : lueurs de bougies chaudes et roses */
 html[data-visuel="3"] #decor .bokeh.or{background:radial-gradient(circle,rgba(240,205,140,.45),rgba(240,205,140,0) 68%)}
 html[data-visuel="3"] #decor .bokeh.rose{background:radial-gradient(circle,rgba(200,170,120,.3),rgba(200,170,120,0) 68%)}
@@ -99,7 +101,7 @@ html[data-visuel="3"] .jouer::before{content:"";position:absolute;top:-2px;left:
 html[data-visuel="3"] .qr-joueur{background:rgba(6,5,6,.55);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);border-radius:28px;padding:14px 14px 12px;
   box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 44px color-mix(in srgb,var(--c) 28%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 html[data-visuel="3"] .qr{border-radius:18px;box-shadow:0 0 0 4px color-mix(in srgb,var(--c,#fff) 45%,transparent),0 10px 30px rgba(0,0,0,.5)}
-html[data-visuel="3"] .qr-nom{font-family:var(--script);font-size:clamp(28px,2.6vw,42px);letter-spacing:0;text-transform:none;font-weight:400}
+html[data-visuel="3"] .qr-nom{font-family:var(--display);font-style:italic;font-size:clamp(24px,2.1vw,36px);letter-spacing:.01em;text-transform:none;font-weight:500;text-shadow:0 0 18px color-mix(in srgb,var(--c,#fff) 55%,transparent)}
 
 /* ---------- Joueurs : cartes emballées comme des cadeaux ---------- */
 html[data-visuel="3"] .joueur{background:linear-gradient(180deg,rgba(255,245,225,.05),rgba(255,245,225,.01));border:1px solid color-mix(in srgb,var(--c) 60%,transparent);border-radius:30px;

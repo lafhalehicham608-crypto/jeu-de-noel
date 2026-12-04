@@ -185,6 +185,7 @@ function bmDessiner(ctx, W, H, J, now, r){
     ctx.font = "800 "+Math.round(H*0.05)+"px Sora, system-ui, sans-serif"; ctx.fillStyle = C[J.perdant]; ctx.fillText((S.noms[J.perdant]||"")+" a explosé", W/2, H*0.6);
   }
 }
+var BM_IMG = new Image(); BM_IMG.src = "img/bombe.webp?v="+((document.currentScript && /[?&]v=([^&]+)/.exec(document.currentScript.src) || [0,"1"])[1]);
 function bmBombe(ctx, W, H, J, x, y, rot, now){
   var R = H*0.12, reste = J.phase==="jeu" ? Math.max(0, J.total-J.brule) : J.total, urgent = J.phase==="jeu" && reste<8;
   if(urgent){ x += (Math.random()-0.5)*R*0.08*(1-reste/8+0.3); y += (Math.random()-0.5)*R*0.08*(1-reste/8+0.3); }
@@ -200,7 +201,12 @@ function bmBombe(ctx, W, H, J, x, y, rot, now){
   for(i=1;i<=nVis;i++) ctx.lineTo(pts[i][0], pts[i][1]); ctx.stroke();
   ctx.strokeStyle = "rgba(0,0,0,0.25)"; ctx.lineWidth = R*0.02; ctx.setLineDash([R*0.06, R*0.06]); ctx.stroke(); ctx.setLineDash([]);
   var bout = pts[nVis];
-  /* corps de la bombe */
+  /* corps de la bombe : rendu Blender si chargé, sinon dessin à la main */
+  var im = BM_IMG.complete && BM_IMG.naturalWidth>0 ? BM_IMG : null;
+  if(im){
+    ctx.drawImage(im, -R*1.3, -R*1.3, R*2.6, R*2.6);
+    if(urgent){ ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.25+0.25*Math.sin(now*0.03); ctx.drawImage(bmLueur("#ff2030"), -R*1.4, -R*1.4, R*2.8, R*2.8); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; }
+  } else {
   var g = ctx.createRadialGradient(-R*0.35, -R*0.35, R*0.1, 0, 0, R*1.05); g.addColorStop(0, urgent ? "#5a2025" : "#3a3a48"); g.addColorStop(1, "#08080c");
   ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI*2); ctx.fill();
   if(urgent){ ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.25+0.25*Math.sin(now*0.03); ctx.drawImage(bmLueur("#ff2030"), -R*1.4, -R*1.4, R*2.8, R*2.8); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; }
@@ -215,6 +221,7 @@ function bmBombe(ctx, W, H, J, x, y, rot, now){
   ctx.fillStyle = "#8a8f9c"; ctx.fillRect(R*0.05, -R*1.08, R*0.42, R*0.24); ctx.fillStyle = "#b9bdc8"; ctx.fillRect(R*0.05, -R*1.08, R*0.42, R*0.06);
   ctx.fillStyle = "#e0263f"; ctx.beginPath(); ctx.ellipse(-R*0.32, -R*0.92, R*0.28, R*0.14, -0.5, 0, Math.PI*2); ctx.fill(); ctx.beginPath(); ctx.ellipse(-R*0.02, -R*1.0, R*0.26, R*0.13, 0.6, 0, Math.PI*2); ctx.fill();
   ctx.fillStyle = "#9c1028"; ctx.beginPath(); ctx.arc(-R*0.17, -R*0.94, R*0.09, 0, Math.PI*2); ctx.fill();
+  }
   /* étincelle au bout de la mèche */
   if(J.phase==="jeu" || J.phase==="decompte"){
     ctx.globalCompositeOperation = "lighter"; var s = R*(0.5+0.2*Math.random());

@@ -111,6 +111,10 @@ button.petit{font-size:clamp(13px,1.3vw,18px);padding:.55em 1.3em;border-color:v
 /* Modes */
 .mode{display:flex;flex-direction:column;gap:6px;border-radius:20px;padding:1em 2em;min-width:min(80vw,300px)}
 .mode small{font-size:.5em;font-weight:300;color:inherit;opacity:.7;letter-spacing:.02em}
+/* Les quatre modes en grille 2 x 2 de cartes égales (une colonne sur téléphone) */
+#modes > .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);width:min(92vw,880px)}
+#modes > .row .mode{min-width:0;justify-content:center;min-height:clamp(96px,14vh,150px)}
+@media (max-width:620px){#modes > .row{grid-template-columns:1fr}}
 
 /* Roulette */
 .roue-zone{width:min(62vh,82vw);aspect-ratio:1;max-width:100%}

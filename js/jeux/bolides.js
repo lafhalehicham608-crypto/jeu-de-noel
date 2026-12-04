@@ -48,9 +48,19 @@ function blTracerCarrosserie(x){
   x.lineTo(20,-19); x.quadraticCurveTo(34,-18.5,38,-11); x.quadraticCurveTo(40.5,0,38,11);
   x.quadraticCurveTo(34,18.5,20,19); x.lineTo(-33,19.5); x.quadraticCurveTo(-40,19,-38,14); x.closePath();
 }
+/* Voitures rendues dans Blender (img/voiture-b|v.webp, même cadre 92 x 52) ; le dessin à la main reste en secours. */
+var BL_IMG = {}, BL_V = (document.currentScript && /[?&]v=([^&]+)/.exec(document.currentScript.src) || [0,"1"])[1];
+["b","v"].forEach(function(s){ var im = new Image(); im.src = "img/voiture-"+s+".webp?v="+BL_V; BL_IMG[s] = im; });
+function blImgPrete(s){ var im = BL_IMG[s]; return im && im.complete && im.naturalWidth>0 ? im : null; }
 function blVoiture(col, s, mode){
-  var k = "car"+col+s+mode; if(BLS[k]) return BLS[k];
+  var im = mode!=="epave" ? blImgPrete(s) : null;
+  var k = "car"+col+s+mode+(im ? "i" : ""); if(BLS[k]) return BLS[k];
   var Q = 3, c = blCanvas(92*Q, 52*Q), x = c.getContext("2d");
+  if(im){
+    x.drawImage(im, 0, 0, c.width, c.height);
+    if(mode==="blanc"){ x.globalCompositeOperation = "source-in"; x.fillStyle = "#ffffff"; x.fillRect(0,0,c.width,c.height); }
+    BLS[k] = c; return c;
+  }
   x.scale(Q,Q); x.translate(46,26);
   if(mode==="blanc"){ blTracerCarrosserie(x); x.fillStyle = "#ffffff"; x.fill(); BLS[k] = c; return c; }
   var epave = mode==="epave";
