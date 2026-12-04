@@ -190,7 +190,7 @@ function cpuRallye(J, M, t){
   if(J.phase!=="course" || p.fini){ DIRM.v = 0; NITM.v = 0; return; }
   if(M.decal===undefined || t>M.decalT){ M.decal = cpuAlea(-22, 22); M.decalT = t + cpuAlea(1200, 3500); }
   var v = Math.hypot(p.vx, p.vy), q = RY_PISTE[(p.idx + Math.round(10 + v/45))%RY_N], lat = M.decal;
-  (J.flaques||[]).forEach(function(f){ if(Math.hypot(f.x-q.x, f.y-q.y)<70){ var d = (f.x-q.x)*q.nx + (f.y-q.y)*q.ny; lat = d>0 ? d-50 : d+50; } });
+  (J.flaques||[]).map(function(f){ return [f.x, f.y]; }).concat(RY_OBST).forEach(function(f){ if(Math.hypot(f[0]-q.x, f[1]-q.y)<80){ var d = (f[0]-q.x)*q.nx + (f[1]-q.y)*q.ny; lat = d>0 ? d-56 : d+56; } });
   var vise = Math.atan2(q.y+q.ny*lat-p.y, q.x+q.nx*lat-p.x) - p.a;
   while(vise>Math.PI) vise -= 2*Math.PI; while(vise<-Math.PI) vise += 2*Math.PI;
   DIRM.v = cpuClamp(vise*2.6, -1, 1);
