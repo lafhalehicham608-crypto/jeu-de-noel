@@ -2,6 +2,12 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"77", date:"4 décembre", titre:"Nouveau jeu : le Rallye du salon", img:"img/ry-voiture-v.webp",
+    points:["Deux mini-voitures de rallye, un petit sapin attaché sur le toit, font la course sur le parquet du salon, autour du sapin",
+            "Tout est créé en 3D : le circuit, ses bordures en sucre d'orge, les cadeaux et les deux voitures",
+            "Flèches dorées pour accélérer, tremplins en bois pour sauter, et la voiture dérape en laissant des traces",
+            "Des cadeaux à ramasser sur la piste : turbo, nitro pleine, ou une flaque de chocolat qui fait glisser l'autre",
+            "3 tours, la même manette que le Grand Prix, et on peut l'essayer contre le CPU"] },
   { v:"76", date:"4 décembre", titre:"Le panneau Nouveautés", img:"",
     points:["Ce panneau ! Toutes les dernières mises à jour, depuis l'accueil",
             "Une petite étoile s'allume tant que vous n'avez pas vu la dernière nouveauté"] },

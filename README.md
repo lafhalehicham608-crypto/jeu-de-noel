@@ -44,6 +44,7 @@ Code couleur partout : **bleu = Lui**, **violet = Elle**.
 | Dernière carte | Jeu de cartes à couleurs (main privée sur le téléphone). Design original. |
 | Tir à la corde | Taper le plus vite possible. |
 | Duel de bolides | Combat de voitures vue de dessus, 100 PV chacun, 90 s. Les voitures dérivent ; nitro (tenir), missiles à tête légèrement chercheuse, chocs qui font mal à celle qui se fait percuter, barils explosifs, plaques de boost, bonus (réparation, triple tir, nitro plein). Au temps : le plus de PV gagne. |
+| Rallye du salon | Mini-voitures de rallye (un petit sapin sanglé sur le toit) vues de dessus, sur un circuit posé sur le parquet du salon autour du sapin, 3 tours, un seul écran. Tout est rendu dans Blender. La voiture accélère seule : on tourne (elle dérape et laisse des traces), nitro à tenir, bordures sucre d'orge sur lesquelles on rebondit. Flèches dorées = accélérateur, planches en bois = tremplin, cadeaux = bonus au hasard (turbo, nitro pleine, ou flaque de chocolat laissée derrière soi qui fait partir l'autre en tête-à-queue). Mêmes touches et même manette que le Grand Prix. |
 | Grand Prix de Noël | Course en fausse 3D, écran partagé (Lui en haut, Elle en bas), route de nuit enneigée, 3 tours. La voiture accélère seule : on tourne, on évite le trafic et le décor (sortir de la route ralentit). Nitro à tenir, aspiration derrière l'autre pour la remplir, plaques de boost. Petit coup de pouce au joueur très en retard. |
 | Sumo sur la glace | Vue de dessus, deux sumos sur un lac gelé. Joystick pour glisser, CHARGE à tenir puis lâcher pour foncer : plus c'est chargé, plus l'autre part loin. La glace se fissure puis casse depuis le bord, de plus en plus vite. Tomber à l'eau = manche perdue ; 3 manches gagnantes. |
 | Dessine-moi | L'un dessine au doigt sur son téléphone un mot secret (couleurs, tailles, gomme, annuler), le dessin apparaît en direct sur la télé ; l'autre devine à voix haute, le dessinateur appuie sur « Trouvé ». 75 s, indices de lettres à 35 s et 55 s, un mot peut être passé (−10 s). On inverse : celui qui a fait deviner le plus vite gagne. |
@@ -55,7 +56,7 @@ Code couleur partout : **bleu = Lui**, **violet = Elle**.
 | Duel de mages | Combat de plateformes vu de côté, façon « Smash » : chaque coup fait monter le pourcentage de l'autre, plus il est haut plus il vole loin ; sortir l'autre de l'écran lui prend une vie (3 vies). Joystick pour bouger et viser, SORT (taper = tir rapide, tenir = boule chargée), DASH (traverse et frappe, sert aussi à revenir), double saut, ULTIME de l'élément tiré au hasard (feu : pluie de météores, glace : blizzard qui gèle, foudre : tempête d'éclairs). Caméra qui suit et zoome. Tout est en 3D rendu dans Blender : île flottante enneigée (sapins décorés, lanternes, cristaux), ciel d'hiver (aurore boréale, lune, château illuminé), deux mages assortis (Lui en capuche saphir, Elle en chapeau pointu améthyste) avec six poses, portraits dans les cartes de score. |
 | La Traque | Vue de dessus : Kendrick (Lui) chasse Emilia (Elle) dans un cimetière. Pouvoirs, barils d'eau bénite, gargouilles, cryptes, ronces, fioles. Joystick sur le téléphone. |
 
-Sur téléphone, les jeux d'action (Mini circuit, Duel de bolides, Grand Prix, Sumo, Duel de mages, La Traque) se jouent **à l'horizontale, à deux mains** : direction ou joystick sous le pouce gauche, boutons d'action sous le pouce droit. En vertical, la manette demande de tourner le téléphone (sur Android, bouton « Plein écran horizontal » ; « Rester en vertical » garde l'ancienne disposition).
+Sur téléphone, les jeux d'action (Mini circuit, Duel de bolides, Grand Prix, Rallye du salon, Sumo, Duel de mages, La Traque) se jouent **à l'horizontale, à deux mains** : direction ou joystick sous le pouce gauche, boutons d'action sous le pouce droit. En vertical, la manette demande de tourner le téléphone (sur Android, bouton « Plein écran horizontal » ; « Rester en vertical » garde l'ancienne disposition).
 
 **Appli manette** : sur téléphone, le site s'installe sur l'écran d'accueil (Android : menu ⋮ → « Installer l'application » ; iPhone : Safari → Partager → « Sur l'écran d'accueil ») et s'ouvre en plein écran. L'appli retient la dernière télé et le dernier joueur. Le zoom (pincer, double appui) est bloqué sur la manette.
 
@@ -85,7 +86,7 @@ Dans le texte d'un gage :
 
 ## Mode contre le CPU (pour tester seul)
 
-Sur l'écran **Qui joue ce soir ?**, le bouton **🤖 Jouer contre le CPU** met le CPU à la place d'Elle (prénom « CPU 🤖 », déjà prêt). On joue Lui au clavier (ZQSD, etc.) ou avec son téléphone. Dans le Labo, la ligne **Adversaire (côté Elle)** fait la même chose. Le CPU joue réflexe, carte haute, chrono, tir à la corde, mini circuit, dernière carte, quiz (environ une bonne réponse sur deux), la Bombe, Rouge ou Noir, Blackjack, duel de bolides, Grand Prix, sumo, duel de mages et la Traque (il fuit avec Emilia). Dessine-moi et Qui est-ce ? demandent un humain : ils sont sautés à la roulette quand le CPU joue. Les gages restent à choisir à l'écran. Code : `js/cpu.js`.
+Sur l'écran **Qui joue ce soir ?**, le bouton **🤖 Jouer contre le CPU** met le CPU à la place d'Elle (prénom « CPU 🤖 », déjà prêt). On joue Lui au clavier (ZQSD, etc.) ou avec son téléphone. Dans le Labo, la ligne **Adversaire (côté Elle)** fait la même chose. Le CPU joue réflexe, carte haute, chrono, tir à la corde, mini circuit, dernière carte, quiz (environ une bonne réponse sur deux), la Bombe, Rouge ou Noir, Blackjack, duel de bolides, Grand Prix, Rallye du salon, sumo, duel de mages et la Traque (il fuit avec Emilia). Dessine-moi et Qui est-ce ? demandent un humain : ils sont sautés à la roulette quand le CPU joue. Les gages restent à choisir à l'écran. Code : `js/cpu.js`.
 
 ## 2. Banque à gages
 
@@ -119,12 +120,14 @@ js/jeux/traque.js     La Traque
 js/jeux/classiques.js corde, dernière carte, circuit, chrono, réflexe, carte haute
 js/jeux/bolides.js    Duel de bolides
 js/jeux/grandprix.js  Grand Prix de Noël
+js/jeux/rallye.js     Rallye du salon (le tracé de la piste y est recopié depuis le script Blender)
 js/jeux/sumo.js       Sumo sur la glace
 js/jeux/dessin.js     Dessine-moi (et sa liste de mots)
 js/jeux/bombe.js      La Bombe
 sorciere-*.webp       ancienne sorcière illustrée (secours du Duel de mages si les images 3D ne chargent pas)
 img/                  images 3D rendues dans Blender : fond-salon (décor du Visuel 2), voiture-b / voiture-v (Duel de bolides), bombe (La Bombe),
-                      mg-ciel / mg-ile / mage-lui-* / mage-elle-* (Duel de mages)
+                      mg-ciel / mg-ile / mage-lui-* / mage-elle-* (Duel de mages),
+                      ry-salon / ry-voiture-b / ry-voiture-v / ry-cadeau (Rallye du salon)
 visuel-2.css          Visuel 2 « Nuit dorée » (surcharge de style.css)
 visuel-3.css          Visuel 3 « Noir & or » (surcharge de style.css)
 manifest.webmanifest  fiche de l'appli installable (nom, icônes, plein écran)
@@ -141,11 +144,11 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=76` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=77` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.
 5. **Rien de personnel dans le dépôt** : il est public.
 6. Publication : un commit sur `main` ; GitHub Pages met le site à jour en une minute environ.
-7. **Images 3D** (`img/`) : rendues dans Blender par des scripts de scène gardés hors du dépôt. Elles gardent le cadre du dessin qu'elles remplacent (voiture 92 x 52, avant vers la droite ; bombe 2,6 rayons de côté ; mages 560 px, pieds au même point ; île calée sur le monde 1600 x 1000) ; si une image ne charge pas, le jeu reprend son dessin à la main.
+7. **Images 3D** (`img/`) : rendues dans Blender par des scripts de scène gardés hors du dépôt. Elles gardent le cadre du dessin qu'elles remplacent (voiture 92 x 52, avant vers la droite ; bombe 2,6 rayons de côté ; mages 560 px, pieds au même point ; île calée sur le monde 1600 x 1000 ; salon du rallye calé sur le monde 1600 x 900, voitures 72 x 44) ; si une image ne charge pas, le jeu reprend son dessin à la main.
 8. **Nouveautés** : à chaque mise à jour visible, ajouter une entrée en haut de `NOUVEAUTES` dans `js/nouveautes.js` (version, date, titre, points). Le point doré du bouton se rallume tout seul.

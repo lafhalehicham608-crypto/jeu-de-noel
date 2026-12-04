@@ -34,7 +34,7 @@ function majCpuBouton(){
 setInterval(function(){
   if(!cpuActif() || estManette) return;
   var J = S.jeu;
-  if(!J || ["reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","bombe","quiz","casino","blackjack","mages","traque"].indexOf(S.ecran)<0){
+  if(!J || ["reflexe","carte","chrono","course","uno","corde","duel","gp","rallye","sumo","bombe","quiz","casino","blackjack","mages","traque"].indexOf(S.ecran)<0){
     if(CPU.jeu){ cpuReset(); } return;
   }
   if(CPU.jeu!==J){ cpuReset(); CPU.jeu = J; }
@@ -52,6 +52,7 @@ setInterval(function(){
     else if(S.ecran==="bombe") cpuBombe(J, M, t);
     else if(S.ecran==="duel") cpuDuel(J, M, t);
     else if(S.ecran==="gp") cpuGp(J, M, t);
+    else if(S.ecran==="rallye") cpuRallye(J, M, t);
     else if(S.ecran==="sumo") cpuSumo(J, M, t);
     else if(S.ecran==="mages") cpuMages(J, M, t);
     else if(S.ecran==="traque") cpuTraque(J, M, t);
@@ -181,6 +182,19 @@ function cpuDuel(J, M, t){
   DIRM.v = cpuClamp(cible*2.2, -1, 1);
   NITM.v = (dist>650 && Math.abs(vise)<0.3 && c.nitro>35) ? 1 : 0;
   if(Math.abs(vise)<0.14 && dist<950 && !o.mort && Math.random()<0.55) appui("v");
+}
+
+/* ---------- Rallye du salon : vise un point de la piste un peu devant, évite les flaques, nitro bien en ligne ---------- */
+function cpuRallye(J, M, t){
+  var p = J.p.v;
+  if(J.phase!=="course" || p.fini){ DIRM.v = 0; NITM.v = 0; return; }
+  if(M.decal===undefined || t>M.decalT){ M.decal = cpuAlea(-22, 22); M.decalT = t + cpuAlea(1200, 3500); }
+  var v = Math.hypot(p.vx, p.vy), q = RY_PISTE[(p.idx + Math.round(10 + v/45))%RY_N], lat = M.decal;
+  (J.flaques||[]).forEach(function(f){ if(Math.hypot(f.x-q.x, f.y-q.y)<70){ var d = (f.x-q.x)*q.nx + (f.y-q.y)*q.ny; lat = d>0 ? d-50 : d+50; } });
+  var vise = Math.atan2(q.y+q.ny*lat-p.y, q.x+q.nx*lat-p.x) - p.a;
+  while(vise>Math.PI) vise -= 2*Math.PI; while(vise<-Math.PI) vise += 2*Math.PI;
+  DIRM.v = cpuClamp(vise*2.6, -1, 1);
+  NITM.v = (Math.abs(vise)<0.18 && (p.nitroOn ? p.nitro>0 : p.nitro>60)) ? 1 : 0;
 }
 
 /* ---------- Grand Prix ---------- */

@@ -634,6 +634,8 @@ button.vp-pm{width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);padding:
 /* Grand Prix de Noël */
 #gp{padding:0}
 #cvGp{width:100%;height:100%;display:block}
+#rallye{padding:0}
+#cvRallye{width:100%;height:100%;display:block}
 .pads-gp{position:fixed;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1.5fr;grid-template-areas:"n n" "g d";gap:6px;
   padding:max(48px,env(safe-area-inset-top,0px)) 6px max(6px,env(safe-area-inset-bottom,0px));box-sizing:border-box}
 .pads-gp .pad{border-radius:22px;touch-action:none;min-width:0}
@@ -1046,5 +1048,6 @@ body.m-action #mInstaller{display:none}
 .np-maj ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
 .np-maj li{position:relative;padding-left:1.15em;font-size:clamp(15px,1.35vw,21px);line-height:1.35;color:color-mix(in srgb,var(--fg) 88%,transparent)}
 .np-maj li::before{content:"";position:absolute;left:.1em;top:.55em;width:.42em;height:.42em;border-radius:2px;transform:rotate(45deg);background:var(--np-or);opacity:.85}
+.np-img[src*="voiture"]{object-fit:contain;padding:6px}
 @media (max-width:560px){.np-maj{grid-template-columns:1fr}.np-img{width:52px}.np-boite{border-radius:20px}}
 @media (prefers-reduced-motion:reduce){#notesPanneau,.np-boite,#btnNotes.non-vu::after{animation:none}}

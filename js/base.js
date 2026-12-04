@@ -38,6 +38,7 @@ var JEUX = [
   {id:"corde",   type:"Force",   nom:"Tir à la corde"},
   {id:"duel",    type:"Combat",  nom:"Duel de bolides"},
   {id:"gp",      type:"Course",  nom:"Grand Prix de Noël"},
+  {id:"rallye",  type:"Course",  nom:"Rallye du salon"},
   {id:"sumo",    type:"Combat",  nom:"Sumo sur la glace"},
   {id:"dessin",  type:"Dessin",  nom:"Dessine-moi"},
   {id:"bombe",   type:"Stress",  nom:"La Bombe"},
