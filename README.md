@@ -50,6 +50,7 @@ Code couleur partout : **bleu = Lui**, **violet = Elle**.
 | La Bombe | Une bombe de Noël passe d'un téléphone à l'autre. Pour la renvoyer : réussir une mini-épreuve (chiffre ou calcul, intrus, flèche ou flèche opposée, couleur de l'écriture, plus grand / plus petit, toucher dans l'ordre, compter). Erreur = nouvelle épreuve et la mèche saute de 2,5 s. Mèche de 34 à 52 s (cachée, et la mèche affichée ment un peu), épreuves de plus en plus dures. Elle explose chez le perdant. |
 | Quiz culture G | 4 choix, premier à 2 bonnes réponses, jamais deux fois la même question. |
 | Rouge ou Noir | Roulette de casino (37 cases, zéro vert). Chacun mise en secret sur Rouge, Noir ou Vert (téléphone, ou clavier : Lui 1/2/3, Elle 8/9/0), 12 s pour miser. Seul à avoir raison : +1 ; vert gagnant : +2. Premier à 2 points. |
+| Blackjack | Duel contre le croupier : chacun tire ou reste en même temps (téléphone, ou clavier : Lui 1 / 2, Elle 8 / 9, 20 s par main). Le croupier tire jusqu'à 17. Le meilleur résultat face au croupier marque (blackjack > gagné > égalité > perdu ; à égalité, le plus près de 21). Premier à 2 points. |
 | Qui est-ce ? | 16 personnages ; thèmes imposés ou questions à deux ; accuser faux = éliminé. Le téléphone montre la fiche de son personnage, la grille d'élimination est cachée derrière un bouton. |
 | Duel de mages | Combat de plateformes vu de côté, façon « Smash » : chaque coup fait monter le pourcentage de l'autre, plus il est haut plus il vole loin ; sortir l'autre de l'écran lui prend une vie (3 vies). Joystick pour bouger et viser, SORT (taper = tir rapide, tenir = boule chargée), DASH (traverse et frappe, sert aussi à revenir), double saut, ULTIME de l'élément tiré au hasard (feu : pluie de météores, glace : blizzard qui gèle, foudre : tempête d'éclairs). Caméra qui suit et zoome. Elle est la sorcière illustrée (`sorciere-*.webp`), Lui un mage dessiné. |
 | La Traque | Vue de dessus : Kendrick (Lui) chasse Emilia (Elle) dans un cimetière. Pouvoirs, barils d'eau bénite, gargouilles, cryptes, ronces, fioles. Joystick sur le téléphone. |
@@ -84,7 +85,7 @@ Dans le texte d'un gage :
 
 ## Mode contre le CPU (pour tester seul)
 
-Sur l'écran **Qui joue ce soir ?**, le bouton **🤖 Jouer contre le CPU** met le CPU à la place d'Elle (prénom « CPU 🤖 », déjà prêt). On joue Lui au clavier (ZQSD, etc.) ou avec son téléphone. Dans le Labo, la ligne **Adversaire (côté Elle)** fait la même chose. Le CPU joue réflexe, carte haute, chrono, tir à la corde, mini circuit, dernière carte, quiz (environ une bonne réponse sur deux), la Bombe, Rouge ou Noir, duel de bolides, Grand Prix, sumo, duel de mages et la Traque (il fuit avec Emilia). Dessine-moi et Qui est-ce ? demandent un humain : ils sont sautés à la roulette quand le CPU joue. Les gages restent à choisir à l'écran. Code : `js/cpu.js`.
+Sur l'écran **Qui joue ce soir ?**, le bouton **🤖 Jouer contre le CPU** met le CPU à la place d'Elle (prénom « CPU 🤖 », déjà prêt). On joue Lui au clavier (ZQSD, etc.) ou avec son téléphone. Dans le Labo, la ligne **Adversaire (côté Elle)** fait la même chose. Le CPU joue réflexe, carte haute, chrono, tir à la corde, mini circuit, dernière carte, quiz (environ une bonne réponse sur deux), la Bombe, Rouge ou Noir, Blackjack, duel de bolides, Grand Prix, sumo, duel de mages et la Traque (il fuit avec Emilia). Dessine-moi et Qui est-ce ? demandent un humain : ils sont sautés à la roulette quand le CPU joue. Les gages restent à choisir à l'écran. Code : `js/cpu.js`.
 
 ## 2. Banque à gages
 
@@ -137,7 +138,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=70` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=71` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

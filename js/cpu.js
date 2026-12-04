@@ -34,7 +34,7 @@ function majCpuBouton(){
 setInterval(function(){
   if(!cpuActif() || estManette) return;
   var J = S.jeu;
-  if(!J || ["reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","bombe","quiz","casino","mages","traque"].indexOf(S.ecran)<0){
+  if(!J || ["reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","bombe","quiz","casino","blackjack","mages","traque"].indexOf(S.ecran)<0){
     if(CPU.jeu){ cpuReset(); } return;
   }
   if(CPU.jeu!==J){ cpuReset(); CPU.jeu = J; }
@@ -48,6 +48,7 @@ setInterval(function(){
     else if(S.ecran==="uno") cpuUno(J, M, t);
     else if(S.ecran==="quiz") cpuQuiz(J, M, t);
     else if(S.ecran==="casino") cpuCasino(J, M, t);
+    else if(S.ecran==="blackjack") cpuBlackjack(J, M, t);
     else if(S.ecran==="bombe") cpuBombe(J, M, t);
     else if(S.ecran==="duel") cpuDuel(J, M, t);
     else if(S.ecran==="gp") cpuGp(J, M, t);
@@ -115,6 +116,18 @@ function cpuQuiz(J, M, t){
   var i = J.q.bonne;
   if(!M.bon){ var autres = []; for(var k=0;k<J.q.opts.length;k++) if(k!==J.q.bonne) autres.push(k); i = autres[rnd(autres.length)]; }
   quizRepondre("v", i);
+}
+
+/* ---------- Blackjack : stratégie de base simplifiée ---------- */
+function cpuBlackjack(J, M, t){
+  if(J.phase!=="jeu" || J.etat.v!=="joue") { M.quand = 0; return; }
+  if(!M.quand){ M.quand = t + cpuAlea(900, 2200); return; }
+  if(t<M.quand) return;
+  M.quand = 0;
+  var tt = bjTotal(J.mains.v), up = bjValeur(J.mains.c[0]), tirer;
+  if(tt.souple) tirer = tt.t<=17 || (tt.t===18 && up>=9);
+  else tirer = tt.t<=11 || (tt.t<=16 && (up>=7 || tt.t===12 && up<=3));
+  bjAction("v", tirer ? "tirer" : "rester");
 }
 
 /* ---------- Rouge ou Noir ---------- */

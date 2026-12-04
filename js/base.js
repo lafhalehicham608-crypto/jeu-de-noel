@@ -43,6 +43,7 @@ var JEUX = [
   {id:"bombe",   type:"Stress",  nom:"La Bombe"},
   {id:"quiz",    type:"Culture", nom:"Quiz culture G"},
   {id:"casino",  type:"Chance",  nom:"Rouge ou Noir"},
+  {id:"blackjack", type:"Cartes", nom:"Blackjack"},
   {id:"qui",     type:"Déduction", nom:"Qui est-ce ?"},
   {id:"mages",   type:"Combat", nom:"Duel de mages"},
   {id:"traque",  type:"Poursuite", nom:"La Traque"}

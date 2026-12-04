@@ -1,18 +1,18 @@
 /* Le Jeu de Noël · Écrans de la télé : accueil, joueurs, modes, intro de partie, roulette des mini-jeux */
 "use strict";
 /* ---------- Affichage TV ---------- */
-var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","casino","qui","mages","traque","libre","resultat","classe","gage","fin","banque","persos","labo"];
+var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","traque","libre","resultat","classe","gage","fin","banque","persos","labo"];
 function montrer(id){
   gen++;
   S.ecran = id;
   document.body.setAttribute("data-ecran", id);
   document.body.classList.toggle("ecran-canvas", ["course","duel","gp","sumo","mages","traque","bombe"].indexOf(id)>=0);
   ECRANS.forEach(function(e){$(e).hidden = e!==id});
-  $("hud").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","casino","qui","mages","traque","libre","resultat","classe","gage","modes","labo","fin"].indexOf(id)<0;
+  $("hud").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","traque","libre","resultat","classe","gage","modes","labo","fin"].indexOf(id)<0;
   if($("hud").hidden && !$("verresPanneau").hidden) fermerVerres();
   if(id!=="gage") neon(null);
   $("btnQuitter").hidden = id==="accueil" || id==="banque" || id==="persos";
-  $("btnPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","casino","qui","mages","traque"].indexOf(id)<0;
+  $("btnPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","traque"].indexOf(id)<0;
   $("btnPasserMinuteur").hidden = true; $("btnPasser").classList.remove("confirme"); $("btnPasser").textContent = "Passer ce jeu";
   annulerQuitter();
   majHud();
@@ -52,7 +52,7 @@ function majHud(){
 }
 var hudPrec = {b:0, v:0};
 /* Passer un mini-jeu : on joue à un jeu libre dans la vraie vie et on désigne le gagnant */
-var ECRANS_JEUX = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","casino","qui","mages","traque"];
+var ECRANS_JEUX = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","traque"];
 function passerJeu(){
   if(ECRANS_JEUX.indexOf(S.ecran)<0) return;
   S.jeu = null; touches = {}; DIRK = {b:0,v:0};
@@ -347,7 +347,7 @@ function fige(choix){
   bip(660, 0.12, 0.07); plus_tard(function(){ bip(990, 0.15, 0.07); }, 110); plus_tard(function(){ bip(1320, 0.3, 0.07); }, 230);
   plus_tard(function(){ demarrer(JEUX[choix].id); }, 1900);
 }
-function demarrer(id){ if(id==="casino") casino(); else if(id==="reflexe") reflexe(); else if(id==="chrono") chrono(); else if(id==="course") course(); else if(id==="uno") uno(); else if(id==="corde") corde(); else if(id==="duel") duel(); else if(id==="gp") grandprix(); else if(id==="sumo") sumo(); else if(id==="dessin") dessin(); else if(id==="bombe") bombe(); else if(id==="quiz") quiz(); else if(id==="qui") qui(); else if(id==="mages") mages(); else if(id==="traque") traque(); else carteHaute(); }
+function demarrer(id){ if(id==="blackjack") blackjack(); else if(id==="casino") casino(); else if(id==="reflexe") reflexe(); else if(id==="chrono") chrono(); else if(id==="course") course(); else if(id==="uno") uno(); else if(id==="corde") corde(); else if(id==="duel") duel(); else if(id==="gp") grandprix(); else if(id==="sumo") sumo(); else if(id==="dessin") dessin(); else if(id==="bombe") bombe(); else if(id==="quiz") quiz(); else if(id==="qui") qui(); else if(id==="mages") mages(); else if(id==="traque") traque(); else carteHaute(); }
 
 /* ---------- Visuel : 1 (néon), 2 (nuit dorée) ou 3 (velours & gui) ---------- */
 function visuelActuel(){ return document.documentElement.getAttribute("data-visuel")||"2"; }

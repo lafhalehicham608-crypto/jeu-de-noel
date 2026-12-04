@@ -920,3 +920,29 @@ body.m-action #mInstaller{display:none}
 .cs-btn.rouge{background:linear-gradient(180deg,#e0304a,#8e0c20)} .cs-btn.noir{background:linear-gradient(180deg,#3a3a3a,#0c0c0c);border:1px solid #555} .cs-btn.vert{background:linear-gradient(180deg,#22b360,#0b6a33);font-size:19px}
 .cs-btn:disabled{opacity:.35} .cs-btn.choisie{opacity:1;box-shadow:0 0 0 4px #fff}
 @media (orientation:landscape) and (max-height:600px){ .m-cs{flex-direction:row} .cs-btn{flex:1} }
+/* Mini-jeu Blackjack */
+#blackjack{gap:1.6vh;background:radial-gradient(70% 60% at 50% 40%,rgba(14,110,58,.35),transparent 75%)}
+.bj-croupier{display:flex;align-items:center;gap:2vw;padding:1.2vh 2.4vw;border-radius:999px;border:1px solid rgba(231,194,125,.35);background:rgba(0,0,0,.25)}
+.bj-lib{font-size:clamp(12px,1.1vw,17px);letter-spacing:.25em;text-transform:uppercase;color:var(--mute)}
+.bj-cartes{display:flex;gap:.6vw;min-height:calc(clamp(64px,6.6vw,112px)*1.4)}
+.bj-carte{width:clamp(64px,6.6vw,112px);max-width:none}
+.bj-carte .ch-motif span{font-size:clamp(16px,2vw,30px);box-shadow:0 0 0 3px #a3122e;border-width:2px}
+.bj-tot{min-width:3.2em;text-align:center;font-weight:800;font-size:clamp(22px,2.4vw,40px);font-variant-numeric:tabular-nums}
+.bj-joueurs{display:flex;gap:4vw;justify-content:center;width:100%}
+.bj-zone{flex:0 1 40vw;display:flex;flex-direction:column;align-items:center;gap:1.2vh;padding:1.8vh 1.6vw;border-radius:26px;border:1px solid var(--line);background:rgba(255,255,255,.03);transition:box-shadow .3s}
+.bj-zone.b{border-color:color-mix(in srgb,var(--bleu) 55%,transparent)} .bj-zone.v{border-color:color-mix(in srgb,var(--violet) 55%,transparent)}
+.bj-zone.gagne{box-shadow:0 0 0 3px rgba(231,194,125,.55),0 0 60px rgba(231,194,125,.35)}
+.bj-tete{display:flex;gap:1em;align-items:baseline}
+.bj-nom{font-weight:800;font-size:clamp(18px,1.9vw,30px)} .bj-zone.b .bj-nom{color:var(--bleu)} .bj-zone.v .bj-nom{color:var(--violet)}
+.bj-pts{letter-spacing:.2em;color:var(--or,#e7c27d);font-size:clamp(14px,1.4vw,22px)}
+.bj-bas{display:flex;gap:1em;align-items:center}
+.bj-etat{padding:.35em 1em;border-radius:999px;font-weight:700;font-size:clamp(13px,1.2vw,19px);border:1px solid var(--line);color:var(--mute)}
+.bj-etat.joue{color:var(--fg);animation:clPulse .8s ease-in-out infinite alternate}
+.bj-etat.saute,.bj-etat.r0{color:#ff6b6b;border-color:rgba(255,107,107,.5)}
+.bj-etat.bj,.bj-etat.r3{color:#1a1208;background:linear-gradient(180deg,#f8e3b0,#c79a4c);border:0}
+.bj-etat.r2{color:#3ddc84;border-color:rgba(61,220,132,.5)} .bj-etat.r1{color:var(--fg)}
+.mbj-croupier{color:var(--mute);font-size:15px;margin:0}
+.mbj-cartes{font-size:30px;font-weight:800;margin:.2em 0}
+.mbj-btns{display:flex;gap:14px;width:100%}
+.mbj-btns .cs-btn{flex:1}
+.cs-btn.mbj-tirer{background:linear-gradient(180deg,#22b360,#0b6a33)} .cs-btn.mbj-rester{background:linear-gradient(180deg,#e0304a,#8e0c20)}
