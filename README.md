@@ -54,9 +54,8 @@ Code couleur partout : **bleu = Lui**, **violet = Elle**.
 | Blackjack | Duel contre le croupier : chacun tire ou reste en même temps (téléphone, ou clavier : Lui 1 / 2, Elle 8 / 9, 20 s par main). Le croupier tire jusqu'à 17. Le meilleur résultat face au croupier marque (blackjack > gagné > égalité > perdu ; à égalité, le plus près de 21). Premier à 2 points. |
 | Qui est-ce ? | 16 personnages ; thèmes imposés ou questions à deux ; accuser faux = éliminé. Le téléphone montre la fiche de son personnage, la grille d'élimination est cachée derrière un bouton. |
 | Duel de mages | Combat de plateformes vu de côté, façon « Smash » : chaque coup fait monter le pourcentage de l'autre, plus il est haut plus il vole loin ; sortir l'autre de l'écran lui prend une vie (3 vies). Joystick pour bouger et viser, SORT (taper = tir rapide, tenir = boule chargée), DASH (traverse et frappe, sert aussi à revenir), double saut, ULTIME de l'élément tiré au hasard (feu : pluie de météores, glace : blizzard qui gèle, foudre : tempête d'éclairs). Caméra qui suit et zoome. Tout est en 3D rendu dans Blender : île flottante enneigée (sapins décorés, lanternes, cristaux), ciel d'hiver (aurore boréale, lune, château illuminé), deux mages assortis (Lui en capuche saphir, Elle en chapeau pointu améthyste) avec six poses, portraits dans les cartes de score. |
-| La Traque | Vue de dessus : Kendrick (Lui) chasse Emilia (Elle) dans un cimetière. Pouvoirs, barils d'eau bénite, gargouilles, cryptes, ronces, fioles. Joystick sur le téléphone. |
 
-Sur téléphone, les jeux d'action (Mini circuit, Duel de bolides, Grand Prix, Rallye du salon, Sumo, Duel de mages, La Traque) se jouent **à l'horizontale, à deux mains** : direction ou joystick sous le pouce gauche, boutons d'action sous le pouce droit. En vertical, la manette demande de tourner le téléphone (sur Android, bouton « Plein écran horizontal » ; « Rester en vertical » garde l'ancienne disposition).
+Sur téléphone, les jeux d'action (Mini circuit, Duel de bolides, Grand Prix, Rallye du salon, Sumo, Duel de mages) se jouent **à l'horizontale, à deux mains** : direction ou joystick sous le pouce gauche, boutons d'action sous le pouce droit. En vertical, la manette demande de tourner le téléphone (sur Android, bouton « Plein écran horizontal » ; « Rester en vertical » garde l'ancienne disposition).
 
 **Appli manette** : sur téléphone, le site s'installe sur l'écran d'accueil (Android : menu ⋮ → « Installer l'application » ; iPhone : Safari → Partager → « Sur l'écran d'accueil ») et s'ouvre en plein écran. L'appli retient la dernière télé et le dernier joueur. Le zoom (pincer, double appui) est bloqué sur la manette.
 
@@ -86,7 +85,7 @@ Dans le texte d'un gage :
 
 ## Mode contre le CPU (pour tester seul)
 
-Sur l'écran **Qui joue ce soir ?**, le bouton **🤖 Jouer contre le CPU** met le CPU à la place d'Elle (prénom « CPU 🤖 », déjà prêt). On joue Lui au clavier (ZQSD, etc.) ou avec son téléphone. Dans le Labo, la ligne **Adversaire (côté Elle)** fait la même chose. Le CPU joue réflexe, carte haute, chrono, tir à la corde, mini circuit, dernière carte, quiz (environ une bonne réponse sur deux), la Bombe, Rouge ou Noir, Blackjack, duel de bolides, Grand Prix, Rallye du salon, sumo, duel de mages et la Traque (il fuit avec Emilia). Dessine-moi et Qui est-ce ? demandent un humain : ils sont sautés à la roulette quand le CPU joue. Les gages restent à choisir à l'écran. Code : `js/cpu.js`.
+Sur l'écran **Qui joue ce soir ?**, le bouton **🤖 Jouer contre le CPU** met le CPU à la place d'Elle (prénom « CPU 🤖 », déjà prêt). On joue Lui au clavier (ZQSD, etc.) ou avec son téléphone. Dans le Labo, la ligne **Adversaire (côté Elle)** fait la même chose. Le CPU joue réflexe, carte haute, chrono, tir à la corde, mini circuit, dernière carte, quiz (environ une bonne réponse sur deux), la Bombe, Rouge ou Noir, Blackjack, duel de bolides, Grand Prix, Rallye du salon, sumo et duel de mages. Dessine-moi et Qui est-ce ? demandent un humain : ils sont sautés à la roulette quand le CPU joue. Les gages restent à choisir à l'écran. Code : `js/cpu.js`.
 
 ## 2. Banque à gages
 
@@ -116,7 +115,7 @@ js/demarrage.js       démarrage, salon temps réel, banque privée, mode banque
 js/jeux/quiz.js       quiz culture générale
 js/jeux/qui-est-ce.js Qui est-ce ?
 js/jeux/mages.js      Duel de mages
-js/jeux/traque.js     La Traque
+js/jeux/traque.js     ancien jeu La Traque, retiré du tirage en v80 (garde le joystick JOY / envoyerJoy partagé avec Sumo et Duel de mages)
 js/jeux/classiques.js corde, dernière carte, circuit, chrono, réflexe, carte haute
 js/jeux/bolides.js    Duel de bolides
 js/jeux/grandprix.js  Grand Prix de Noël
@@ -145,7 +144,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=79` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=80` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

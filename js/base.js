@@ -46,8 +46,7 @@ var JEUX = [
   {id:"casino",  type:"Chance",  nom:"Rouge ou Noir"},
   {id:"blackjack", type:"Cartes", nom:"Blackjack"},
   {id:"qui",     type:"Déduction", nom:"Qui est-ce ?"},
-  {id:"mages",   type:"Combat", nom:"Duel de mages"},
-  {id:"traque",  type:"Poursuite", nom:"La Traque"}
+  {id:"mages",   type:"Combat", nom:"Duel de mages"}
 ];
 var VALEURS = {11:"V",12:"D",13:"R",14:"A"};
 

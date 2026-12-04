@@ -2,6 +2,8 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"80", date:"4 décembre", titre:"La Traque quitte le tirage", img:"",
+    points:["Le mini-jeu La Traque est retiré : il ne sera plus tiré pendant les parties, ni proposé dans le Labo"] },
   { v:"79", date:"4 décembre", titre:"Une nouvelle roue des classes", img:"img/ro-disque.webp",
     points:["Une roue façon casino, créée en 3D : disque laqué aux couleurs des classes, séparations et clous dorés",
             "Un cadre bordeaux et or avec 24 ampoules qui clignotent en chenillard pendant que la roue tourne",
