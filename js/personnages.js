@@ -127,7 +127,7 @@ function rendrePersos(){
   $("peTotal").textContent = avec+" / "+L.length+" personnages ont une image";
   $("peJauge").style.width = (L.length ? avec/L.length*100 : 0)+"%";
   Array.prototype.forEach.call($("peFiltre").children, function(b){ b.classList.toggle("on", b.getAttribute("data-f")===PF.filtre); });
-  var msg = !CLE ? "Relie d'abord la banque avec votre phrase secrète (page Banque à gages)." : persosEtat==="erreur" ? "Impossible de lire les personnages. Vérifie la connexion." : persosEtat==="chargement" ? "Chargement…" : "";
+  var msg = !CLE ? "Ouvre d'abord la banque avec le code d'accès (page Banque à gages)." : persosEtat==="erreur" ? "Impossible de lire les personnages. Vérifie la connexion." : persosEtat==="chargement" ? "Chargement…" : "";
   $("peMsg").textContent = msg;
   $("peAjoutBox").hidden = !peAjout;
   var q = PF.cherche.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");

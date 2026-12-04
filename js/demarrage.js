@@ -4,7 +4,7 @@
 if(estManette){ $("tv").hidden = true; $("manette").hidden = false; document.body.style.overflow = "hidden"; }
 else { montrer("accueil"); }
 
-var VERSION_SITE = "69";
+var VERSION_SITE = "70";
 /* ---------- Liaison télé ↔ téléphone (Firebase Realtime Database) ----------
    La télé et la manette partagent un « salon » salles/<id> :
    - etat        : l'état du jeu publié par la télé
@@ -150,20 +150,64 @@ function demarrerManette(){
   room.onClose = function(){ mMontrer("m-attente"); M.ecran = null; $("mAttTitre").textContent = "Télé déconnectée"; $("mAttSub").textContent = "La manette se reconnectera dès que le jeu sera rouvert sur la télé."; };
 }
 
-/* ---------- Banque à gages : Firestore, rangée sous une clé secrète ---------- */
-/* Jeu privé : la banque s'ouvre avec le lien privé (…#cle=<64 caractères>) ou avec la phrase secrète.
-   Sans l'un des deux, la télé affiche un écran « Jeu privé ». */
-function lienPrive(){ return location.origin + location.pathname + "#cle=" + CLE; }
-function empreinte(txt){
-  return crypto.subtle.digest("SHA-256", new TextEncoder().encode("jeu-de-noel:"+txt.toLowerCase())).then(function(buf){
+/* ---------- Banque à gages : Firestore, rangée sous une clé tirée du code d'accès ---------- */
+/* Jeu privé : on entre avec le code d'accès. Les anciens liens privés (…#cle=…) ne donnent plus accès :
+   ils servent seulement, une fois, à déménager l'ancienne banque vers la nouvelle (copie puis effacement). */
+var CLE_VERSION = "2";
+/* empreinte de contrôle : permet de refuser un mauvais code sans écrire le code ici */
+var CLE_CONTROLE = "65fe368dc30895be14f4ab2dc0b27d482554a5c917c95de196426cead4d7ec52";
+function controleCle(hex){
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode("verif:"+hex)).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2); }).join("")===CLE_CONTROLE;
+  });
+}
+function cleDepuisCode(code){
+  var enc = new TextEncoder();
+  return crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveBits"]).then(function(k){
+    return crypto.subtle.deriveBits({name:"PBKDF2", salt:enc.encode("jeu-de-noel:acces:v2"), iterations:250000, hash:"SHA-256"}, k, 256);
+  }).then(function(buf){
     return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2); }).join("");
   });
 }
+var ANCIENNE_CLE = null;
 function appliquerCle(hex){
   if(unsubBanque){ unsubBanque(); unsubBanque = null; }
-  CLE = hex; try{ localStorage.setItem("jdn-cle", CLE); }catch(e){}
-  BANQUE = []; banqueEtat = "chargement"; rendreBanque(); brancherDb();
+  CLE = hex;
+  try{ localStorage.setItem("jdn-cle", CLE); localStorage.setItem("jdn-cle-v", CLE_VERSION); }catch(e){}
+  BANQUE = []; banqueEtat = db ? "chargement" : "config"; rendreBanque();
   var v = $("verrouPrive"); if(v) v.hidden = true;
+  if(!db) return;
+  if(ANCIENNE_CLE && ANCIENNE_CLE!==CLE) demenagerBanque(ANCIENNE_CLE, CLE).then(brancherDb, brancherDb);
+  else brancherDb();
+}
+/* Copie gages et médias de l'ancienne clé vers la nouvelle, puis efface l'ancienne copie (seulement si tout a été copié) */
+function demenagerBanque(vieille, neuve){
+  var ref = function(c, col){ return db.collection("salons").doc(c).collection(col); };
+  var info = function(t){ var m = $("bqMsg"); if(m) m.textContent = t; };
+  info("Déménagement de l'ancienne banque…");
+  return Promise.all(["gages","medias"].map(function(col){ return ref(vieille, col).get(); })).then(function(snaps){
+    var docs = [];
+    snaps.forEach(function(sn, k){ var col = ["gages","medias"][k]; sn.forEach(function(d){ docs.push({col:col, id:d.id, data:d.data()}); }); });
+    if(!docs.length){ ANCIENNE_CLE = null; try{ localStorage.removeItem("jdn-cle-ancienne"); }catch(e){} return; }
+    return Promise.all(docs.map(function(d){ return ref(neuve, d.col).doc(d.id).set(d.data, {merge:true}); })).then(function(){
+      return Promise.all(docs.map(function(d){ return ref(vieille, d.col).doc(d.id).delete(); }));
+    }).then(function(){
+      ANCIENNE_CLE = null; try{ localStorage.removeItem("jdn-cle-ancienne"); }catch(e){}
+      info("Ancienne banque déménagée : "+docs.length+" élément(s). Les anciens liens ne donnent plus accès.");
+    });
+  }).catch(function(){ info("Le déménagement de l'ancienne banque a échoué. Rouvre l'ancien lien et entre le code pour réessayer."); });
+}
+function entrerCode(code, err){
+  code = (code||"").trim();
+  if(code.length < 6){ err.textContent = "Code trop court."; return; }
+  if(!window.crypto || !crypto.subtle || !window.TextEncoder){ err.textContent = "Ce navigateur ne peut pas ouvrir la banque."; return; }
+  err.textContent = "Vérification…";
+  cleDepuisCode(code).then(function(hex){
+    return controleCle(hex).then(function(ok){
+      if(!ok){ err.textContent = "Mauvais code."; return; }
+      err.textContent = ""; appliquerCle(hex);
+    });
+  }).catch(function(){ err.textContent = "Erreur, réessaie."; });
 }
 function afficherVerrou(){
   if($("verrouPrive")){ $("verrouPrive").hidden = false; return; }
@@ -171,45 +215,48 @@ function afficherVerrou(){
   ov.className = "screen"; ov.id = "verrouPrive"; ov.style.zIndex = "70"; ov.style.background = "var(--bg)";
   ov.appendChild(el("p","eyebrow","Jeu privé"));
   ov.appendChild(el("h2","titre","Le Jeu de Noël"));
-  ov.appendChild(el("p","sub","Ouvre le lien privé que tu as reçu sur cet appareil, ou entre votre phrase secrète."));
-  var row = el("div","row"), inp = el("input"); inp.type = "password"; inp.id = "verrouTxt"; inp.placeholder = "Phrase secrète"; inp.autocomplete = "off";
-  inp.style.cssText = "font:600 18px var(--text);color:var(--fg);background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:.6em .8em;min-width:min(80vw,320px)";
+  ov.appendChild(el("p","sub","Entre le code d'accès."));
+  var row = el("div","row"), inp = el("input"); inp.type = "password"; inp.id = "verrouTxt"; inp.placeholder = "Code d'accès"; inp.autocomplete = "off"; inp.inputMode = "numeric";
+  inp.style.cssText = "font:600 22px var(--text);letter-spacing:.3em;text-align:center;color:var(--fg);background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:.6em .8em;min-width:min(80vw,280px)";
   var ok = el("button","plein","Entrer"), err = el("p","bq-err","");
-  function go(){ var t = inp.value.trim(); if(t.length < 8){ err.textContent = "Il faut au moins 8 caractères."; return; } empreinte(t).then(appliquerCle); }
+  function go(){ entrerCode(inp.value, err); }
   ok.onclick = go; inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); go(); } });
   row.appendChild(inp); row.appendChild(ok); ov.appendChild(row); ov.appendChild(err);
   document.body.appendChild(ov);
+  setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 100);
 }
 function demarrerBanque(){
   var h = lireHash();
+  /* un ancien lien privé ne donne plus accès : on garde juste sa clé pour déménager l'ancienne banque */
   if(h.cle && /^[0-9a-f]{64}$/.test(h.cle)){
-    try{ localStorage.setItem("jdn-cle", h.cle); }catch(e){}
+    ANCIENNE_CLE = h.cle; try{ localStorage.setItem("jdn-cle-ancienne", h.cle); }catch(e){}
     try{ history.replaceState(null, "", location.pathname + location.search + (modeBanque ? "#banque" : "")); }catch(e){}
   }
-  if(!firebaseOK()){ banqueEtat = "config"; rendreBanque(); return; }
+  var cle = null, ver = null;
+  try{ cle = localStorage.getItem("jdn-cle"); ver = localStorage.getItem("jdn-cle-v"); }catch(e){}
+  if(cle && ver!==CLE_VERSION){ ANCIENNE_CLE = ANCIENNE_CLE || cle; try{ localStorage.setItem("jdn-cle-ancienne", ANCIENNE_CLE); localStorage.removeItem("jdn-cle"); }catch(e){} cle = null; }
+  if(!ANCIENNE_CLE){ try{ ANCIENNE_CLE = localStorage.getItem("jdn-cle-ancienne"); }catch(e){} }
+  if(!(cle && cle.length===64)) afficherVerrou();
+  if(!firebaseOK()){ if(cle && cle.length===64) CLE = cle; banqueEtat = "config"; rendreBanque(); return; }
   try{ db = firebase.firestore(); }catch(e){ banqueEtat = "config"; rendreBanque(); return; }
-  try{ CLE = localStorage.getItem("jdn-cle"); }catch(e){}
-  if(CLE && CLE.length===64){ banqueEtat = "chargement"; brancherDb(); }
-  else { CLE = null; banqueEtat = "cle"; rendreBanque(); afficherVerrou(); }
+  if(cle && cle.length===64){ CLE = cle; banqueEtat = "chargement"; if(ANCIENNE_CLE && ANCIENNE_CLE!==CLE) demenagerBanque(ANCIENNE_CLE, CLE).then(brancherDb, brancherDb); else brancherDb(); }
+  else { CLE = null; banqueEtat = "cle"; rendreBanque(); }
 }
-function definirCle(){
-  var txt = $("bqCleTxt").value.trim();
-  if(txt.length < 8){ $("bqCleErr").textContent = "Il faut au moins 8 caractères."; return; }
-  if(!window.crypto || !crypto.subtle || !window.TextEncoder){ $("bqCleErr").textContent = "Ce navigateur ne peut pas relier la banque."; return; }
-  empreinte(txt).then(function(hex){ $("bqCleTxt").value = ""; $("bqCleErr").textContent = ""; appliquerCle(hex); });
-}
-$("bqLien").onclick = function(){
-  if(!CLE) return;
-  var url = lienPrive();
-  function montrerLien(){ $("bqMsg").textContent = "Lien privé : " + url; }
-  try{ navigator.clipboard.writeText(url).then(function(){ $("bqMsg").textContent = "Lien privé copié. Envoie-le uniquement à ta partenaire."; }, montrerLien); }catch(e){ montrerLien(); }
-};
+function definirCle(){ entrerCode($("bqCleTxt").value, $("bqCleErr")); $("bqCleTxt").value = ""; }
 $("bqCleOk").onclick = definirCle;
 $("bqChangerCle").onclick = function(){ if(!db) return; if(unsubBanque){ unsubBanque(); unsubBanque = null; } CLE = null; BANQUE = []; banqueEtat = "cle"; rendreBanque(); try{ $("bqCleTxt").focus(); }catch(e){} };
 $("bqCleTxt").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); definirCle(); } });
 
 if(estManette) demarrerManette();
-else if(modeBanque){ demarrerBanque(); $("bqRetour").hidden = true; ouvrirBanque(); }
+else if(modeBanque){
+  demarrerBanque(); ouvrirBanque();
+  /* ouverte depuis l'appli manette : le bouton Retour ramène à la manette */
+  var svM = null; try{ svM = JSON.parse(localStorage.getItem("jdn-manette")||"null"); }catch(e){}
+  if(svM && svM.id){
+    $("bqRetour").textContent = "← Manette";
+    $("bqRetour").onclick = function(){ location.href = location.pathname + "?m=" + encodeURIComponent(svM.id) + (svM.j ? "&j="+svM.j : "") + "#manette=" + encodeURIComponent(svM.id) + (svM.j ? "&j="+svM.j : ""); };
+  } else $("bqRetour").hidden = true;
+}
 else { demarrerTV(); demarrerBanque(); }
 
 

@@ -92,8 +92,8 @@ Sur l'écran **Qui joue ce soir ?**, le bouton **🤖 Jouer contre le CPU** met 
 - Options par gage : **minuteur** (durée min / max), **roue du corps** (féminine ou masculine), **gage obligatoire** (pas de « Je bois », **3 maximum par personne**, badge doré), **classe** (voir plus bas), **mini-jeu** (gage-jeu, voir plus bas).
 - Écrire est libre ; lire les gages est protégé par un code.
 - **Personnages** : bouton en haut de la banque. Liste des personnages de « Qui est-ce ? », ajout d'images (Ctrl+V ou photo), thèmes et questions personnalisés.
-- **Mode banque seule** : ajouter `#banque` à l'adresse (avec le lien privé la première fois) pour remplir la banque depuis un téléphone sans prendre la place de la télé.
-- **Clé privée** : la phrase secrète (ou le lien privé) donne une empreinte SHA-256 qui sert d'adresse aux données dans Firebase. Elle n'est jamais écrite dans le dépôt.
+- **Mode banque seule** : ajouter `#banque` à l'adresse pour remplir la banque depuis un téléphone sans prendre la place de la télé. Dans l'appli manette installée, le bouton **📒 Banque à gages** y mène directement, et **← Manette** ramène à la manette.
+- **Code d'accès** : la télé et la banque s'ouvrent avec un code d'accès (demandé une fois par appareil). Le code donne, par PBKDF2-SHA-256 (250 000 tours), la clé qui sert d'adresse aux données dans Firebase ; seule une empreinte de contrôle est dans le dépôt, jamais le code. Les anciens liens privés (`#cle=…`) ne donnent plus accès : ouverts une fois sur un appareil où l'on entre le code, ils servent à déménager l'ancienne banque (copie puis effacement de l'ancienne). Un code court reste devinable par quelqu'un qui lit ce dépôt : un code long avec des lettres est plus sûr.
 
 ---
 
@@ -137,7 +137,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=69` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=70` dans `index.html` et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

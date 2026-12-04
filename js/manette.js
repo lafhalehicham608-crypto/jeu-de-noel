@@ -132,6 +132,7 @@ function brancherTV(){
 var M = {ecran:null};
 var COTE = null;  /* "b" (Lui) ou "v" (Elle) pour ce téléphone */
 var SALLE = null; /* identifiant du salon temps réel */
+Array.prototype.forEach.call(document.querySelectorAll(".m-vers-banque"), function(b){ b.onclick = function(){ location.href = location.pathname + "#banque"; }; });
 var MV = ["m-attente","m-noms","m-pads","m-course","m-duel","m-gp","m-sumo","m-dessin","m-bombe","m-mages","m-traque","m-uno","m-quiz","m-casino","m-qui","m-libre","m-gage","m-ok"];
 function rendreUnoManette(u, noms){
   mMontrer("m-uno");

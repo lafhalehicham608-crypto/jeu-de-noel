@@ -14,9 +14,9 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=69">
-<link rel="stylesheet" href="visuel-2.css?v=69">
-<link rel="stylesheet" href="visuel-3.css?v=69">
+<link rel="stylesheet" href="style.css?v=70">
+<link rel="stylesheet" href="visuel-2.css?v=70">
+<link rel="stylesheet" href="visuel-3.css?v=70">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}</script>
 </head>
 <body>
@@ -296,11 +296,11 @@
     <div class="bq">
       <div class="bq-tete">
         <div><p class="eyebrow">Mode</p><h2>Banque à gages</h2></div>
-        <div class="row"><button class="petit plein" id="bqPersos">Personnages</button><button class="petit" id="bqLien">Copier le lien privé</button><button class="petit" id="bqChangerCle">Changer de clé</button><button class="petit" id="bqRetour">Retour</button></div>
+        <div class="row"><button class="petit plein" id="bqPersos">Personnages</button><button class="petit" id="bqChangerCle">Changer de code</button><button class="petit" id="bqRetour">Retour</button></div>
       </div>
       <div class="bq-cle" id="bqCle" hidden>
-        <p class="sub">Entre la clé de votre banque. Utilisez la même phrase sur tous vos appareils (télé, ton téléphone, le sien) : c'est elle qui relie vos gages. 8 caractères minimum.</p>
-        <div class="row"><input id="bqCleTxt" type="password" autocomplete="off" placeholder="Votre phrase secrète"><button class="plein" id="bqCleOk">Relier la banque</button></div>
+        <p class="sub">Entre le code d'accès : le même sur tous vos appareils (télé, téléphones), c'est lui qui relie vos gages.</p>
+        <div class="row"><input id="bqCleTxt" type="password" inputmode="numeric" autocomplete="off" placeholder="Code d'accès"><button class="plein" id="bqCleOk">Ouvrir la banque</button></div>
         <p class="bq-err" id="bqCleErr"></p>
       </div>
       <div><p class="sub" id="bqTotal"></p><div class="jauge"><i id="bqJauge"></i></div></div>
@@ -394,6 +394,7 @@
     <p class="big" id="mAttTitre">Connexion à la télé…</p>
     <p class="sub" id="mAttSub">Ouvre le jeu sur la télé, cette manette s'y connecte toute seule.</p>
     <button class="petit" id="btnRetourTV">Ouvrir le jeu sur cet appareil</button>
+    <button class="petit m-vers-banque">📒 Banque à gages</button>
   </section>
   <section class="screen" id="m-noms" hidden>
     <p class="eyebrow">Vos prénoms</p>
@@ -407,6 +408,7 @@
       <p class="m-pret-txt" id="mPretTxt">En attente de l'autre…</p>
       <button class="petit" id="mPasPret">Modifier mon prénom</button>
     </div>
+    <button class="petit m-vers-banque">📒 Banque à gages</button>
   </section>
   <section id="m-pads" hidden>
     <div class="pads">
@@ -552,26 +554,26 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=69"></script>
-<script src="js/classes.js?v=69"></script>
-<script src="js/base.js?v=69"></script>
-<script src="js/tv.js?v=69"></script>
-<script src="js/jeux/quiz.js?v=69"></script>
-<script src="js/jeux/casino.js?v=69"></script>
-<script src="js/personnages.js?v=69"></script>
-<script src="js/jeux/qui-est-ce.js?v=69"></script>
-<script src="js/jeux/mages.js?v=69"></script>
-<script src="js/jeux/traque.js?v=69"></script>
-<script src="js/jeux/classiques.js?v=69"></script>
-<script src="js/jeux/bolides.js?v=69"></script>
-<script src="js/jeux/grandprix.js?v=69"></script>
-<script src="js/jeux/sumo.js?v=69"></script>
-<script src="js/jeux/dessin.js?v=69"></script>
-<script src="js/jeux/bombe.js?v=69"></script>
-<script src="js/gage.js?v=69"></script>
-<script src="js/labo.js?v=69"></script>
-<script src="js/cpu.js?v=69"></script>
-<script src="js/manette.js?v=69"></script>
-<script src="js/demarrage.js?v=69"></script>
+<script src="config.js?v=70"></script>
+<script src="js/classes.js?v=70"></script>
+<script src="js/base.js?v=70"></script>
+<script src="js/tv.js?v=70"></script>
+<script src="js/jeux/quiz.js?v=70"></script>
+<script src="js/jeux/casino.js?v=70"></script>
+<script src="js/personnages.js?v=70"></script>
+<script src="js/jeux/qui-est-ce.js?v=70"></script>
+<script src="js/jeux/mages.js?v=70"></script>
+<script src="js/jeux/traque.js?v=70"></script>
+<script src="js/jeux/classiques.js?v=70"></script>
+<script src="js/jeux/bolides.js?v=70"></script>
+<script src="js/jeux/grandprix.js?v=70"></script>
+<script src="js/jeux/sumo.js?v=70"></script>
+<script src="js/jeux/dessin.js?v=70"></script>
+<script src="js/jeux/bombe.js?v=70"></script>
+<script src="js/gage.js?v=70"></script>
+<script src="js/labo.js?v=70"></script>
+<script src="js/cpu.js?v=70"></script>
+<script src="js/manette.js?v=70"></script>
+<script src="js/demarrage.js?v=70"></script>
 </body>
 </html>
