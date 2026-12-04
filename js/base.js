@@ -30,23 +30,23 @@ var GAGES = {
   ]
 };
 var JEUX = [
-  {id:"reflexe", type:"Réflexe", nom:"Premier qui tape"},
-  {id:"carte",   type:"Chance",  nom:"Carte haute"},
-  {id:"chrono",  type:"Feeling", nom:"Chrono à l'aveugle"},
-  {id:"course",  type:"Course",  nom:"Mini circuit"},
-  {id:"uno",     type:"Cartes",  nom:"Dernière carte"},
-  {id:"corde",   type:"Force",   nom:"Tir à la corde"},
-  {id:"duel",    type:"Combat",  nom:"Duel de bolides"},
-  {id:"gp",      type:"Course",  nom:"Grand Prix de Noël"},
-  {id:"rallye",  type:"Course",  nom:"Rallye du salon"},
-  {id:"sumo",    type:"Combat",  nom:"Sumo sur la glace"},
-  {id:"dessin",  type:"Dessin",  nom:"Dessine-moi"},
-  {id:"bombe",   type:"Stress",  nom:"La Bombe"},
-  {id:"quiz",    type:"Culture", nom:"Quiz culture G"},
-  {id:"casino",  type:"Chance",  nom:"Rouge ou Noir"},
-  {id:"blackjack", type:"Cartes", nom:"Blackjack"},
-  {id:"qui",     type:"Déduction", nom:"Qui est-ce ?"},
-  {id:"mages",   type:"Combat", nom:"Duel de mages"}
+  {id:"reflexe", type:"Réflexe", nom:"Premier qui tape", ic:"⚡"},
+  {id:"carte",   type:"Chance",  nom:"Carte haute", ic:"🃏"},
+  {id:"chrono",  type:"Feeling", nom:"Chrono à l'aveugle", ic:"⏱️"},
+  {id:"course",  type:"Course",  nom:"Mini circuit", ic:"🏎️"},
+  {id:"uno",     type:"Cartes",  nom:"Dernière carte", ic:"🎴"},
+  {id:"corde",   type:"Force",   nom:"Tir à la corde", ic:"🪢"},
+  {id:"duel",    type:"Combat",  nom:"Duel de bolides", ic:"💥"},
+  {id:"gp",      type:"Course",  nom:"Grand Prix de Noël", ic:"🏁"},
+  {id:"rallye",  type:"Course",  nom:"Rallye du salon", ic:"🎄"},
+  {id:"sumo",    type:"Combat",  nom:"Sumo sur la glace", ic:"🧊"},
+  {id:"dessin",  type:"Dessin",  nom:"Dessine-moi", ic:"🎨"},
+  {id:"bombe",   type:"Stress",  nom:"La Bombe", ic:"💣"},
+  {id:"quiz",    type:"Culture", nom:"Quiz culture G", ic:"🧠"},
+  {id:"casino",  type:"Chance",  nom:"Rouge ou Noir", ic:"🎰"},
+  {id:"blackjack", type:"Cartes", nom:"Blackjack", ic:"♠️"},
+  {id:"qui",     type:"Déduction", nom:"Qui est-ce ?", ic:"🕵️"},
+  {id:"mages",   type:"Combat", nom:"Duel de mages", ic:"🪄"}
 ];
 var VALEURS = {11:"V",12:"D",13:"R",14:"A"};
 

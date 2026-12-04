@@ -316,28 +316,45 @@ function shuffleJeu(exclure){
   for(var k=0;k<N-1;k++){ var x; do { x = permis[rnd(permis.length)]; } while(x===prev && permis.length>1); suite.push(x); prev = x; }
   if(suite[N-2]===choix && permis.length>1){ suite[N-2] = permis[(permis.indexOf(choix)+1) % permis.length]; }
   suite.push(choix);
-  /* bande de noms qui défile en continu (requestAnimationFrame + transform) et ralentit jusqu'au jeu tiré */
+  /* rouleau de machine à sous en 3D : F cartes sur un tambour, le contenu de chaque carte change quand elle passe derrière */
   var pile = $("shPile"), g0 = gen;
-  pile.innerHTML = "";
-  var bande = el("div","sh-bande"); pile.appendChild(bande);
+  pile.innerHTML = ""; $("shEtin").innerHTML = "";
   suite.unshift(suite[N-1]===permis[0] && permis.length>1 ? permis[1] : permis[0]);
-  suite.forEach(function(idx, k){ var d = el("div","sh-nom"+(k===suite.length-1 ? " fin" : "")); d.appendChild(el("span", null, JEUX[idx].nom)); bande.appendChild(d); });
-  var H = pile.offsetHeight / 2.4, centre = (pile.offsetHeight - H) / 2;
-  Array.prototype.forEach.call(bande.children, function(d){ d.style.height = H+"px"; });
-  var total = suite.length-1, duree = 4300, t0 = null, dernier = 0;
-  function pose(pos){
-    bande.style.transform = "translate3d(0,"+(centre - pos*H).toFixed(2)+"px,0)";
-    var k = Math.round(pos);
-    if(k!==dernier){ dernier = k; bip(900 + (k%2)*180, 0.025, 0.04); }
+  var F = 12, pas = 360/F, H = pile.offsetHeight/2.7, R = H/2/Math.tan(Math.PI/F);
+  var tambour = el("div","sh-tambour"); pile.appendChild(tambour);
+  var faces = [], dejaK = [];
+  for(var j=0;j<F;j++){ var fc = el("div","sh-face"); fc.style.height = (H*0.86)+"px"; fc.style.top = (-H*0.43)+"px"; tambour.appendChild(fc); faces.push(fc); dejaK.push(null); }
+  /* cartes de remplissage avant la première et après la dernière (jamais deux fois le même jeu de suite) */
+  var avant = [], apres = [];
+  [[avant, suite[0]], [apres, suite[suite.length-1]]].forEach(function(z){ var pr = z[1]; for(var q=0;q<F;q++){ var x; do { x = permis[rnd(permis.length)]; } while(x===pr && permis.length>1); z[0].push(x); pr = x; } });
+  function remplir(fc, k){
+    var idx = k<0 ? avant[Math.min(F-1, -k-1)] : k>=suite.length ? apres[Math.min(F-1, k-suite.length)] : suite[k], j = JEUX[idx];
+    fc.innerHTML = ""; fc.appendChild(el("span","sh-ic", j.ic||"🎲")); fc.appendChild(el("span","sh-txt", j.nom));
+    fc.classList.toggle("fin", k===suite.length-1);
   }
-  pose(0);
+  /* ampoules en chenillard, en haut et en bas */
+  var amps = [];
+  ["shAmpsH","shAmpsB"].forEach(function(id){ var b = $(id); b.innerHTML = ""; for(var a=0;a<16;a++){ var s = el("span","sh-amp"); b.appendChild(s); amps.push(s); } });
+  function chenillard(k){ amps.forEach(function(a, i){ a.classList.toggle("on", (i + k) % 3 === 0); }); }
+  var total = suite.length-1, duree = 4600, t0 = null, dernier = 0, DEPASSE = 0.32, RETOUR = 420;
+  function pose(pos){
+    tambour.style.transform = "translateZ("+(-R).toFixed(1)+"px) rotateX("+(pos*pas).toFixed(3)+"deg)";
+    for(var j=0;j<F;j++){
+      /* carte k la plus proche de pos avec k ≡ j (mod F) */
+      var k = j + F*Math.round((pos - j)/F);
+      if(dejaK[j]!==k){ dejaK[j] = k; remplir(faces[j], k); faces[j].style.transform = "rotateX("+(-k*pas)+"deg) translateZ("+R.toFixed(1)+"px)"; }
+    }
+    var kk = Math.round(pos);
+    if(kk!==dernier){ dernier = kk; bip(900 + (kk%2)*180, 0.025, 0.04); chenillard(kk); }
+  }
+  pose(0); chenillard(0);
   function frame(now){
     if(g0!==gen) return;
     if(t0===null) t0 = now;
-    var p = Math.min(1, (now-t0)/duree);
-    var e = 1 - Math.pow(1-p, 3.2);
-    pose(e*total);
-    if(p<1) requestAnimationFrame(frame); else fige(choix);
+    var t = now-t0;
+    if(t < duree){ var p = t/duree; pose((total+DEPASSE)*(1 - Math.pow(1-p, 3.2))); requestAnimationFrame(frame); }
+    else if(t < duree+RETOUR){ var q = (t-duree)/RETOUR; q = q<.5 ? 2*q*q : 1-Math.pow(-2*q+2,2)/2; pose(total + DEPASSE*(1-q)); requestAnimationFrame(frame); }
+    else { pose(total); fige(choix); }
   }
   plus_tard(function(){ requestAnimationFrame(frame); }, 350);
 }
@@ -345,7 +362,15 @@ function fige(choix){
   var sh = $("shuffle"); sh.classList.add("fige");
   $("shType").textContent = JEUX[choix].type || ""; $("shType").className = "sh-type on";
   bip(660, 0.12, 0.07); plus_tard(function(){ bip(990, 0.15, 0.07); }, 110); plus_tard(function(){ bip(1320, 0.3, 0.07); }, 230);
-  plus_tard(function(){ demarrer(JEUX[choix].id); }, 1900);
+  var amps = $("shuffle").querySelectorAll(".sh-amp"), k = 0;
+  (function flash(){ var on = k%2===0; Array.prototype.forEach.call(amps, function(a){ a.classList.toggle("on", on); }); k++; if(k<10) plus_tard(flash, 120); })();
+  var box = $("shEtin"), larg = $("shuffle").offsetWidth;
+  for(var i=0;i<40;i++){
+    var a = Math.random()*Math.PI*2, d = (0.18 + Math.random()*0.32)*larg, e = el("i");
+    e.style.setProperty("--dx", (Math.cos(a)*d).toFixed(0)+"px"); e.style.setProperty("--dy", (Math.sin(a)*d*0.45).toFixed(0)+"px");
+    e.style.animationDelay = (Math.random()*0.15).toFixed(2)+"s"; box.appendChild(e);
+  }
+  plus_tard(function(){ demarrer(JEUX[choix].id); }, 2100);
 }
 function demarrer(id){ if(id==="blackjack") blackjack(); else if(id==="casino") casino(); else if(id==="reflexe") reflexe(); else if(id==="chrono") chrono(); else if(id==="course") course(); else if(id==="uno") uno(); else if(id==="corde") corde(); else if(id==="duel") duel(); else if(id==="gp") grandprix(); else if(id==="rallye") rallye(); else if(id==="sumo") sumo(); else if(id==="dessin") dessin(); else if(id==="bombe") bombe(); else if(id==="quiz") quiz(); else if(id==="qui") qui(); else if(id==="mages") mages(); else if(id==="traque") traque(); else carteHaute(); }
 

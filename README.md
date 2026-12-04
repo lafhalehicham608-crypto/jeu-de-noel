@@ -25,7 +25,7 @@ Site en ligne : https://lafhalehicham608-crypto.github.io/jeu-de-noel/
    | Hard | 10 | medium ou hard |
    | Impossible | 10 | hard ou impossible |
 
-5. **Une manche** : le mini-jeu est tiré en « shuffle » (une bande de noms défile en continu de haut en bas dans un cadre doré, ralentit et s'arrête sur le jeu tiré ; l'ancienne roue reste dans le code, `TIRAGE_JEU = "roue"` dans `js/tv.js`) → on joue → le perdant reçoit un gage.
+5. **Une manche** : le mini-jeu est tiré par une **machine à sous** (un rouleau 3D de cartes icône + nom tourne dans un meuble bordeaux et or avec ampoules en chenillard, ralentit, dépasse un peu puis revient se caler sur le jeu tiré, étincelles ; icônes dans `JEUX[].ic` de `js/base.js` ; l'ancienne roue reste dans le code, `TIRAGE_JEU = "roue"` dans `js/tv.js`) → on joue → le perdant reçoit un gage.
 6. **Fin de partie** : tableau par joueur (manches perdues, gages faits, verres bus).
 7. **Compteur de verres** en haut à droite, sur toute la soirée.
 8. **Passer ce jeu** : remplace le mini-jeu par un « choix libre » joué en vrai (on indique ensuite qui a gagné).
@@ -144,7 +144,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=80` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=81` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

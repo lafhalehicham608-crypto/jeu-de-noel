@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"81", date:"4 décembre", titre:"Le tirage du mini-jeu en machine à sous", img:"",
+    points:["Le tirage du mini-jeu devient un rouleau de machine à sous en 3D, une carte par jeu avec son icône",
+            "Un meuble bordeaux et or avec des ampoules en chenillard qui suivent le rouleau",
+            "Le rouleau ralentit, dépasse un peu puis revient se caler en claquant, et le jeu tiré s'illumine en or avec des étincelles"] },
   { v:"80", date:"4 décembre", titre:"La Traque quitte le tirage", img:"",
     points:["Le mini-jeu La Traque est retiré : il ne sera plus tiré pendant les parties, ni proposé dans le Labo"] },
   { v:"79", date:"4 décembre", titre:"Une nouvelle roue des classes", img:"img/ro-disque.webp",
