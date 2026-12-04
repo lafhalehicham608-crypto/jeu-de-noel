@@ -7,8 +7,23 @@ function finManche(perdant, detail){
   if(S.labo && LABO.apres==="retour"){ $("resTitre").textContent = S.noms[autre(perdant)]+" gagne la manche"; $("resSub").textContent = detail; plus_tard(retourLabo, 2600); return; }
   $("resTitre").textContent = S.noms[autre(perdant)]+" gagne la manche";
   $("resSub").textContent = detail;
-  plus_tard(function(){ roueClasses(); }, 2400);
+  /* plus de roue automatique : on révèle le gage quand on est prêts */
+  S.attenteGage = false; $("resReveler").hidden = true;
+  plus_tard(function(){
+    S.attenteGage = true;
+    $("resPour").textContent = "Gage pour "+S.noms[perdant];
+    $("resReveler").hidden = false; $("resReveler").className = "res-reveler "+perdant;
+    try{ $("btnReveler").focus({preventScroll:true}); }catch(e){}
+    diffuser();
+  }, 1200);
 }
+function revelerGage(){
+  if(S.ecran!=="resultat" || !S.attenteGage) return;
+  S.attenteGage = false; $("resReveler").hidden = true;
+  bip(880, 0.08, 0.06);
+  roueClasses();
+}
+$("btnReveler").onclick = revelerGage;
 function afficherGage(g){
   g = (g && g.texte) ? g : tirerGage(); S.fait = false;
   S.gj = JEUX_GAGE[g.jeu] ? g.jeu : null;
