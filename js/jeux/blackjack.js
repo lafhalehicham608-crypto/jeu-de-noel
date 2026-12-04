@@ -18,6 +18,8 @@ function blackjack(){
   S.jeu = {id:"blackjack", phase:"donne", n:0, score:{b:0, v:0}, msg:""};
   montrer("blackjack");
   $("bjNomB").textContent = S.noms.b; $("bjNomV").textContent = S.noms.v;
+  bjRack();
+  ["bjCartesB","bjCartesV","bjCartesC"].forEach(function(id){ $(id).innerHTML = ""; });
   bjMain();
 }
 function bjSabot(){
@@ -30,7 +32,12 @@ function bjMain(){
   var J = S.jeu; if(!J || J.id!=="blackjack") return;
   J.n++; J.phase = "donne"; J.sabot = bjSabot(); J.msg = "";
   J.mains = {b:[], v:[], c:[]}; J.etat = {b:"joue", v:"joue"}; J.cache = true;
-  ["bjCartesB","bjCartesV","bjCartesC"].forEach(function(id){ $(id).innerHTML = ""; });
+  /* les cartes de la main précédente partent à la défausse */
+  ["bjCartesB","bjCartesV","bjCartesC"].forEach(function(id){
+    var z = $(id), cs = Array.prototype.slice.call(z.children);
+    cs.forEach(function(c, k){ c.style.transition = "transform .45s cubic-bezier(.5,0,.75,0) "+(k*40)+"ms, opacity .45s "+(k*40)+"ms"; var d = bjVers(c, document.querySelector(".bj-defausse")); c.style.transform = "translate("+d.x+"px,"+d.y+"px) rotate(-30deg) scale(.6)"; c.style.opacity = "0"; });
+    setTimeout(function(){ cs.forEach(function(c){ if(c.parentNode===z) z.removeChild(c); }); }, 600);
+  });
   bjRendre(); diffuser();
   var ordre = ["b","v","c","b","v","c"], n = J.n, g0 = gen;
   ordre.forEach(function(q, i){
@@ -38,19 +45,47 @@ function bjMain(){
       if(g0!==gen || S.jeu!==J || J.n!==n) return;
       bjDonner(q, q==="c" && i===5);
       if(i===ordre.length-1) plus_tard(function(){ if(S.jeu===J && J.n===n) bjDebutJeu(); }, 500);
-    }, 350 + i*380);
+    }, 750 + i*380);
   });
 }
 function bjDonner(q, cachee){
   var J = S.jeu, c = J.sabot.pop();
   J.mains[q].push(c);
   var z = $(q==="b" ? "bjCartesB" : (q==="v" ? "bjCartesV" : "bjCartesC"));
-  var d = el("div","carte bj-carte"); z.appendChild(d); preparerCarte(d);
+  var d = el("div","carte bj-carte"); z.appendChild(d);
+  d.innerHTML = '<div class="ch-in">'+chDos()+'<div class="ch-recto"></div></div>';
   d.querySelector(".ch-recto").innerHTML = chFace(c.v, c.c);
-  if(!cachee) plus_tard(function(){ d.classList.add("retournee"); }, 120);
+  /* la carte glisse depuis le sabot, puis se retourne */
+  var v = bjVers(d, $("bjSabot"));
+  d.style.transition = "none"; d.style.transform = "translate("+(-v.x)+"px,"+(-v.y)+"px) rotate(-75deg) scale(.55)";
+  void d.offsetWidth;
+  d.style.transition = "transform .5s cubic-bezier(.15,.75,.3,1)"; d.style.transform = "";
+  if(!cachee) plus_tard(function(){ d.classList.add("retournee"); }, 380);
   else d.classList.add("bj-cachee");
   bip(1100 + rnd(300), 0.03, 0.04);
   bjRendre(); diffuser();
+}
+/* vecteur entre le centre d'un élément et le centre d'un autre */
+function bjVers(a, b){
+  var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+  return {x:(rb.left+rb.width/2)-(ra.left+ra.width/2), y:(rb.top+rb.height/2)-(ra.top+ra.height/2)};
+}
+/* plateau de jetons du croupier (décor) */
+function bjRack(){
+  var r = $("bjRack"); if(r.childNodes.length) return;
+  ["#c8102e","#1d4ed8","#0f7a3a","#111","#6d28d9","#d9a43b","#c8102e","#1d4ed8","#0f7a3a","#111"].forEach(function(c){
+    var col = el("div","bj-rack-col"); for(var k=0;k<7;k++){ var j = el("i","bj-jeton-cote"); j.style.setProperty("--j", c); col.appendChild(j); } r.appendChild(col);
+  });
+}
+function bjJetons(s){
+  var J = S.jeu, z = $(s==="b" ? "bjPtsB" : "bjPtsV"), n = J.score[s];
+  if(z.getAttribute("data-n")===String(n)) return;
+  z.setAttribute("data-n", String(n)); z.innerHTML = "";
+  for(var p=0;p<BJ.POINTS;p++){
+    var pile = el("div","bj-pile"+(p<n ? " pleine" : ""));
+    for(var k=0;k<(p<n ? 5 : 1);k++){ var j = el("i","bj-jeton"); j.style.bottom = (k*5)+"px"; pile.appendChild(j); }
+    z.appendChild(pile);
+  }
 }
 function bjDebutJeu(){
   var J = S.jeu; J.phase = "jeu";
@@ -123,10 +158,10 @@ function bjResultat(){
 var BJ_ETATS = {joue:"À toi de jouer", reste:"Reste", saute:"Sauté !", bj:"Blackjack !"};
 function bjRendre(){
   var J = S.jeu; if(!J || J.id!=="blackjack") return;
-  $("bjTour").textContent = "Blackjack · main "+J.n;
+  $("bjTour").textContent = "Main "+J.n;
   ["b","v"].forEach(function(s){
     var X = s==="b" ? "B" : "V", m = J.mains ? J.mains[s] : [], tt = bjTotal(m);
-    $("bjPts"+X).textContent = "●".repeat(J.score[s]) + "○".repeat(Math.max(0, BJ.POINTS-J.score[s]));
+    bjJetons(s);
     $("bjTot"+X).textContent = m.length ? (tt.souple && tt.t<21 ? (tt.t-10)+" / "+tt.t : String(tt.t)) : "";
     var e = $("bjEtat"+X);
     if(J.phase==="donne") e.textContent = "";
@@ -134,6 +169,7 @@ function bjRendre(){
     else e.textContent = BJ_ETATS[J.etat[s]];
     e.className = "bj-etat "+(J.phase==="resultat"||J.phase==="fini" ? "r"+J.rangs[s] : J.etat[s]);
     $("bjZone"+X).classList.toggle("gagne", (J.phase==="resultat"||J.phase==="fini") && J.gagnant===s);
+    $("bjZone"+X).classList.toggle("actif", J.phase==="jeu" && J.etat[s]==="joue");
   });
   var c = J.mains ? J.mains.c : [];
   $("bjTotC").textContent = !c.length ? "" : (J.cache ? bjValeur(c[0])+" + ?" : String(bjTotal(c).t));

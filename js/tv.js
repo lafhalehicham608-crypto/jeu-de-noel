@@ -6,7 +6,7 @@ function montrer(id){
   gen++;
   S.ecran = id;
   document.body.setAttribute("data-ecran", id);
-  document.body.classList.toggle("ecran-canvas", ["course","duel","gp","sumo","mages","traque","bombe"].indexOf(id)>=0);
+  document.body.classList.toggle("ecran-canvas", ["course","duel","gp","sumo","mages","traque","bombe","blackjack"].indexOf(id)>=0);
   ECRANS.forEach(function(e){$(e).hidden = e!==id});
   $("hud").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","traque","libre","resultat","classe","gage","modes","labo","fin"].indexOf(id)<0;
   if($("hud").hidden && !$("verresPanneau").hidden) fermerVerres();

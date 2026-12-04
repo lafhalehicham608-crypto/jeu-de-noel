@@ -14,9 +14,9 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=72">
-<link rel="stylesheet" href="visuel-2.css?v=72">
-<link rel="stylesheet" href="visuel-3.css?v=72">
+<link rel="stylesheet" href="style.css?v=73">
+<link rel="stylesheet" href="visuel-2.css?v=73">
+<link rel="stylesheet" href="visuel-3.css?v=73">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}</script>
 </head>
 <body>
@@ -158,13 +158,38 @@
   </section>
 
   <section class="screen" id="blackjack" hidden>
-    <p class="eyebrow" id="bjTour"></p>
-    <div class="bj-croupier"><span class="bj-lib">Croupier</span><div class="bj-cartes" id="bjCartesC"></div><span class="bj-tot" id="bjTotC"></span></div>
-    <div class="bj-joueurs">
-      <div class="bj-zone b" id="bjZoneB"><div class="bj-tete"><span class="bj-nom" id="bjNomB"></span><span class="bj-pts" id="bjPtsB"></span></div><div class="bj-cartes" id="bjCartesB"></div><div class="bj-bas"><span class="bj-tot" id="bjTotB"></span><span class="bj-etat" id="bjEtatB"></span></div></div>
-      <div class="bj-zone v" id="bjZoneV"><div class="bj-tete"><span class="bj-nom" id="bjNomV"></span><span class="bj-pts" id="bjPtsV"></span></div><div class="bj-cartes" id="bjCartesV"></div><div class="bj-bas"><span class="bj-tot" id="bjTotV"></span><span class="bj-etat" id="bjEtatV"></span></div></div>
+    <div class="bj-tapis">
+      <svg class="bj-imprime" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+        <defs><path id="bjArc" d="M 450 335 Q 800 545 1150 335"/><path id="bjArc2" d="M 560 392 Q 800 540 1040 392"/></defs>
+        <path d="M 250 300 Q 800 512 1350 300" class="bj-ligne"/><path d="M 262 316 Q 800 530 1338 316" class="bj-ligne fine"/>
+        <text class="bj-txt-arc"><textPath href="#bjArc" startOffset="50%" text-anchor="middle">LE CROUPIER TIRE JUSQU'À 16 · RESTE À 17</textPath></text>
+        <text class="bj-txt-arc petit"><textPath href="#bjArc2" startOffset="50%" text-anchor="middle">✦ CASINO DE NOËL ✦</textPath></text>
+      </svg>
     </div>
-    <p class="sub" id="bjMsg"></p>
+    <div class="bj-rebord-haut"><div class="bj-rack" id="bjRack"></div></div>
+    <div class="bj-sabot" id="bjSabot"><div class="bj-sabot-boite"><span></span></div></div>
+    <div class="bj-defausse"></div>
+    <p class="bj-titre" id="bjTour"></p>
+    <div class="bj-croupier">
+      <div class="bj-cartes" id="bjCartesC"></div>
+      <span class="bj-tot c" id="bjTotC"></span>
+    </div>
+    <div class="bj-place b" id="bjZoneB">
+      <div class="bj-cartes" id="bjCartesB"></div>
+      <span class="bj-tot" id="bjTotB"></span>
+      <div class="bj-cercle"><span class="bj-nom" id="bjNomB"></span></div>
+      <div class="bj-jetons" id="bjPtsB"></div>
+      <span class="bj-etat" id="bjEtatB"></span>
+    </div>
+    <div class="bj-place v" id="bjZoneV">
+      <div class="bj-cartes" id="bjCartesV"></div>
+      <span class="bj-tot" id="bjTotV"></span>
+      <div class="bj-cercle"><span class="bj-nom" id="bjNomV"></span></div>
+      <div class="bj-jetons" id="bjPtsV"></div>
+      <span class="bj-etat" id="bjEtatV"></span>
+    </div>
+    <div class="bj-rebord-bas"></div>
+    <p class="bj-msg" id="bjMsg"></p>
   </section>
 
   <section class="screen" id="casino" hidden>
@@ -576,27 +601,27 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=72"></script>
-<script src="js/classes.js?v=72"></script>
-<script src="js/base.js?v=72"></script>
-<script src="js/tv.js?v=72"></script>
-<script src="js/jeux/quiz.js?v=72"></script>
-<script src="js/jeux/casino.js?v=72"></script>
-<script src="js/jeux/blackjack.js?v=72"></script>
-<script src="js/personnages.js?v=72"></script>
-<script src="js/jeux/qui-est-ce.js?v=72"></script>
-<script src="js/jeux/mages.js?v=72"></script>
-<script src="js/jeux/traque.js?v=72"></script>
-<script src="js/jeux/classiques.js?v=72"></script>
-<script src="js/jeux/bolides.js?v=72"></script>
-<script src="js/jeux/grandprix.js?v=72"></script>
-<script src="js/jeux/sumo.js?v=72"></script>
-<script src="js/jeux/dessin.js?v=72"></script>
-<script src="js/jeux/bombe.js?v=72"></script>
-<script src="js/gage.js?v=72"></script>
-<script src="js/labo.js?v=72"></script>
-<script src="js/cpu.js?v=72"></script>
-<script src="js/manette.js?v=72"></script>
-<script src="js/demarrage.js?v=72"></script>
+<script src="config.js?v=73"></script>
+<script src="js/classes.js?v=73"></script>
+<script src="js/base.js?v=73"></script>
+<script src="js/tv.js?v=73"></script>
+<script src="js/jeux/quiz.js?v=73"></script>
+<script src="js/jeux/casino.js?v=73"></script>
+<script src="js/jeux/blackjack.js?v=73"></script>
+<script src="js/personnages.js?v=73"></script>
+<script src="js/jeux/qui-est-ce.js?v=73"></script>
+<script src="js/jeux/mages.js?v=73"></script>
+<script src="js/jeux/traque.js?v=73"></script>
+<script src="js/jeux/classiques.js?v=73"></script>
+<script src="js/jeux/bolides.js?v=73"></script>
+<script src="js/jeux/grandprix.js?v=73"></script>
+<script src="js/jeux/sumo.js?v=73"></script>
+<script src="js/jeux/dessin.js?v=73"></script>
+<script src="js/jeux/bombe.js?v=73"></script>
+<script src="js/gage.js?v=73"></script>
+<script src="js/labo.js?v=73"></script>
+<script src="js/cpu.js?v=73"></script>
+<script src="js/manette.js?v=73"></script>
+<script src="js/demarrage.js?v=73"></script>
 </body>
 </html>
