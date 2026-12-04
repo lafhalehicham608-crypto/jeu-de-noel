@@ -459,6 +459,52 @@ function mgIle(){
 /* ---------- Personnages ---------- */
 var SPRITES_SORCIERE = {"repos": {"w": 323, "h": 433, "ax": 207, "sol": 420}, "attaque": {"w": 420, "h": 433, "ax": 202, "sol": 424}, "touchee": {"w": 323, "h": 445, "ax": 160, "sol": 430}, "ultime": {"w": 512, "h": 440, "ax": 269, "sol": 424}, "victoire": {"w": 504, "h": 461, "ax": 286, "sol": 451}};
 (function(){ for(var k in SPRITES_SORCIERE){ var im = new Image(); im.src = "sorciere-"+k+".webp?v="+(typeof VERSION_SITE!=="undefined" ? VERSION_SITE : "1"); SPRITES_SORCIERE[k].img = im; } })();
+/* ---------- Rendus 3D (Blender : blender/scene_mage.py, scene_ile.py, scene_ciel.py) ----------
+   Mages : une image par pose, même cadre (560 px, pieds en MG_PIED), regard vers la droite.
+   MG_POSES[pose].c = position du cristal du bâton dans l'image (pour sa lueur à la couleur de l'élément).
+   Île : calée au pixel sur le monde (x 0..1600, y 0..1000). Ciel : fond fixe avec parallaxe. */
+var MG_V = (document.currentScript && /[?&]v=([^&]+)/.exec(document.currentScript.src) || [0,"1"])[1];
+var MG_POSES = {repos:{c:[365.5,197.4]}, attaque:{c:[515.4,218.1]}, touchee:{c:[37.1,258.2]}, saut:{c:[411.7,177.8]}, ultime:{c:[325.2,105.5]}, victoire:{c:[339.3,109.2]}};
+var MG_PIED = [280, 511.7], MG_ECH = 0.4;
+var MG_IMG = {};
+function mgCharger(n){ var im = new Image(); im.src = "img/"+n+".webp?v="+MG_V; MG_IMG[n] = im; }
+["mg-ciel","mg-ile","mage-lui-portrait","mage-elle-portrait"].forEach(mgCharger);
+["lui","elle"].forEach(function(p){ Object.keys(MG_POSES).forEach(function(k){ mgCharger("mage-"+p+"-"+k); }); });
+function mgPret(n){ var im = MG_IMG[n]; return im && im.complete && im.naturalWidth>0 ? im : null; }
+/* silhouette blanche d'une image (flash quand on est touché) */
+function mgBlanc(n){
+  var k = "blanc-"+n; if(MGS[k]) return MGS[k];
+  var im = mgPret(n); if(!im) return null;
+  var c = mgC(im.naturalWidth, im.naturalHeight), x = c.getContext("2d");
+  x.drawImage(im, 0, 0); x.globalCompositeOperation = "source-in"; x.fillStyle = "#ffffff"; x.fillRect(0, 0, c.width, c.height);
+  MGS[k] = c; return c;
+}
+function mgPose3D(J, c){
+  return J.phase==="fin" && J.gagnant===c.s ? "victoire" : c.pose==="ultime" ? "ultime" : c.pose==="touchee" ? "touchee" :
+    c.pose==="attaque" ? "attaque" : (c.pose==="saut" || c.pose==="dash") ? "saut" : "repos";
+}
+function mgMage3D(ctx, J, c, now, E){
+  var perso = c.s==="b" ? "lui" : "elle", pose = mgPose3D(J, c), n = "mage-"+perso+"-"+pose, im = mgPret(n);
+  if(!im){ pose = "repos"; n = "mage-"+perso+"-repos"; im = mgPret(n); if(!im) return false; }
+  var t = now/1000, a0 = ctx.globalAlpha;
+  /* vie : respiration au repos, petits rebonds en courant, penché en dash, étirement en l'air */
+  var bob = c.pose==="repos" ? Math.sin(t*2.6+(c.s==="b" ? 0 : 1.3))*1.6 : c.pose==="course" ? -Math.abs(Math.sin(t*13))*5 : 0;
+  var inc = c.pose==="course" ? 0.1 : c.pose==="dash" ? 0.32 : c.pose==="saut" ? -0.04 : 0;
+  var sy = c.pose==="repos" ? 1+Math.sin(t*2.6+(c.s==="b" ? 0 : 1.3))*0.012 : c.pose==="saut" ? 1.04 : c.pose==="dash" ? 0.94 : 1, sx = 2-sy;
+  ctx.save();
+  ctx.translate(0, bob); ctx.rotate(inc*c.face); ctx.scale(c.face*MG_ECH*sx, MG_ECH*sy);
+  ctx.drawImage(im, -MG_PIED[0], -MG_PIED[1]);
+  if(c.flash>0){ var bl = mgBlanc(n); if(bl){ ctx.globalAlpha = a0*Math.min(1, c.flash*8); ctx.drawImage(bl, -MG_PIED[0], -MG_PIED[1]); } }
+  /* le cristal du bâton brille à la couleur de l'élément, plus fort pendant la charge */
+  var P = MG_POSES[pose].c, kx = P[0]-MG_PIED[0], ky = P[1]-MG_PIED[1], ch = c.charge0 ? Math.min(1, c.charge) : 0;
+  ctx.globalCompositeOperation = "lighter";
+  ctx.globalAlpha = a0*(0.7+0.3*Math.sin(t*7+(c.s==="b" ? 0 : 2)));
+  var rr = 75+110*ch; ctx.drawImage(mgLueur(E.col), kx-rr, ky-rr, rr*2, rr*2);
+  ctx.globalAlpha = a0*0.95; ctx.drawImage(mgLueur(E.col2), kx-22-20*ch, ky-22-20*ch, 44+40*ch, 44+40*ch);
+  ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = a0;
+  ctx.restore();
+  return true;
+}
 function mgSorciere(ctx, J, c, now, E){
   var pose = J.phase==="fin" && J.gagnant===c.s ? "victoire" : c.pose==="ultime" ? "ultime" : c.pose==="touchee" ? "touchee" : c.pose==="attaque" ? "attaque" : "repos";
   var P = SPRITES_SORCIERE[pose];
@@ -530,10 +576,11 @@ function mgDessinerMage(ctx, J, c, col, now){
   ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha *= 0.35 + (c.charge0 ? 0.4*Math.min(1,c.charge) : 0);
   ctx.drawImage(mgLueur(E.col), -80, -150, 160, 160); ctx.globalCompositeOperation = "source-over";
   ctx.globalAlpha = (c.invu>0 && c.dash<=0 && Math.floor(now/80)%2) ? 0.45 : 1;
-  if(!(c.s==="v" && mgSorciere(ctx, J, c, now, E))) mgMageDessine(ctx, J, c, now, E, col);
+  var en3D = mgMage3D(ctx, J, c, now, E);
+  if(!en3D && !(c.s==="v" && mgSorciere(ctx, J, c, now, E))) mgMageDessine(ctx, J, c, now, E, col);
   ctx.globalAlpha = 1;
   /* touché : flash blanc ; gelé : bloc de glace ; brûle : flammes */
-  if(c.flash>0){ ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = Math.min(1, c.flash*8); ctx.drawImage(mgLueur("#ffffff"), -60, -140, 120, 140); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; }
+  if(c.flash>0 && !en3D){ ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = Math.min(1, c.flash*8); ctx.drawImage(mgLueur("#ffffff"), -60, -140, 120, 140); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1; }
   if(c.gel>0){ ctx.fillStyle = "rgba(170,225,255,0.45)"; ctx.strokeStyle = "rgba(235,250,255,0.9)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-40,-150); ctx.lineTo(36,-158); ctx.lineTo(44,4); ctx.lineTo(-44,6); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.strokeStyle = "rgba(255,255,255,0.6)"; ctx.beginPath(); ctx.moveTo(-30,-130); ctx.lineTo(-10,-100); ctx.moveTo(20,-140); ctx.lineTo(30,-90); ctx.stroke(); }
   if(c.lent>0){ ctx.globalAlpha = 0.6; ctx.fillStyle = "#bfeaff"; for(var g=0;g<3;g++) ctx.fillRect(-30+g*26+Math.sin(now*0.01+g)*4, -10-g*40, 4, 4); ctx.globalAlpha = 1; }
@@ -565,17 +612,28 @@ function mgDessinerSort(ctx, p, now){
 }
 function mgDessiner(ctx, W, H, F, J, C, now, r){
   ctx.setTransform(1,0,0,1,0,0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
-  ctx.drawImage(F.ciel, 0, 0);
   var base = Math.min(W/MG.W, H/MG.H), sc = base*J.cam.k;
   var tr = J.secousse*J.secousse, sx = (Math.sin(now*0.071)+Math.sin(now*0.043))*14*tr*base, sy = (Math.sin(now*0.067+1)+Math.sin(now*0.039+2))*14*tr*base;
-  /* montagnes : parallaxe */
-  var px = -((J.cam.x-800)*0.25*base) - (F.mont.width-W)/2, py = H-F.mont.height + (470-J.cam.y)*0.15*base + H*0.05;
-  ctx.drawImage(F.mont, px, py);
+  var ciel3D = mgPret("mg-ciel"), ile3D = mgPret("mg-ile");
+  if(ciel3D){
+    /* ciel rendu en 3D : légère parallaxe et léger zoom avec la caméra */
+    var kc = Math.max(W/2400, H/1350)*(1.08+(J.cam.k-1)*0.12), cw = 2400*kc, chh = 1350*kc;
+    ctx.drawImage(ciel3D, (W-cw)/2 - (J.cam.x-800)*0.06*base + sx*0.3, (H-chh)/2 - (J.cam.y-470)*0.05*base + sy*0.3, cw, chh);
+    /* voile sombre : le fond recule, l'île et les mages ressortent */
+    var vo = ctx.createLinearGradient(0, 0, 0, H); vo.addColorStop(0, "rgba(6,5,22,0.18)"); vo.addColorStop(0.55, "rgba(6,5,22,0.32)"); vo.addColorStop(1, "rgba(6,5,22,0.5)");
+    ctx.fillStyle = vo; ctx.fillRect(0, 0, W, H);
+  } else {
+    ctx.drawImage(F.ciel, 0, 0);
+    /* montagnes : parallaxe */
+    var px = -((J.cam.x-800)*0.25*base) - (F.mont.width-W)/2, py = H-F.mont.height + (470-J.cam.y)*0.15*base + H*0.05;
+    ctx.drawImage(F.mont, px, py);
+  }
   ctx.setTransform(sc, 0, 0, sc, W/2 - J.cam.x*sc + sx, H*0.48 - J.cam.y*sc + sy);
-  ctx.drawImage(F.ile, 0, 0, 1600, 900);
-  /* lanternes qui scintillent sur l'île */
+  if(ile3D) ctx.drawImage(ile3D, 0, 0, 1600, 1000); else ctx.drawImage(F.ile, 0, 0, 1600, 900);
+  /* lanternes et étoiles des sapins qui scintillent sur l'île */
   ctx.globalCompositeOperation = "lighter";
-  [[400,600],[800,610],[1200,600]].forEach(function(l, i){ ctx.globalAlpha = 0.35+0.15*Math.sin(now*0.004+i); ctx.drawImage(mgLueur("#ffb347"), l[0]-40, l[1]-40, 80, 80); });
+  (ile3D ? [[715,484,90],[885,484,90],[375,486,40],[1220,464,44],[1155,510,34]] : [[400,600,80],[800,610,80],[1200,600,80]]).forEach(function(l, i){
+    ctx.globalAlpha = 0.4+0.18*Math.sin(now*0.004+i*1.7)+0.06*Math.sin(now*0.019+i); ctx.drawImage(mgLueur("#ffb347"), l[0]-l[2]/2, l[1]-l[2]/2, l[2], l[2]); });
   ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
   /* dangers : zones d'éclair annoncées */
   J.dangers.forEach(function(d){ if(d.type==="eclair"){ var k = 1-d.t/d.max; ctx.fillStyle = "rgba(255,225,77,"+(0.12+0.25*k*Math.abs(Math.sin(now*0.03))).toFixed(2)+")"; ctx.fillRect(d.x-70, -600, 140, d.y+600);
@@ -621,9 +679,74 @@ function mgDessiner(ctx, W, H, F, J, C, now, r){
   mgInterface(ctx, W, H, J, C, now, r);
 }
 function mgCouleurPct(p){ var k = Math.min(1, p/150); return "hsl("+Math.round(55-55*k)+","+Math.round(10+90*Math.min(1,p/40))+"%,"+Math.round(96-40*k)+"%)"; }
-function mgInterface(ctx, W, H, J, C, now, r){
-  var fs = Math.max(14, Math.round(H/30)), bw = Math.min(W*0.26, fs*12), bh = fs*3.6, y0 = H-bh-Math.round(H*0.05);
+/* Cartes des joueurs : verre sombre liseré à la couleur du joueur, portrait 3D en médaillon qui déborde,
+   élément en pastille, vies en gemmes, gros pourcentage, jauge d'ultime en bas. */
+function mgCartes(ctx, W, H, J, C, now, r, fs, bw, bh, y0){
   ["b","v"].forEach(function(s, i){
+    var c = J.m[s], E = ELEMENTS[c.el], x0 = i ? W/2+fs*2.4 : W/2-fs*2.4-bw, R = bh*0.62;
+    var mx = i ? x0+bw-R*0.9 : x0+R*0.9, my = y0+bh*0.42, sens = i ? -1 : 1;
+    /* carte */
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = fs*1.2; ctx.shadowOffsetY = fs*0.3;
+    var g = ctx.createLinearGradient(0, y0, 0, y0+bh); g.addColorStop(0, "rgba(28,24,58,0.86)"); g.addColorStop(1, "rgba(8,6,20,0.9)");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, bw, bh, fs*0.7) : ctx.rect(x0, y0, bw, bh); ctx.fill();
+    ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, bw, bh, fs*0.7) : ctx.rect(x0, y0, bw, bh); ctx.clip();
+    var hl = ctx.createLinearGradient(0, y0, 0, y0+bh*0.5); hl.addColorStop(0, "rgba(255,255,255,0.12)"); hl.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = hl; ctx.fillRect(x0, y0, bw, bh*0.5);
+    ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.35; ctx.drawImage(mgLueur(C[s]), mx-R*2.2, my-R*2.2, R*4.4, R*4.4);
+    ctx.restore();
+    ctx.lineWidth = 1.6*r; ctx.strokeStyle = C[s]; ctx.globalAlpha = 0.9;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, bw, bh, fs*0.7) : ctx.rect(x0, y0, bw, bh); ctx.stroke(); ctx.globalAlpha = 1;
+    /* médaillon : portrait 3D dans un cercle, anneau à la couleur du joueur ; secoué quand il prend un coup */
+    var tb = c.secoue>0 ? (Math.random()-0.5)*fs*0.25 : 0, my2 = my-bh*0.18+tb;
+    ctx.save(); ctx.beginPath(); ctx.arc(mx, my2, R, 0, Math.PI*2); ctx.closePath();
+    var fg = ctx.createRadialGradient(mx, my2-R*0.3, R*0.1, mx, my2, R); fg.addColorStop(0, "#3b3570"); fg.addColorStop(1, "#120e2a");
+    ctx.fillStyle = fg; ctx.fill(); ctx.clip();
+    var pi = mgPret(s==="b" ? "mage-lui-portrait" : "mage-elle-portrait");
+    ctx.translate(mx, my2); if(i) ctx.scale(-1, 1);
+    ctx.drawImage(pi, -R*1.28, -R*1.02, R*2.2, R*2.2);
+    ctx.restore();
+    if(c.flash>0){ ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = Math.min(0.8, c.flash*6); ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(mx, my2, R, 0, Math.PI*2); ctx.fill(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over"; }
+    ctx.lineWidth = Math.max(3, fs*0.18); ctx.strokeStyle = C[s]; ctx.beginPath(); ctx.arc(mx, my2, R, 0, Math.PI*2); ctx.stroke();
+    ctx.lineWidth = Math.max(1, fs*0.05); ctx.strokeStyle = "rgba(255,240,210,0.7)"; ctx.beginPath(); ctx.arc(mx, my2, R-fs*0.16, 0, Math.PI*2); ctx.stroke();
+    /* pastille de l'élément */
+    var ex = mx+sens*R*0.72, ey = my2+R*0.72, er = fs*0.62;
+    ctx.globalCompositeOperation = "lighter"; ctx.drawImage(mgLueur(E.col), ex-er*2, ey-er*2, er*4, er*4); ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = "#120e2a"; ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI*2); ctx.fill(); ctx.lineWidth = 2*r; ctx.strokeStyle = E.col; ctx.stroke();
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = Math.round(er*1.15)+"px system-ui, 'Apple Color Emoji', 'Segoe UI Emoji'"; ctx.fillStyle = "#fff"; ctx.fillText(E.emoji, ex, ey+er*0.05);
+    /* nom + vies en gemmes */
+    var tx = i ? x0+bw-R*2.05 : x0+R*2.05;
+    ctx.textAlign = i ? "right" : "left"; ctx.textBaseline = "middle";
+    ctx.font = "800 "+Math.round(fs*0.8)+"px Sora, system-ui, sans-serif"; ctx.fillStyle = C[s]; ctx.fillText(S.noms[s]||"", tx, y0+bh*0.3);
+    for(var k=0;k<MG.VIES;k++){
+      var gx = tx+sens*(fs*0.32+k*fs*0.78), gy = y0+bh*0.62, gr = fs*0.27, plein = k<c.vies;
+      ctx.save(); ctx.translate(gx, gy); ctx.rotate(Math.PI/4);
+      if(plein){ ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.6; ctx.drawImage(mgLueur(C[s]), -gr*2.4, -gr*2.4, gr*4.8, gr*4.8); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+        var gg = ctx.createLinearGradient(-gr, -gr, gr, gr); gg.addColorStop(0, "#ffffff"); gg.addColorStop(0.35, C[s]); gg.addColorStop(1, mgAssombrir(C[s], 0.5)); ctx.fillStyle = gg; }
+      else ctx.fillStyle = "rgba(255,255,255,0.12)";
+      ctx.fillRect(-gr*0.8, -gr*0.8, gr*1.6, gr*1.6);
+      ctx.restore();
+    }
+    /* pourcentage */
+    var p = Math.round(c.pctAff), tremble = c.secoue>0 ? (Math.random()-0.5)*fs*0.3 : 0, px = i ? x0+fs*0.6 : x0+bw-fs*0.6;
+    ctx.textAlign = i ? "left" : "right"; ctx.font = "900 "+Math.round(fs*2.0)+"px Sora, system-ui, sans-serif"; ctx.lineWidth = Math.max(3, fs/5); ctx.strokeStyle = "rgba(0,0,0,0.8)";
+    var txt = c.mort && c.vies<=0 ? "—" : p+"%";
+    ctx.strokeText(txt, px+tremble, y0+bh*0.45+tremble); ctx.fillStyle = mgCouleurPct(c.pct); ctx.fillText(txt, px+tremble, y0+bh*0.45+tremble);
+    /* jauge d'ultime */
+    var uy = y0+bh-fs*0.55, ux = i ? x0+fs*0.6 : x0+R*1.9, uw = bw-R*1.9-fs*0.6;
+    ctx.fillStyle = "rgba(255,255,255,0.1)"; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(ux, uy, uw, fs*0.24, fs*0.12) : ctx.rect(ux, uy, uw, fs*0.24); ctx.fill();
+    var ug = ctx.createLinearGradient(ux, 0, ux+uw, 0); ug.addColorStop(0, E.col); ug.addColorStop(1, E.col2);
+    ctx.fillStyle = ug; var lw = uw*Math.max(0, Math.min(1, c.en/100)), ux2 = i ? ux+uw-lw : ux;
+    if(lw>1){ ctx.beginPath(); ctx.roundRect ? ctx.roundRect(ux2, uy, lw, fs*0.24, fs*0.12) : ctx.rect(ux2, uy, lw, fs*0.24); ctx.fill(); }
+    if(c.en>=100){ ctx.globalCompositeOperation = "lighter"; ctx.globalAlpha = 0.5+0.5*Math.sin(now*0.012); ctx.drawImage(mgLueur(E.col), ux-fs, uy-fs, uw+fs*2, fs*2.2); ctx.globalCompositeOperation = "source-over"; ctx.globalAlpha = 1;
+      ctx.textAlign = i ? "left" : "right"; ctx.font = "800 "+Math.round(fs*0.5)+"px Sora, system-ui, sans-serif"; ctx.fillStyle = E.col2; ctx.fillText("ULTIME PRÊT", i ? ux : ux+uw, uy-fs*0.35); }
+  });
+}
+function mgInterface(ctx, W, H, J, C, now, r){
+  var fs = Math.max(12, Math.round(Math.min(H/30, W/52))), bw = Math.min(W*0.26, fs*12), bh = fs*3.6, y0 = H-bh-Math.round(H*0.05);
+  if(mgPret("mage-lui-portrait") && mgPret("mage-elle-portrait")) mgCartes(ctx, W, H, J, C, now, r, fs, Math.min(W*0.3, fs*13.5), bh, y0);
+  else ["b","v"].forEach(function(s, i){
     var c = J.m[s], E = ELEMENTS[c.el], x0 = i ? W/2+fs*2.4 : W/2-fs*2.4-bw;
     ctx.fillStyle = "rgba(8,5,20,0.72)"; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x0, y0, bw, bh, fs*0.6) : ctx.rect(x0, y0, bw, bh); ctx.fill();
     ctx.strokeStyle = C[s]; ctx.lineWidth = 2*r; ctx.stroke();

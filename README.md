@@ -52,7 +52,7 @@ Code couleur partout : **bleu = Lui**, **violet = Elle**.
 | Rouge ou Noir | Roulette de casino (37 cases, zéro vert). Chacun mise en secret sur Rouge, Noir ou Vert (téléphone, ou clavier : Lui 1/2/3, Elle 8/9/0), 12 s pour miser. Seul à avoir raison : +1 ; vert gagnant : +2. Premier à 2 points. |
 | Blackjack | Duel contre le croupier : chacun tire ou reste en même temps (téléphone, ou clavier : Lui 1 / 2, Elle 8 / 9, 20 s par main). Le croupier tire jusqu'à 17. Le meilleur résultat face au croupier marque (blackjack > gagné > égalité > perdu ; à égalité, le plus près de 21). Premier à 2 points. |
 | Qui est-ce ? | 16 personnages ; thèmes imposés ou questions à deux ; accuser faux = éliminé. Le téléphone montre la fiche de son personnage, la grille d'élimination est cachée derrière un bouton. |
-| Duel de mages | Combat de plateformes vu de côté, façon « Smash » : chaque coup fait monter le pourcentage de l'autre, plus il est haut plus il vole loin ; sortir l'autre de l'écran lui prend une vie (3 vies). Joystick pour bouger et viser, SORT (taper = tir rapide, tenir = boule chargée), DASH (traverse et frappe, sert aussi à revenir), double saut, ULTIME de l'élément tiré au hasard (feu : pluie de météores, glace : blizzard qui gèle, foudre : tempête d'éclairs). Caméra qui suit et zoome. Elle est la sorcière illustrée (`sorciere-*.webp`), Lui un mage dessiné. |
+| Duel de mages | Combat de plateformes vu de côté, façon « Smash » : chaque coup fait monter le pourcentage de l'autre, plus il est haut plus il vole loin ; sortir l'autre de l'écran lui prend une vie (3 vies). Joystick pour bouger et viser, SORT (taper = tir rapide, tenir = boule chargée), DASH (traverse et frappe, sert aussi à revenir), double saut, ULTIME de l'élément tiré au hasard (feu : pluie de météores, glace : blizzard qui gèle, foudre : tempête d'éclairs). Caméra qui suit et zoome. Tout est en 3D rendu dans Blender : île flottante enneigée (sapins décorés, lanternes, cristaux), ciel d'hiver (aurore boréale, lune, château illuminé), deux mages assortis (Lui en capuche saphir, Elle en chapeau pointu améthyste) avec six poses, portraits dans les cartes de score. |
 | La Traque | Vue de dessus : Kendrick (Lui) chasse Emilia (Elle) dans un cimetière. Pouvoirs, barils d'eau bénite, gargouilles, cryptes, ronces, fioles. Joystick sur le téléphone. |
 
 Sur téléphone, les jeux d'action (Mini circuit, Duel de bolides, Grand Prix, Sumo, Duel de mages, La Traque) se jouent **à l'horizontale, à deux mains** : direction ou joystick sous le pouce gauche, boutons d'action sous le pouce droit. En vertical, la manette demande de tourner le téléphone (sur Android, bouton « Plein écran horizontal » ; « Rester en vertical » garde l'ancienne disposition).
@@ -121,8 +121,9 @@ js/jeux/grandprix.js  Grand Prix de Noël
 js/jeux/sumo.js       Sumo sur la glace
 js/jeux/dessin.js     Dessine-moi (et sa liste de mots)
 js/jeux/bombe.js      La Bombe
-sorciere-*.webp       illustrations de la sorcière (Duel de mages)
-img/                  images 3D rendues dans Blender : fond-salon (décor du Visuel 2), voiture-b / voiture-v (Duel de bolides), bombe (La Bombe)
+sorciere-*.webp       ancienne sorcière illustrée (secours du Duel de mages si les images 3D ne chargent pas)
+img/                  images 3D rendues dans Blender : fond-salon (décor du Visuel 2), voiture-b / voiture-v (Duel de bolides), bombe (La Bombe),
+                      mg-ciel / mg-ile / mage-lui-* / mage-elle-* (Duel de mages)
 visuel-2.css          Visuel 2 « Nuit dorée » (surcharge de style.css)
 visuel-3.css          Visuel 3 « Noir & or » (surcharge de style.css)
 manifest.webmanifest  fiche de l'appli installable (nom, icônes, plein écran)
@@ -139,10 +140,10 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=74` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=75` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.
 5. **Rien de personnel dans le dépôt** : il est public.
 6. Publication : un commit sur `main` ; GitHub Pages met le site à jour en une minute environ.
-7. **Images 3D** (`img/`) : rendues dans Blender par des scripts de scène gardés hors du dépôt. Elles gardent le cadre du dessin qu'elles remplacent (voiture 92 x 52, avant vers la droite ; bombe 2,6 rayons de côté) ; si une image ne charge pas, le jeu reprend son dessin à la main.
+7. **Images 3D** (`img/`) : rendues dans Blender par des scripts de scène gardés hors du dépôt. Elles gardent le cadre du dessin qu'elles remplacent (voiture 92 x 52, avant vers la droite ; bombe 2,6 rayons de côté ; mages 560 px, pieds au même point ; île calée sur le monde 1600 x 1000) ; si une image ne charge pas, le jeu reprend son dessin à la main.
