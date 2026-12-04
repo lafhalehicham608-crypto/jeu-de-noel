@@ -2,6 +2,11 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"79", date:"4 décembre", titre:"Une nouvelle roue des classes", img:"img/ro-disque.webp",
+    points:["Une roue façon casino, créée en 3D : disque laqué aux couleurs des classes, séparations et clous dorés",
+            "Un cadre bordeaux et or avec 24 ampoules qui clignotent en chenillard pendant que la roue tourne",
+            "Une languette dorée au rubis qui claque sur chaque clou, et une pluie d'étincelles quand la roue s'arrête",
+            "L'ancienne roue est toujours là : choix « Roue des classes » sur l'écran des modes (1 · Classique ou 2 · Fortune)"] },
   { v:"78", date:"4 décembre", titre:"Rallye du salon : piste plus large et obstacles", img:"img/ry-voiture-b.webp",
     points:["La route est plus large et les virages plus doux",
             "Des obstacles à contourner sur la piste : boules de Noël, pomme de pin, cube en bois",

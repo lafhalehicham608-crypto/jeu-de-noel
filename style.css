@@ -856,6 +856,19 @@ body.m-action #mInstaller{display:none}
 .cl-zone svg.pose .cl-seg:not(.gagne){opacity:.35;filter:saturate(.4) brightness(.7)}
 .cl-seg.gagne{filter:brightness(1.25) drop-shadow(0 0 10px #fff)}
 .cl-et.gagne{animation:clPulse .55s ease-in-out 4 alternate}
+/* Roue 2 « Fortune » */
+.roue2 .cl-seg{fill:transparent;stroke:none;transition:fill .5s}
+.cl-zone svg.roue2.pose .cl-seg:not(.gagne){opacity:1;filter:none;fill:rgba(12,2,6,.5)}
+.roue2 .cl-seg.gagne{fill:rgba(255,240,200,.16);stroke:#ffe39a;stroke-width:3.6;filter:drop-shadow(0 0 5px #ffd36b) drop-shadow(0 0 12px #ffb02e);animation:r2Gagne .5s ease-in-out 5 alternate}
+@keyframes r2Gagne{to{stroke:#fff;fill:rgba(255,240,200,.3)}}
+.r2-nom{font-family:Georgia,"Times New Roman",serif;font-weight:700;fill:#fffaf0;letter-spacing:.05em;text-transform:uppercase;paint-order:stroke;stroke:rgba(40,0,8,.6);stroke-width:2.4px}
+.r2-emoji{font-size:13px}
+.cl-zone:has(svg.roue2){width:min(76vh,90vw)}
+.r2-centre{font-size:17px;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.7))}
+.r2-amp{fill:rgba(255,200,120,.12);transition:fill .08s}
+.r2-amp.on{fill:rgba(255,246,214,.95)}
+.r2-etin{animation:r2Etin 1.3s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes r2Etin{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(.2);opacity:0}}
 @keyframes clPulse{to{opacity:.55}}
 #clNom{min-height:1.3em;margin-top:1vh;font-family:var(--display,inherit);font-size:clamp(34px,5.4vw,84px);font-weight:700;letter-spacing:.02em;opacity:0;transform:scale(.6);
   background:linear-gradient(100deg,var(--c1,#fff),#fff 45%,var(--c1,#fff));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px var(--c2,#fff))}
@@ -1048,6 +1061,6 @@ body.m-action #mInstaller{display:none}
 .np-maj ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
 .np-maj li{position:relative;padding-left:1.15em;font-size:clamp(15px,1.35vw,21px);line-height:1.35;color:color-mix(in srgb,var(--fg) 88%,transparent)}
 .np-maj li::before{content:"";position:absolute;left:.1em;top:.55em;width:.42em;height:.42em;border-radius:2px;transform:rotate(45deg);background:var(--np-or);opacity:.85}
-.np-img[src*="voiture"]{object-fit:contain;padding:6px}
+.np-img[src*="voiture"],.np-img[src*="ro-disque"]{object-fit:contain;padding:6px}
 @media (max-width:560px){.np-maj{grid-template-columns:1fr}.np-img{width:52px}.np-boite{border-radius:20px}}
 @media (prefers-reduced-motion:reduce){#notesPanneau,.np-boite,#btnNotes.non-vu::after{animation:none}}
