@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"83", date:"6 décembre", titre:"Curling de Noël et niveau du gage", img:"",
+    points:["Nouveau mini-jeu 🥌 Curling de Noël : piste en 3D, 2 manches de 3 pierres, la plus proche du centre marque",
+            "Sur le téléphone : choisis l'effet, tire vers le bas comme un lance-pierre et lâche, puis frotte l'écran pour balayer",
+            "Sur l'écran du gage, une échelle Medium · Hard · Impossible à droite montre le niveau du gage. Hard bat, Impossible brûle et fait trembler l'échelle"] },
   { v:"82", date:"6 décembre", titre:"Visuel 4 « Épure », classe Fantasme et gages longs", img:"",
     points:["Nouveau Visuel 4 · Épure : fond graphite, deux lueurs douces bleu et violet, titres fins et élégants, boutons en verre dépoli. À choisir en bas de l'écran Modes, les autres visuels restent disponibles",
             "Nouvelle classe de gages 💭 Fantasme, présente sur les deux roues des classes et dans la Banque à gages",

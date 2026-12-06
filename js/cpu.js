@@ -34,7 +34,7 @@ function majCpuBouton(){
 setInterval(function(){
   if(!cpuActif() || estManette) return;
   var J = S.jeu;
-  if(!J || ["reflexe","carte","chrono","course","uno","corde","duel","gp","rallye","sumo","bombe","quiz","casino","blackjack","mages","traque"].indexOf(S.ecran)<0){
+  if(!J || ["reflexe","carte","chrono","course","uno","corde","duel","gp","rallye","sumo","bombe","quiz","casino","blackjack","mages","traque","curling"].indexOf(S.ecran)<0){
     if(CPU.jeu){ cpuReset(); } return;
   }
   if(CPU.jeu!==J){ cpuReset(); CPU.jeu = J; }
@@ -50,6 +50,7 @@ setInterval(function(){
     else if(S.ecran==="casino") cpuCasino(J, M, t);
     else if(S.ecran==="blackjack") cpuBlackjack(J, M, t);
     else if(S.ecran==="bombe") cpuBombe(J, M, t);
+    else if(S.ecran==="curling") cpuCurling(J, M, t);
     else if(S.ecran==="duel") cpuDuel(J, M, t);
     else if(S.ecran==="gp") cpuGp(J, M, t);
     else if(S.ecran==="rallye") cpuRallye(J, M, t);
@@ -137,6 +138,39 @@ function cpuCasino(J, M, t){
   if(M.n!==J.n){ M.n = J.n; M.quand = t + cpuAlea(1200, 4000); }
   if(t<M.quand) return;
   var r = Math.random(); csMiser("v", r<0.06 ? "vert" : (r<0.53 ? "rouge" : "noir"));
+}
+
+/* ---------- Curling : vise le centre (ou sort la meilleure pierre adverse), puis balaie si la pierre va s'arrêter trop court ---------- */
+function cpuCurling(J, M, t){
+  if(J.tour!=="v"){ M.plan = null; return; }
+  if(J.phase==="vise"){
+    if(!M.plan || M.plan.n!==J.pierres.length+"/"+J.lances.v+"/"+J.manche){
+      var cibleX = 0, cibleZ = CU.TEE, force = null;
+      var adv = J.pierres.filter(function(p){ return p.s==="b" && cuDist(p)<CU.MAISON+CU.R; }).sort(function(a, b){ return cuDist(a)-cuDist(b); })[0];
+      var mien = J.pierres.filter(function(p){ return p.s==="v"; }).sort(function(a, b){ return cuDist(a)-cuDist(b); })[0];
+      if(adv && (!mien || cuDist(adv)<cuDist(mien)) && Math.random()<0.6){ cibleX = adv.x; cibleZ = adv.z+3; force = 0.82; }
+      var spin = Math.random()<0.5 ? -1 : 1, p = force, lo, hi, k, r;
+      if(p===null){ lo = 0; hi = 1; for(k=0;k<16;k++){ p = (lo+hi)/2; r = cuSimuler(0, p, spin); if(r.z<cibleZ) lo = p; else hi = p; } }
+      lo = -1; hi = 1; var ang = 0;
+      for(k=0;k<16;k++){ ang = (lo+hi)/2; r = cuSimuler(ang, p, spin); var xz = r.x; if(r.z>cibleZ+0.5){ /* pierre qui sort : on regarde où elle passe à la hauteur de la cible */ xz = cpuCuX(ang, p, spin, cibleZ); } if(xz<cibleX) lo = ang; else hi = ang; }
+      M.plan = {n:J.pierres.length+"/"+J.lances.v+"/"+J.manche, ang:cpuClamp(ang + cpuGauss()*0.05, -1, 1), p:cpuClamp(p - 0.035 + cpuGauss()*0.03, 0, 1), spin:spin, quand:t+cpuAlea(1500, 3200), cibleZ:cibleZ, tir:force!==null};
+      cuAction({side:"v", a:"spin", s:spin});
+    }
+    var pl = M.plan, u = cpuClamp(1-(pl.quand-t)/1200, 0, 1);
+    if(u>0) cuAction({side:"v", a:"vise", ang:pl.ang*u, p:pl.p*u});
+    if(t>=pl.quand){ cuAction({side:"v", a:"lancer", ang:pl.ang, p:pl.p}); }
+  } else if(J.phase==="glisse" && J.lancee && M.plan && !M.plan.tir){
+    if(!M.bal || t>M.bal){ M.bal = t+110;
+      var L = J.lancee, sp = Math.hypot(L.vx, L.vz), d = sp*sp/(2*CU.DEC);
+      if(L.z + d < M.plan.cibleZ - 0.3) cuAction({side:"v", a:"balai", n:0.9}); }
+  }
+}
+function cpuCuX(ang, p, spin, z){
+  var v = CU.VMIN + p*(CU.VMAX-CU.VMIN), a = ang*CU.ANG, x = 0, zz = 0, vx = v*Math.sin(a), vz = v*Math.cos(a);
+  for(var i=0;i<4000 && zz<z;i++){ var sp = Math.hypot(vx, vz); if(sp<0.012) break;
+    var dx = vx/sp, dz = vz/sp, ns = Math.max(0, sp-CU.DEC/60), th = spin*CU.CURL/(sp+0.6)/60/Math.max(sp, 0.05), c = Math.cos(th), s = Math.sin(th), nx = dx*c+dz*s; dz = -dx*s+dz*c; dx = nx;
+    vx = dx*ns; vz = dz*ns; x += vx/60; zz += vz/60; }
+  return x;
 }
 
 /* ---------- La Bombe ---------- */

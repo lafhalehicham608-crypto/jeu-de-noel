@@ -81,7 +81,8 @@ function etat(){
   if(S.ecran==="traque" && U && U.id==="traque") tq = {manche:U.manche, wins:U.wins, pret:tqEtatPouvoirs(), proche:!!U.proche, phase:U.phase};
   var ds = (S.ecran==="dessin" && U && U.id==="dessin") ? dsResume() : null;
   var bm = (S.ecran==="bombe" && U && U.id==="bombe") ? bmResume() : null;
-  return {attenteGage:S.ecran==="resultat" && !!S.attenteGage, blackjack:bjResume(), casino:csResume(), bombe:bm, dessin:ds, traque:tq, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null};
+  var cu = (S.ecran==="curling" && U && U.id==="curling") ? cuResume() : null;
+  return {attenteGage:S.ecran==="resultat" && !!S.attenteGage, blackjack:bjResume(), casino:csResume(), bombe:bm, curling:cu, dessin:ds, traque:tq, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null};
 }
 function diffuser(){
   if(room && !estManette){ room.emit("etat", etat()).catch(function(){}); }
@@ -116,6 +117,7 @@ function brancherTV(){
   room.on("blackjack", function(m){ if(m.data) bjAction(m.data.side, m.data.a); });
   room.on("qui", function(m){ if(m.data && S.ecran==="qui") quiAction(m.data); });
   room.on("traque", function(m){ if(m.data && S.ecran==="traque") pouvoirTraque(m.data.side, m.data.p); });
+  room.on("curling", function(m){ if(m.data && S.ecran==="curling") cuAction(m.data); });
   room.on("bombe", function(m){ if(m.data && S.ecran==="bombe") bmRepondre(m.data.side, m.data.i, m.data.ok); });
   room.on("dessin", function(m){ if(m.data && S.ecran==="dessin") dsAction(m.data); });
   room.on("mage", function(m){ if(m.data && S.ecran==="mages") actionMage(m.data.side, m.data.a); });
@@ -141,7 +143,7 @@ var SALLE = null; /* identifiant du salon temps réel */
 $("mBjTirer").onclick = function(){ envoyer("blackjack",{a:"tirer", side:COTE}); };
 $("mBjRester").onclick = function(){ envoyer("blackjack",{a:"rester", side:COTE}); };
 Array.prototype.forEach.call(document.querySelectorAll(".m-vers-banque"), function(b){ b.onclick = function(){ location.href = location.pathname + "#banque"; }; });
-var MV = ["m-attente","m-noms","m-pads","m-course","m-duel","m-gp","m-sumo","m-dessin","m-bombe","m-mages","m-traque","m-uno","m-quiz","m-casino","m-blackjack","m-qui","m-libre","m-gage","m-ok"];
+var MV = ["m-attente","m-noms","m-pads","m-course","m-duel","m-gp","m-sumo","m-dessin","m-bombe","m-curling","m-mages","m-traque","m-uno","m-quiz","m-casino","m-blackjack","m-qui","m-libre","m-gage","m-ok"];
 function rendreUnoManette(u, noms){
   mMontrer("m-uno");
   var box = $("mUnoCorps"); box.innerHTML = "";
@@ -265,6 +267,8 @@ function rendreManette(e){
     mMontrer("m-duel");
   } else if(e.ecran==="gp" || e.ecran==="rallye"){
     mMontrer("m-gp");
+  } else if(e.ecran==="curling"){
+    rendreCurlingManette(e.curling);
   } else if(e.ecran==="bombe"){
     rendreBombeManette(e.bombe);
   } else if(e.ecran==="dessin"){
@@ -341,7 +345,7 @@ function rendreManette(e){
     $("mOk").textContent = e.ecran==="accueil" ? "Jouer" : e.ecran==="modes" ? "Mode classique" : e.ecran==="intro" ? "Lancer la partie" : "Continuer";
   }
   $("mQuitter").hidden = e.ecran==="accueil";
-  $("mPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","traque"].indexOf(e.ecran)<0;
+  $("mPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","corde","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","traque","curling"].indexOf(e.ecran)<0;
   M.ecran = e.ecran;
 }
 function brancherManette(){

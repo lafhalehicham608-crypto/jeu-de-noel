@@ -40,6 +40,7 @@ function afficherGage(g){
   var gcl = $("gClasse"), cl = CLASSE[S.gclasse]; gcl.hidden = !cl;
   if(cl){ gcl.textContent = cl.emoji+"  "+cl.nom; gcl.style.setProperty("--c1", cl.c1); gcl.style.setProperty("--c2", cl.c2); }
   $("gMontre").hidden = true; $("gCorps").hidden = true; $("gCorps").innerHTML = "";
+  niveauGage(g.niveau);
   afficherTexteGage();
   $("gOblig").hidden = !S.oblig; $("gage").classList.toggle("oblig", S.oblig);
   $("gNote").textContent = S.oblig ? "Ce gage est obligatoire : impossible de boire pour y échapper." : g.labo ? "Gage de test du Labo." : g.exemple ? "Gage d'exemple : la banque n'a pas encore de gage "+NOM_NIV[g.niveau]+" pour "+(S.perdant==="b"?"lui":"elle")+"." : "";
@@ -330,6 +331,10 @@ function ajusterGage(){
   var basBoutons = act && act.children.length ? act.getBoundingClientRect().top : H - 24;
   g.style.paddingBottom = Math.max(40, H - basBoutons + 14) + "px";
   t.style.removeProperty("font-size"); t.style.removeProperty("max-width");
+  /* jamais sous l'échelle de niveau à droite */
+  var gn0 = $("gNiv"), sur = Infinity;
+  if(gn0 && !gn0.hidden){ sur = Math.max(320, 2*(gn0.getBoundingClientRect().left - window.innerWidth/2) - 40);
+    if(t.getBoundingClientRect().width > sur) t.style.setProperty("max-width", sur.toFixed(0)+"px", "important"); }
   var f = parseFloat(getComputedStyle(t).fontSize), mini = Math.max(16, H * 0.022), haut = Math.max(52, H * 0.065); /* bandeau du haut : infos de partie et cadre doré */
   function deborde(){
     var top = Infinity, bas = -Infinity;
@@ -342,7 +347,12 @@ function ajusterGage(){
   }
   var n = 0;
   /* trop long : d'abord une colonne plus large (la largeur en « ch » rétrécirait avec la police), puis une police plus petite */
-  if(deborde()) t.style.setProperty("max-width", "min(88vw,1500px)", "important");
+  if(deborde()){
+    /* on élargit la colonne, sans passer sous l'échelle de niveau à droite */
+    var W = window.innerWidth, mw = Math.min(W*0.88, 1500), gn = $("gNiv");
+    if(gn && !gn.hidden) mw = Math.min(mw, 2*(gn.getBoundingClientRect().left - W/2) - 40);
+    t.style.setProperty("max-width", Math.max(320, mw).toFixed(0)+"px", "important");
+  }
   while(deborde() && f > mini && n++ < 30){ f = Math.max(mini, f * 0.92); t.style.setProperty("font-size", f.toFixed(1) + "px", "important"); }
 }
 function prevoirAjustGage(){ if(ajustGage.prevu) return; ajustGage.prevu = true; requestAnimationFrame(ajusterGage); }
@@ -358,3 +368,15 @@ function prevoirAjustGage(){ if(ajustGage.prevu) return; ajustGage.prevu = true;
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", brancher); else brancher();
 })();
+
+/* Échelle de niveau à droite : Medium, Hard, Impossible ; elle se remplit jusqu'au niveau du gage */
+function niveauGage(n){
+  var gn = $("gNiv"), ord = ["medium","hard","impossible"], k = ord.indexOf(n);
+  gn.hidden = k < 0; if(k < 0) return;
+  gn.className = "g-niv"; void gn.offsetWidth; gn.className = "g-niv niv-"+n;
+  Array.prototype.forEach.call(gn.querySelectorAll(".gn-pas"), function(p){
+    var i = ord.indexOf(p.getAttribute("data-n"));
+    p.classList.toggle("rempli", i <= k); p.classList.toggle("actif", i === k);
+    p.style.setProperty("--dl", (0.25 + i*0.35)+"s");
+  });
+}

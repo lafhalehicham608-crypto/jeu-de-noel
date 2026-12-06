@@ -1081,3 +1081,49 @@ body.m-action #mInstaller{display:none}
 .np-img[src*="voiture"],.np-img[src*="ro-disque"]{object-fit:contain;padding:6px}
 @media (max-width:560px){.np-maj{grid-template-columns:1fr}.np-img{width:52px}.np-boite{border-radius:20px}}
 @media (prefers-reduced-motion:reduce){#notesPanneau,.np-boite,#btnNotes.non-vu::after{animation:none}}
+
+/* ---------- Échelle de niveau du gage (à droite) : Medium, Hard, Impossible ---------- */
+.g-niv{position:absolute;right:clamp(18px,3vw,60px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:clamp(8px,1.3vh,14px);pointer-events:none;z-index:2;
+  padding:clamp(14px,2vh,22px) clamp(14px,1.3vw,22px);border-radius:24px;background:rgba(8,6,12,.5);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.gn-titre{font-size:clamp(12px,1vw,17px);letter-spacing:.32em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:.4em}
+.gn-pas{--k:var(--n-medium);display:flex;align-items:center;gap:clamp(10px,.9vw,16px);opacity:.32;transition:opacity .4s var(--dl,0s)}
+.gn-pas[data-n="hard"]{--k:var(--n-hard)} .gn-pas[data-n="impossible"]{--k:var(--n-impossible)}
+.gn-nom{font-family:var(--text);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:clamp(14px,1.35vw,22px);color:var(--fg);transition:color .4s var(--dl,0s),font-size .4s var(--dl,0s)}
+.gn-bar{position:relative;width:clamp(10px,.8vw,15px);height:clamp(60px,11.5vh,120px);border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.gn-bar::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(0deg,color-mix(in srgb,var(--k) 70%,#000),var(--k));transform:scaleY(0);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.3,.8,.3,1) var(--dl,0s)}
+.gn-pas.rempli{opacity:.75} .gn-pas.rempli .gn-bar::after{transform:scaleY(1)}
+.gn-pas.actif{opacity:1}
+.gn-pas.actif .gn-nom{color:var(--k);font-size:clamp(18px,2vw,34px);animation:gnTampon .55s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--dl,0s)}
+.gn-pas.actif .gn-bar{box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 45%,transparent),0 0 22px color-mix(in srgb,var(--k) 60%,transparent)}
+@keyframes gnTampon{0%{transform:scale(2.2);opacity:0}60%{opacity:1}100%{transform:none;opacity:1}}
+/* Hard : la barre bat ; Impossible : elle brûle et l'échelle tremble au moment où elle s'allume */
+.niv-hard .gn-pas.actif .gn-bar{animation:gnBat 1.4s ease-in-out 1.2s infinite}
+@keyframes gnBat{50%{box-shadow:0 0 0 2px color-mix(in srgb,var(--k) 70%,transparent),0 0 38px var(--k)}}
+.niv-impossible .gn-pas.actif .gn-bar{animation:gnBrule .7s ease-in-out 1.4s infinite alternate}
+@keyframes gnBrule{to{box-shadow:0 0 0 3px var(--k),0 0 50px var(--k),0 0 90px color-mix(in srgb,var(--k) 50%,transparent)}}
+.niv-impossible .gn-pas.actif .gn-nom{text-shadow:0 0 22px color-mix(in srgb,var(--k) 70%,transparent)}
+.g-niv.niv-impossible{animation:gnTremble .5s linear 1.25s 1}
+@keyframes gnTremble{20%{transform:translate(-3px,calc(-50% + 2px))}40%{transform:translate(3px,calc(-50% - 2px))}60%{transform:translate(-2px,calc(-50% - 1px))}80%{transform:translate(2px,calc(-50% + 1px))}}
+@media (prefers-reduced-motion:reduce){.gn-pas.actif .gn-bar,.gn-pas.actif .gn-nom,.g-niv{animation:none!important}}
+
+/* Curling de Noël */
+#curling{padding:0}
+#cvCurling{width:100%;height:100%;display:block}
+#m-curling{position:fixed;inset:0;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;
+  padding:max(56px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+#m-curling.b{--c:var(--bleu)} #m-curling.v{--c:var(--violet)}
+.cu-titre{margin:0;font-size:26px;font-weight:900}
+.cu-sous{margin:0;font-size:16px;font-weight:600;color:var(--mute);min-height:1.3em}
+.cu-effet{display:flex;gap:10px}
+.cu-effet button{font-size:15px;padding:.55em 1.1em}
+.cu-effet button[aria-pressed="true"]{background:var(--c)!important;border-color:var(--c)!important;color:#0b0b12!important}
+.cu-pad.tire .cu-aide{opacity:0}
+.cu-pad{position:relative;flex:1;width:100%;min-height:200px;border-radius:26px;border:1px solid var(--line);touch-action:none;overflow:hidden;
+  background:linear-gradient(180deg,rgba(207,227,242,.10),rgba(207,227,242,.03))}
+.cu-pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.cu-aide{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font-size:20px;font-weight:800;opacity:.55;pointer-events:none;padding:0 1em}
+.cu-vise .cu-pad{border-color:var(--c);box-shadow:inset 0 0 50px color-mix(in srgb,var(--c) 18%,transparent)}
+.cu-balai .cu-pad{border-color:#e9f4fb;background:linear-gradient(180deg,rgba(233,244,251,.22),rgba(233,244,251,.08));animation:cuBalai .5s ease-in-out infinite alternate}
+.cu-balai .cu-aide{opacity:.9;font-size:24px;letter-spacing:.04em}
+.cu-balai .cu-titre{color:#e9f4fb}
+@keyframes cuBalai{to{box-shadow:inset 0 0 60px rgba(233,244,251,.35)}}

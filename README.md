@@ -54,6 +54,7 @@ Code couleur partout : **bleu = Lui**, **violet = Elle**.
 | Blackjack | Duel contre le croupier : chacun tire ou reste en même temps (téléphone, ou clavier : Lui 1 / 2, Elle 8 / 9, 20 s par main). Le croupier tire jusqu'à 17. Le meilleur résultat face au croupier marque (blackjack > gagné > égalité > perdu ; à égalité, le plus près de 21). Premier à 2 points. |
 | Qui est-ce ? | 16 personnages ; thèmes imposés ou questions à deux ; accuser faux = éliminé. Le téléphone montre la fiche de son personnage, la grille d'élimination est cachée derrière un bouton. |
 | Duel de mages | Combat de plateformes vu de côté, façon « Smash » : chaque coup fait monter le pourcentage de l'autre, plus il est haut plus il vole loin ; sortir l'autre de l'écran lui prend une vie (3 vies). Joystick pour bouger et viser, SORT (taper = tir rapide, tenir = boule chargée), DASH (traverse et frappe, sert aussi à revenir), double saut, ULTIME de l'élément tiré au hasard (feu : pluie de météores, glace : blizzard qui gèle, foudre : tempête d'éclairs). Caméra qui suit et zoome. Tout est en 3D rendu dans Blender : île flottante enneigée (sapins décorés, lanternes, cristaux), ciel d'hiver (aurore boréale, lune, château illuminé), deux mages assortis (Lui en capuche saphir, Elle en chapeau pointu améthyste) avec six poses, portraits dans les cartes de score. |
+| Curling de Noël | Vue 3D derrière le lanceur, la caméra suit la pierre jusqu'à la maison. 2 manches de 3 pierres chacun. Sur le téléphone : choisir l'effet (gauche / droite), tirer vers le bas comme un lance-pierre (force et direction) puis lâcher ; pendant la glissade, frotter l'écran pour balayer (la pierre va plus loin et tourne moins). Seul le joueur le plus proche du centre marque, 1 point par pierre plus proche que la meilleure adverse. Égalité : pierre décisive. Clavier : Lui Q/D + Z (tenir, lâcher, puis taper pour balayer) + E effet ; Elle ←/→ + ↑ + Entrée. |
 
 Sur téléphone, les jeux d'action (Mini circuit, Duel de bolides, Grand Prix, Rallye du salon, Sumo, Duel de mages) se jouent **à l'horizontale, à deux mains** : direction ou joystick sous le pouce gauche, boutons d'action sous le pouce droit. En vertical, la manette demande de tourner le téléphone (sur Android, bouton « Plein écran horizontal » ; « Rester en vertical » garde l'ancienne disposition).
 
@@ -124,6 +125,7 @@ js/jeux/rallye.js     Rallye du salon (le tracé de la piste y est recopié depu
 js/jeux/sumo.js       Sumo sur la glace
 js/jeux/dessin.js     Dessine-moi (et sa liste de mots)
 js/jeux/bombe.js      La Bombe
+js/jeux/curling.js    Curling de Noël
 sorciere-*.webp       ancienne sorcière illustrée (secours du Duel de mages si les images 3D ne chargent pas)
 img/                  images 3D rendues dans Blender : fond-salon (décor du Visuel 2), voiture-b / voiture-v (Duel de bolides), bombe (La Bombe),
                       mg-ciel / mg-ile / mage-lui-* / mage-elle-* (Duel de mages),
@@ -146,7 +148,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=82` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=83` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.
