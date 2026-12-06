@@ -1,0 +1,139 @@
+/* Le Jeu de Noël · Visuel 4 « Épure »
+   Une seule idée : le calme. Fond graphite chaud, deux lueurs très douces (bleu = Lui, violet = Elle)
+   qui respirent lentement, un grain de papier presque invisible, et c'est tout : ni neige, ni guirlande.
+   Titres en Instrument Serif (fin, élégant), interface en Manrope. Lignes d'un pixel, verre dépoli, beaucoup d'air.
+   L'or ne sert qu'à ce qui est important. Tout est sous html[data-visuel="4"]. */
+
+html[data-visuel="4"]{
+  --bg:#0c0c0e; --bg2:#141417; --fg:#f3f0e9; --mute:#8d8a83; --line:rgba(243,240,233,.10);
+  --bleu:#8fb8ff; --violet:#c7a4ff; --go:#f3f0e9; --or:#e3c88f; --orr:#e3c88f; --np-or:#e3c88f;
+  --verre:rgba(243,240,233,.035); --bord:rgba(243,240,233,.14);
+  --display:"Instrument Serif","Bodoni Moda",Georgia,serif;
+  --text:"Manrope","Sora",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html[data-visuel="4"] body{background:#0c0c0e}
+html[data-visuel="4"] body::after{background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%);z-index:0}
+
+/* ---------- Décor : deux lueurs et du grain, rien d'autre ---------- */
+html[data-visuel="4"] #decor{display:block;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+html[data-visuel="4"] body.ecran-canvas #decor{display:none}
+html[data-visuel="4"] #tv,html[data-visuel="4"] #manette{position:relative;z-index:1}
+html[data-visuel="4"] #decor > *{display:none!important}
+html[data-visuel="4"] #decor::before,html[data-visuel="4"] #decor::after{content:"";position:absolute;width:70vmax;height:70vmax;border-radius:50%;filter:blur(40px);opacity:.75}
+html[data-visuel="4"] #decor::before{left:-28vmax;top:-34vmax;background:radial-gradient(circle,rgba(143,184,255,.20),rgba(143,184,255,0) 62%);animation:v4Lueur1 26s ease-in-out infinite}
+html[data-visuel="4"] #decor::after{right:-28vmax;bottom:-36vmax;background:radial-gradient(circle,rgba(199,164,255,.18),rgba(199,164,255,0) 62%);animation:v4Lueur2 30s ease-in-out infinite}
+@keyframes v4Lueur1{50%{transform:translate(7vmax,5vmax) scale(1.08)}}
+@keyframes v4Lueur2{50%{transform:translate(-6vmax,-5vmax) scale(1.1)}}
+html[data-visuel="4"] body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+@media (prefers-reduced-motion:reduce){html[data-visuel="4"] #decor::before,html[data-visuel="4"] #decor::after{animation:none}}
+
+/* ---------- Typographie ---------- */
+html[data-visuel="4"] .eyebrow{font-family:var(--text);font-weight:600;font-size:clamp(11px,1vw,15px);letter-spacing:.42em;text-transform:uppercase;color:var(--mute)}
+html[data-visuel="4"] .eyebrow::before,html[data-visuel="4"] .eyebrow::after{content:"";display:inline-block;width:clamp(20px,2.6vw,44px);height:1px;vertical-align:middle;margin:0 1.1em;background:var(--bord)}
+html[data-visuel="4"] .titre{font-family:var(--display);font-weight:400;font-size:clamp(56px,10vw,172px);letter-spacing:-.025em;line-height:.92;color:var(--fg);text-shadow:none;
+  animation:v4Entre 1.4s cubic-bezier(.2,.7,.2,1) both}
+html[data-visuel="4"] .titre em,html[data-visuel="4"] .titre i{font-style:italic}
+@keyframes v4Entre{from{opacity:0;transform:translateY(14px);letter-spacing:.02em}to{opacity:1;transform:none}}
+html[data-visuel="4"] .big{font-family:var(--display);font-weight:400;letter-spacing:-.015em;font-size:clamp(38px,5.8vw,96px);line-height:1.02}
+html[data-visuel="4"] .sub{color:var(--mute);font-weight:400}
+html[data-visuel="4"] h2{font-family:var(--display);font-weight:400;letter-spacing:-.01em}
+
+/* ---------- Boutons : verre dépoli, un pixel de bord ---------- */
+html[data-visuel="4"] button{font-family:var(--text);font-weight:600;letter-spacing:.04em;color:var(--fg);border:1px solid var(--bord);background:var(--verre);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  transition:transform .25s cubic-bezier(.2,.7,.2,1),background .25s,border-color .25s,box-shadow .25s,color .25s}
+html[data-visuel="4"] button:hover,html[data-visuel="4"] button:focus-visible{transform:translateY(-2px);background:rgba(243,240,233,.08);border-color:rgba(243,240,233,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 14px 34px rgba(0,0,0,.35)}
+html[data-visuel="4"] button.plein{background:var(--fg);color:#111113;border-color:var(--fg);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+html[data-visuel="4"] button.plein:hover,html[data-visuel="4"] button.plein:focus-visible{background:#fff;border-color:#fff;box-shadow:0 0 0 5px rgba(243,240,233,.10),0 16px 40px rgba(0,0,0,.4)}
+html[data-visuel="4"] button.petit{border-color:var(--line);color:var(--mute);font-weight:500}
+html[data-visuel="4"] button.petit:hover,html[data-visuel="4"] button.petit:focus-visible{color:var(--fg)}
+html[data-visuel="4"] button:disabled{opacity:.3;transform:none;box-shadow:none}
+html[data-visuel="4"] .jouer{font-family:var(--text);font-weight:600;letter-spacing:.5em;font-size:clamp(18px,2vw,30px);padding:1em 3.2em 1em 3.7em}
+
+/* ---------- Accueil ---------- */
+html[data-visuel="4"] .qr-joueur{background:rgba(12,12,14,.5);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:26px;padding:14px 14px 12px;
+  box-shadow:0 24px 60px rgba(0,0,0,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html[data-visuel="4"] .qr{border-radius:16px;box-shadow:none}
+html[data-visuel="4"] .qr-nom{font-family:var(--display);font-size:clamp(24px,2.1vw,36px);letter-spacing:0;text-transform:none;font-weight:400}
+html[data-visuel="4"] .qr-joueur.connecte{border-color:var(--c)}
+
+/* ---------- Joueurs ---------- */
+html[data-visuel="4"] .joueur{background:var(--verre);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:30px;animation:none;
+  box-shadow:0 30px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.05);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+html[data-visuel="4"] .joueur.pret{border-color:var(--c);box-shadow:0 30px 70px rgba(0,0,0,.4),0 0 0 4px color-mix(in srgb,var(--c) 12%,transparent)}
+html[data-visuel="4"] .joueur .role{font-family:var(--text);font-weight:600;letter-spacing:.35em;text-transform:uppercase;font-size:clamp(11px,1vw,14px);color:var(--c)}
+html[data-visuel="4"] .joueur input{font-family:var(--display);font-weight:400;font-size:clamp(28px,2.8vw,44px);border-bottom:1px solid var(--bord)}
+html[data-visuel="4"] .badge-pret{background:var(--fg);color:#111113;box-shadow:none}
+html[data-visuel="4"] .j-depart.go{font-family:var(--display);font-size:clamp(26px,2.8vw,44px);color:var(--fg)}
+
+/* ---------- Modes ---------- */
+html[data-visuel="4"] .mode{border-radius:24px;padding:1.2em 2.4em;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,42px);text-align:center}
+html[data-visuel="4"] .mode small{font-family:var(--text);font-size:clamp(11px,.95vw,15px);font-weight:500;letter-spacing:.02em;opacity:.7}
+html[data-visuel="4"] .choix-visuel button[aria-pressed="true"]{background:var(--fg);color:#111113;border-color:var(--fg)}
+
+/* ---------- HUD ---------- */
+html[data-visuel="4"] #hud{color:var(--mute)}
+html[data-visuel="4"] #hud b{color:var(--fg);font-weight:600}
+html[data-visuel="4"] .hud-verres{background:var(--verre);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+html[data-visuel="4"] .hud-ava{box-shadow:none;border-width:1px}
+
+/* ---------- Cadre du joueur concerné : un trait fin et une lueur douce ---------- */
+html[data-visuel="4"] #neon.on{border-width:1px;border-radius:30px;animation:v4Cadre .9s ease-out both;
+  box-shadow:inset 0 0 120px color-mix(in srgb,var(--c) 14%,transparent),0 0 0 6px color-mix(in srgb,var(--c) 6%,transparent)}
+html[data-visuel="4"] #neon.on::before,html[data-visuel="4"] #neon.on::after{content:none}
+@keyframes v4Cadre{from{opacity:0;transform:scale(1.01)}to{opacity:1;transform:none}}
+
+/* ---------- Intro, résultat, roulette ---------- */
+html[data-visuel="4"] #rouletteNom{font-family:var(--display);font-weight:400;font-size:clamp(38px,4.8vw,76px);color:var(--fg);text-shadow:none}
+html[data-visuel="4"] .tuile.lit{border-color:var(--fg);box-shadow:0 0 0 4px rgba(243,240,233,.12);transform:scale(1.04)}
+html[data-visuel="4"] #roueSvg .s0{fill:rgba(143,184,255,.14)} html[data-visuel="4"] #roueSvg .s1{fill:rgba(199,164,255,.14)} html[data-visuel="4"] #roueSvg .s2{fill:rgba(243,240,233,.07)}
+html[data-visuel="4"] #roueSvg .seg{stroke:rgba(243,240,233,.18)}
+html[data-visuel="4"] #roueSvg .seg.gagne{fill:var(--fg)}
+html[data-visuel="4"] #roueSvg .rim{stroke:rgba(243,240,233,.5);stroke-width:1.4}
+html[data-visuel="4"] #roueSvg .rim2{stroke:#0c0c0e}
+html[data-visuel="4"] #roueSvg .ampoule.on{fill:#fff}
+html[data-visuel="4"] #roueSvg .hub{fill:#0c0c0e;stroke:rgba(243,240,233,.5)}
+html[data-visuel="4"] #roueSvg .pointeur{fill:var(--fg)}
+
+/* ---------- Gage : une grande citation, sans fioritures ---------- */
+html[data-visuel="4"] #gage .qui{font-family:var(--text);font-weight:600;font-size:clamp(14px,1.4vw,22px);letter-spacing:.4em;text-transform:uppercase}
+html[data-visuel="4"] #gage .texte{font-family:var(--display);font-weight:400;font-size:clamp(38px,5.6vw,92px);line-height:1.06;max-width:21ch;letter-spacing:-.015em;text-shadow:none}
+html[data-visuel="4"] #gage .texte::before,html[data-visuel="4"] #gage .texte::after{font-style:italic;color:var(--or);opacity:.8}
+html[data-visuel="4"] #gage .texte::before{content:"« "} html[data-visuel="4"] #gage .texte::after{content:" »"}
+html[data-visuel="4"] .g-duree{text-shadow:none;border-bottom-width:1px;font-weight:700}
+html[data-visuel="4"] #gage.b button{border-color:color-mix(in srgb,var(--bleu) 45%,transparent)} html[data-visuel="4"] #gage.v button{border-color:color-mix(in srgb,var(--violet) 45%,transparent)}
+html[data-visuel="4"] #gage.b button.plein{background:var(--bleu);border-color:var(--bleu);color:#0a1220}
+html[data-visuel="4"] #gage.v button.plein{background:var(--violet);border-color:var(--violet);color:#160c22}
+html[data-visuel="4"] .g-oblig{color:var(--or);text-shadow:none;letter-spacing:.4em;font-weight:700;animation:none}
+html[data-visuel="4"] #gage.oblig::after{border:1px solid color-mix(in srgb,var(--or) 70%,transparent);border-radius:32px;inset:18px;box-shadow:inset 0 0 90px rgba(227,200,143,.10)}
+html[data-visuel="4"] .qui-boite.b,html[data-visuel="4"] .qui-boite.v,html[data-visuel="4"] .qui-boite.deux{box-shadow:none}
+
+/* ---------- Fin, labo, panneaux ---------- */
+html[data-visuel="4"] table{background:rgba(12,12,14,.45);border:1px solid var(--line);border-radius:24px;border-collapse:separate;border-spacing:0;overflow:hidden;
+  box-shadow:0 30px 70px rgba(0,0,0,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+html[data-visuel="4"] th,html[data-visuel="4"] td{border-bottom:1px solid var(--line);padding:.6em 1.5em}
+html[data-visuel="4"] thead td{font-family:var(--display);font-weight:400;font-size:1.5em}
+html[data-visuel="4"] tbody tr:last-child th,html[data-visuel="4"] tbody tr:last-child td{border-bottom:0}
+html[data-visuel="4"] th{color:var(--mute);font-weight:500;text-align:left}
+html[data-visuel="4"] .lb-choix{background:rgba(12,12,14,.45);border-color:var(--line)}
+html[data-visuel="4"] button.lb-opt{border:0;background:transparent;box-shadow:none;backdrop-filter:none}
+html[data-visuel="4"] button.lb-opt[aria-pressed="true"]{background:var(--fg);color:#111113}
+html[data-visuel="4"] button.lb-tuile{background:var(--verre);border-color:var(--line);border-radius:20px}
+html[data-visuel="4"] .lb-nom{font-family:var(--display);font-weight:400;font-size:clamp(19px,1.6vw,26px)}
+html[data-visuel="4"] .lb-titre{font-family:var(--text);font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--mute)}
+html[data-visuel="4"] .vp-boite,html[data-visuel="4"] #mInstaller,html[data-visuel="4"] .np-boite{background:#121215;border-color:var(--line)}
+html[data-visuel="4"] .vp-compte{font-family:var(--display)}
+html[data-visuel="4"] .bq-cle,html[data-visuel="4"] .bq-carte,html[data-visuel="4"] .bq-item{background:var(--verre);border-color:var(--line)}
+html[data-visuel="4"] .np-h,html[data-visuel="4"] .np-titre{font-family:var(--display);font-weight:400}
+
+/* ---------- Téléphone ---------- */
+html[data-visuel="4"] .m-inputs input{font-family:var(--display);font-weight:400;font-size:28px;background:var(--verre);border:1px solid color-mix(in srgb,var(--bleu) 50%,transparent);border-radius:18px}
+html[data-visuel="4"] .m-inputs input.v{border-color:color-mix(in srgb,var(--violet) 50%,transparent)}
+html[data-visuel="4"] .m-pret-ok{font-family:var(--display);font-weight:400;font-size:56px;color:var(--fg)}
+html[data-visuel="4"] .pad{background:var(--verre)}
+html[data-visuel="4"] .pad.b{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bleu) 55%,transparent),inset 0 0 80px color-mix(in srgb,var(--bleu) 10%,transparent)}
+html[data-visuel="4"] .pad.v{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--violet) 55%,transparent),inset 0 0 80px color-mix(in srgb,var(--violet) 10%,transparent)}
+html[data-visuel="4"] #mTourner{background:var(--bg)}
+html[data-visuel="4"] .mt-titre{font-family:var(--display);font-size:34px}

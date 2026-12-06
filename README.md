@@ -67,7 +67,7 @@ Ordre à l'écran :
 1. Le gage s'affiche, avec la fourchette de durée et la roue du corps s'il y en a.
 2. **Je le fais / Je bois** (seulement « Je le fais » pour un gage obligatoire).
 3. Si accepté : **roue du corps** → **tirage de la durée** (arrondie à 15 s) → **lancer le minuteur** (pause possible) → alarme « ARRÊTEZ ! » → manche suivante. Pendant le minuteur, un petit bouton **Passer ⏭** en bas à droite arrête tout de suite le minuteur et passe à la manche suivante (le gage compte comme fait).
-4. **Classes de gages** : après la manche, l'écran du gagnant attend qu'on appuie sur **🎁 Révéler le gage** (télé, Entrée ou téléphone) ; alors une **roue des classes** tourne sur la télé (Oral, Préli, Pénétration, Anal, Objet, Edging, Violence, Humiliation publique, Orgasme, Free use, Autres) et s'arrête sur la classe du gage tiré : le gage est tiré en premier, chaque gage disponible pour le perdant et le niveau de la partie a la même chance de tomber (une classe avec beaucoup de gages tombe donc plus souvent). Toutes les cases restent identiques pendant la rotation. Deux roues au choix sur l'écran Modes (« Roue des classes ») : **1 · Classique** (dessin SVG) ou **2 · Fortune** (par défaut : roue de casino rendue avec Blender, disque laqué, cadre bordeaux et or, 24 ampoules en chenillard, languette dorée au rubis qui claque sur chaque clou, étincelles à l'arrêt ; choix gardé dans `jdn-roue`). Un gage non classé compte comme « Autres ». Si la banque est vide, la roue est sautée. La classe s'affiche en badge sur l'écran du gage et sur les téléphones. Dans la banque, chaque gage a un menu **Classe** (à l'ajout et dans « Modifier »), et la liste est triée par classe (les non classés en premier). Sous chaque classe, un petit bouton **+ Ajouter** ajoute un gage directement dans cette classe, ce niveau et pour ce joueur (Entrée pour valider, Maj+Entrée pour une nouvelle ligne).
+4. **Classes de gages** : après la manche, l'écran du gagnant attend qu'on appuie sur **🎁 Révéler le gage** (télé, Entrée ou téléphone) ; alors une **roue des classes** tourne sur la télé (Oral, Préli, Pénétration, Anal, Objet, Edging, Violence, Humiliation publique, Orgasme, Free use, Fantasme, Autres) et s'arrête sur la classe du gage tiré : le gage est tiré en premier, chaque gage disponible pour le perdant et le niveau de la partie a la même chance de tomber (une classe avec beaucoup de gages tombe donc plus souvent). Toutes les cases restent identiques pendant la rotation. Deux roues au choix sur l'écran Modes (« Roue des classes ») : **1 · Classique** (dessin SVG) ou **2 · Fortune** (par défaut : roue de casino rendue avec Blender, disque laqué, cadre bordeaux et or, 24 ampoules en chenillard, languette dorée au rubis qui claque sur chaque clou, étincelles à l'arrêt ; choix gardé dans `jdn-roue`). Un gage non classé compte comme « Autres ». Si la banque est vide, la roue est sautée. La classe s'affiche en badge sur l'écran du gage et sur les téléphones. Dans la banque, chaque gage a un menu **Classe** (à l'ajout et dans « Modifier »), et la liste est triée par classe (les non classés en premier). Sous chaque classe, un petit bouton **+ Ajouter** ajoute un gage directement dans cette classe, ce niveau et pour ce joueur (Entrée pour valider, Maj+Entrée pour une nouvelle ligne).
 5. **Gages-jeux** : un gage peut avoir un mini-jeu qui se joue pendant son minuteur. Premier : **🚦 Feu vert · feu rouge** : la télé alterne au hasard le vert (4 à 13 s : on fait le gage) et le rouge (2,5 à 8 s : on s'arrête net), avec un son et l'écran qui se teinte ; les téléphones l'affichent aussi (et vibrent sur Android). La pause fige aussi les feux. Sans durée choisie, le gage dure entre 1 et 3 min.
 
 Dans le texte d'un gage :
@@ -75,9 +75,10 @@ Dans le texte d'un gage :
 - **Z** = l'endroit où s'écrit la partie du corps tirée.
 
 ### Visuels
+- **Visuel 4 · Épure** : version épurée. Fond graphite chaud, deux lueurs très douces (bleu = Lui, violet = Elle) qui respirent, grain presque invisible, aucun décor. Titres en Instrument Serif, interface en Manrope, traits d'un pixel et verre dépoli ; l'or seulement pour l'important (`visuel-4.css`).
 - **Visuel 3 · Noir & or** : Noël et sexy façon lingerie chic. Noir profond satiné, dentelle brodée de fil d'or en haut et en bas, gui doré, cœurs dorés qui tombent avec la neige, boutons or, nœuds de satin noir liseré d'or, contour de lèvres doré sur l'écran de gage. Titres en Bodoni Moda italique, touches manuscrites en Pinyon Script. Le rouge n'est qu'une petite touche. Fichier `visuel-3.css`.
 - **Visuel 2 · Nuit dorée** (par défaut) : décor de salon rendu dans Blender (rideau de velours prune, boules de Noël et guirlandes floues, `img/fond-salon.webp`), or champagne, titres en Cormorant Garamond, interface en Manrope, verre dépoli, neige fine. Fichier `visuel-2.css`, actif quand la page a `data-visuel="2"`.
-- **Visuel 1 · Néon** : le visuel d'origine (`style.css` seul). On choisit le visuel en bas de l'écran **Modes** (1, 2 ou 3). Le choix est gardé sur la télé et suivi par les téléphones.
+- **Visuel 1 · Néon** : le visuel d'origine (`style.css` seul). On choisit le visuel en bas de l'écran **Modes** (1, 2, 3 ou 4). Le choix est gardé sur la télé et suivi par les téléphones.
 - Une copie complète du site tel qu'il était avant la refonte visuelle est gardée dans la branche `visuel-1`.
 
 ---
@@ -130,6 +131,7 @@ img/                  images 3D rendues dans Blender : fond-salon (décor du Vis
                       ro-disque / ro-cadre / ro-pointeur / ro-moyeu (roue des classes n°2, blender/scene_roue.py)
 visuel-2.css          Visuel 2 « Nuit dorée » (surcharge de style.css)
 visuel-3.css          Visuel 3 « Noir & or » (surcharge de style.css)
+visuel-4.css          Visuel 4 « Épure » (surcharge de style.css)
 manifest.webmanifest  fiche de l'appli installable (nom, icônes, plein écran)
 icone-*.png, apple-touch-icon.png  icônes de l'appli
 ```
@@ -144,7 +146,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=81` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=82` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

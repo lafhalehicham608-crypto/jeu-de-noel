@@ -374,10 +374,10 @@ function fige(choix){
 }
 function demarrer(id){ if(id==="blackjack") blackjack(); else if(id==="casino") casino(); else if(id==="reflexe") reflexe(); else if(id==="chrono") chrono(); else if(id==="course") course(); else if(id==="uno") uno(); else if(id==="corde") corde(); else if(id==="duel") duel(); else if(id==="gp") grandprix(); else if(id==="rallye") rallye(); else if(id==="sumo") sumo(); else if(id==="dessin") dessin(); else if(id==="bombe") bombe(); else if(id==="quiz") quiz(); else if(id==="qui") qui(); else if(id==="mages") mages(); else if(id==="traque") traque(); else carteHaute(); }
 
-/* ---------- Visuel : 1 (néon), 2 (nuit dorée) ou 3 (velours & gui) ---------- */
+/* ---------- Visuel : 1 (néon), 2 (nuit dorée), 3 (velours & gui) ou 4 (épure) ---------- */
 function visuelActuel(){ return document.documentElement.getAttribute("data-visuel")||"2"; }
 function appliquerVisuel(v){
-  v = (v==="1" || v==="2") ? v : "3";
+  v = (v==="1" || v==="2" || v==="4") ? v : "3";
   document.documentElement.setAttribute("data-visuel", v);
   Array.prototype.forEach.call(document.querySelectorAll("#choixVisuel [data-vis]"), function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-vis")===v)); });
 }

@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"82", date:"6 décembre", titre:"Visuel 4 « Épure », classe Fantasme et gages longs", img:"",
+    points:["Nouveau Visuel 4 · Épure : fond graphite, deux lueurs douces bleu et violet, titres fins et élégants, boutons en verre dépoli. À choisir en bas de l'écran Modes, les autres visuels restent disponibles",
+            "Nouvelle classe de gages 💭 Fantasme, présente sur les deux roues des classes et dans la Banque à gages",
+            "Les gages longs tiennent maintenant à l'écran : le texte s'élargit puis rétrécit juste assez pour ne plus toucher le haut ni les boutons"] },
   { v:"81", date:"4 décembre", titre:"Le tirage du mini-jeu en machine à sous", img:"",
     points:["Le tirage du mini-jeu devient un rouleau de machine à sous en 3D, une carte par jeu avec son icône",
             "Un meuble bordeaux et or avec des ampoules en chenillard qui suivent le rouleau",

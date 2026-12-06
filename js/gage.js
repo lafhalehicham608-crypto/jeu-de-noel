@@ -317,3 +317,44 @@ function finPartie(){
   };
 }
 $("btnMenu").onclick = function(){ montrer("modes"); };
+
+/* ---------- Gages longs : le texte rétrécit jusqu'à tenir entre le haut de l'écran et les boutons ----------
+   Recalculé à chaque changement de l'écran du gage (texte, durée, roue du corps, minuteur, feu) et quand la fenêtre change de taille. */
+var ajustGage = {prevu:false, cle:""};
+function ajusterGage(){
+  ajustGage.prevu = false;
+  var g = $("gage"), t = $("gTexte");
+  if(!g || g.hidden || !t) return;
+  var act = $("gActions"), H = window.innerHeight;
+  /* l'espace des boutons (en bas, en position absolue) est retiré de la zone où le contenu se centre */
+  var basBoutons = act && act.children.length ? act.getBoundingClientRect().top : H - 24;
+  g.style.paddingBottom = Math.max(40, H - basBoutons + 14) + "px";
+  t.style.removeProperty("font-size"); t.style.removeProperty("max-width");
+  var f = parseFloat(getComputedStyle(t).fontSize), mini = Math.max(16, H * 0.022), haut = Math.max(52, H * 0.065); /* bandeau du haut : infos de partie et cadre doré */
+  function deborde(){
+    var top = Infinity, bas = -Infinity;
+    Array.prototype.forEach.call(g.children, function(c){
+      if(c===act || c.hidden || getComputedStyle(c).position==="absolute") return;
+      var r = c.getBoundingClientRect(); if(!r.height) return;
+      top = Math.min(top, r.top); bas = Math.max(bas, r.bottom);
+    });
+    return top < haut || bas > basBoutons - 10;
+  }
+  var n = 0;
+  /* trop long : d'abord une colonne plus large (la largeur en « ch » rétrécirait avec la police), puis une police plus petite */
+  if(deborde()) t.style.setProperty("max-width", "min(88vw,1500px)", "important");
+  while(deborde() && f > mini && n++ < 30){ f = Math.max(mini, f * 0.92); t.style.setProperty("font-size", f.toFixed(1) + "px", "important"); }
+}
+function prevoirAjustGage(){ if(ajustGage.prevu) return; ajustGage.prevu = true; requestAnimationFrame(ajusterGage); }
+(function(){
+  function brancher(){
+    var g = $("gage"); if(!g || !window.MutationObserver) return;
+    new MutationObserver(function(liste){
+      /* le minuteur change chaque image : on ignore ses mises à jour internes */
+      for(var i=0;i<liste.length;i++){ var c = liste[i].target, m = $("gMontre"); if(!(m && m.contains(c))) { prevoirAjustGage(); return; } }
+    }).observe(g, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:["hidden","class"]});
+    window.addEventListener("resize", prevoirAjustGage);
+    new MutationObserver(prevoirAjustGage).observe(document.documentElement, {attributes:true, attributeFilter:["data-visuel"]});
+  }
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", brancher); else brancher();
+})();

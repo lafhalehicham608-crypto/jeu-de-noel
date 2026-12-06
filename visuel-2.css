@@ -24,7 +24,7 @@ html[data-visuel="2"] body::after{
 #decor{display:none}
 html[data-visuel="2"] #decor{display:block;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 /* Salon rendu dans Blender (blender/scene_salon.py) : rideau de velours, boules et guirlandes. Le centre reste sombre pour le texte. */
-html[data-visuel="2"] #decor::before{content:"";position:absolute;inset:0;background:url("img/fond-salon.webp?v=81") center/cover no-repeat;
+html[data-visuel="2"] #decor::before{content:"";position:absolute;inset:0;background:url("img/fond-salon.webp?v=82") center/cover no-repeat;
   opacity:0;animation:dcApparait 1.6s ease-out .1s forwards;--o:1}
 html[data-visuel="2"] #decor::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 58% at 50% 50%,rgba(11,6,16,.62) 0%,rgba(11,6,16,.25) 60%,rgba(11,6,16,0) 100%)}
 #decor .bokeh{position:absolute;border-radius:50%;opacity:.0;mix-blend-mode:screen;animation:dcFlotte 22s ease-in-out infinite,dcApparait 3s ease-out forwards}
