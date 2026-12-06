@@ -155,6 +155,8 @@ function roueClasses(demo){
   S.gclasse = null;
   montrer("classe");
   $("classe").className = "screen "+S.perdant;
+  /* le niveau du gage tiré s'affiche à côté de la roue dès qu'elle commence à tourner */
+  S.nivVu = remplirNiveau($("clNiv"), gage ? gage.niveau : null) >= 0;
   $("clQui").textContent = "Gage pour "+S.noms[S.perdant];
   $("clNom").textContent = ""; $("clNom").className = "";
   construireRoueClasses();

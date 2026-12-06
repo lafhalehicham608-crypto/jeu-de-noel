@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"85", date:"6 décembre", titre:"Un coffret à ouvrir pour révéler le gage", img:"img/cadeau-couvercle-v.webp",
+    points:["Nouvel écran « Révéler le gage » : un coffret noir laqué créé en 3D, ruban à la couleur du perdant, qui flotte et tressaute",
+            "En l'ouvrant, le couvercle s'envole, des rayons dorés jaillissent avec une gerbe d'étincelles, puis la roue arrive",
+            "Le niveau du gage (Medium, Hard, Impossible) s'affiche maintenant à côté de la roue des classes, dès qu'elle tourne"] },
   { v:"84", date:"6 décembre", titre:"Le niveau du gage passe en premier, et un peu de ménage", img:"",
     points:["Sur l'écran du gage, l'échelle Medium · Hard · Impossible s'allume d'abord, puis le texte du gage apparaît",
             "Le Visuel 4 « Épure » est retiré : il ne collait pas à l'ambiance. Un nouveau visuel viendra plus tard",

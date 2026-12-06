@@ -8,20 +8,42 @@ function finManche(perdant, detail){
   $("resTitre").textContent = S.noms[autre(perdant)]+" gagne la manche";
   $("resSub").textContent = detail;
   /* plus de roue automatique : on révèle le gage quand on est prêts */
-  S.attenteGage = false; $("resReveler").hidden = true;
+  S.attenteGage = false; $("resReveler").hidden = true; $("resultat").classList.remove("attente");
   plus_tard(function(){
     S.attenteGage = true;
-    $("resPour").textContent = "Gage pour "+S.noms[perdant];
-    $("resReveler").hidden = false; $("resReveler").className = "res-reveler "+perdant;
+    preparerCadeau(perdant);
+    $("resPour").innerHTML = ""; $("resPour").appendChild(document.createTextNode("Un gage attend ")); $("resPour").appendChild(el("b", "", S.noms[perdant]));
+    $("resReveler").hidden = false; $("resReveler").className = "res-reveler "+perdant; $("resultat").classList.add("attente");
     try{ $("btnReveler").focus({preventScroll:true}); }catch(e){}
     diffuser();
   }, 1200);
 }
 function revelerGage(){
   if(S.ecran!=="resultat" || !S.attenteGage) return;
-  S.attenteGage = false; $("resReveler").hidden = true;
-  bip(880, 0.08, 0.06);
-  roueClasses();
+  S.attenteGage = false; diffuser();
+  /* le coffret tremble, le couvercle saute, la lumière jaillit, puis la roue */
+  var c = $("btnReveler"); c.classList.add("ouvre"); $("resReveler").classList.add("ouvre");
+  bip(520, 0.06, 0.05); plus_tard(function(){ bip(620, 0.06, 0.05); }, 140); plus_tard(function(){ bip(740, 0.06, 0.05); }, 280);
+  plus_tard(function(){ bip(990, 0.12, 0.07); bip(1480, 0.3, 0.05); cdoGerbe(); }, 520);
+  plus_tard(function(){ $("resReveler").hidden = true; $("resultat").classList.remove("attente"); c.classList.remove("ouvre"); roueClasses(); }, 1650);
+}
+/* Le coffret : images 3D (Blender) à la couleur du perdant, étincelles autour */
+function preparerCadeau(s){
+  var v = "?v="+(typeof VERSION_SITE!=="undefined" ? VERSION_SITE : "1");
+  $("cdoCorps").src = "img/cadeau-corps-"+s+".webp"+v; $("cdoCouv").src = "img/cadeau-couvercle-"+s+".webp"+v;
+  $("btnReveler").classList.remove("ouvre"); $("resReveler").classList.remove("ouvre");
+  var e = $("cdoEtin"); e.innerHTML = "";
+  for(var i=0;i<14;i++){ var t = document.createElement("i"), a = Math.random()*Math.PI*2, r = 34+Math.random()*16;
+    t.style.left = (50+Math.cos(a)*r)+"%"; t.style.top = (50+Math.sin(a)*r*0.8)+"%";
+    t.style.animationDelay = (-Math.random()*3)+"s"; t.style.animationDuration = (2.2+Math.random()*2)+"s"; t.style.setProperty("--t", (6+Math.random()*10)+"px");
+    e.appendChild(t); }
+}
+function cdoGerbe(){
+  var e = $("cdoEtin");
+  for(var i=0;i<34;i++){ var t = document.createElement("i"), a = -Math.PI/2 + (Math.random()-0.5)*2.2, d = 90+Math.random()*260;
+    t.className = "jet"; t.style.left = "49%"; t.style.top = "42%";
+    t.style.setProperty("--dx", (Math.cos(a)*d)+"px"); t.style.setProperty("--dy", (Math.sin(a)*d)+"px"); t.style.setProperty("--t", (5+Math.random()*9)+"px");
+    t.style.animationDelay = (Math.random()*0.15)+"s"; e.appendChild(t); }
 }
 $("btnReveler").onclick = revelerGage;
 function afficherGage(g){
@@ -40,7 +62,7 @@ function afficherGage(g){
   var gcl = $("gClasse"), cl = CLASSE[S.gclasse]; gcl.hidden = !cl;
   if(cl){ gcl.textContent = cl.emoji+"  "+cl.nom; gcl.style.setProperty("--c1", cl.c1); gcl.style.setProperty("--c2", cl.c2); }
   $("gMontre").hidden = true; $("gCorps").hidden = true; $("gCorps").innerHTML = "";
-  niveauGage(g.niveau);
+  niveauGage(g.niveau, S.nivVu); S.nivVu = false;
   afficherTexteGage();
   $("gOblig").hidden = !S.oblig; $("gage").classList.toggle("oblig", S.oblig);
   $("gNote").textContent = S.oblig ? "Ce gage est obligatoire : impossible de boire pour y échapper." : g.labo ? "Gage de test du Labo." : g.exemple ? "Gage d'exemple : la banque n'a pas encore de gage "+NOM_NIV[g.niveau]+" pour "+(S.perdant==="b"?"lui":"elle")+"." : "";
@@ -370,17 +392,22 @@ function prevoirAjustGage(){ if(ajustGage.prevu) return; ajustGage.prevu = true;
 })();
 
 /* Échelle de niveau à droite : Medium, Hard, Impossible ; elle se remplit jusqu'au niveau du gage */
-function niveauGage(n){
-  var gn = $("gNiv"), ord = ["medium","hard","impossible"], k = ord.indexOf(n);
+/* deja = le niveau a déjà été montré à côté de la roue des classes : l'échelle est posée tout de suite, sans attente */
+function niveauGage(n, deja){
+  var gn = $("gNiv"), k = remplirNiveau(gn, n, deja);
+  /* sinon l'échelle s'allume d'abord, le gage apparaît juste après */
+  var ge = $("gage"); clearTimeout(niveauGage.t); ge.classList.toggle("niv-avant", k >= 0 && !deja);
+  if(k >= 0 && !deja) niveauGage.t = setTimeout(function(){ ge.classList.remove("niv-avant"); }, [1100, 1500, 2050][k]);
+}
+function remplirNiveau(gn, n, fixe){
+  var ord = ["medium","hard","impossible"], k = ord.indexOf(n);
   gn.hidden = k < 0;
-  /* l'échelle s'allume d'abord, le gage apparaît juste après */
-  var ge = $("gage"); clearTimeout(niveauGage.t); ge.classList.toggle("niv-avant", k >= 0);
-  if(k < 0) return;
-  niveauGage.t = setTimeout(function(){ ge.classList.remove("niv-avant"); }, [1100, 1500, 2050][k]);
-  gn.className = "g-niv"; void gn.offsetWidth; gn.className = "g-niv niv-"+n;
+  if(k < 0) return k;
+  gn.className = "g-niv"; void gn.offsetWidth; gn.className = "g-niv niv-"+n+(fixe ? " fixe" : "");
   Array.prototype.forEach.call(gn.querySelectorAll(".gn-pas"), function(p){
     var i = ord.indexOf(p.getAttribute("data-n"));
     p.classList.toggle("rempli", i <= k); p.classList.toggle("actif", i === k);
     p.style.setProperty("--dl", (0.25 + i*0.35)+"s");
   });
+  return k;
 }
