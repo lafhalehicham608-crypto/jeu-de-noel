@@ -34,7 +34,7 @@ function majCpuBouton(){
 setInterval(function(){
   if(!cpuActif() || estManette) return;
   var J = S.jeu;
-  if(!J || ["reflexe","carte","chrono","course","uno","corde","duel","gp","rallye","sumo","bombe","quiz","casino","blackjack","mages","traque","curling"].indexOf(S.ecran)<0){
+  if(!J || ["reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","bombe","quiz","casino","blackjack","mages","traque","curling"].indexOf(S.ecran)<0){
     if(CPU.jeu){ cpuReset(); } return;
   }
   if(CPU.jeu!==J){ cpuReset(); CPU.jeu = J; }
@@ -43,7 +43,6 @@ setInterval(function(){
     if(S.ecran==="reflexe") cpuReflexe(J, M, t);
     else if(S.ecran==="carte") cpuCarte(J, M, t);
     else if(S.ecran==="chrono") cpuChrono(J, M, t);
-    else if(S.ecran==="corde") cpuCorde(J, M, t);
     else if(S.ecran==="course") cpuCourse(J);
     else if(S.ecran==="uno") cpuUno(J, M, t);
     else if(S.ecran==="quiz") cpuQuiz(J, M, t);
@@ -75,11 +74,6 @@ function cpuChrono(J, M, t){
   if(J.phase!=="go" || J.t.v!==null) return;
   if(M.vise===undefined) M.vise = J.cible + cpuGauss()*0.55;
   if((t-J.t0)/1000 >= M.vise) appui("v");
-}
-function cpuCorde(J, M, t){
-  if(J.phase!=="go") return;
-  if(!M.proch) M.proch = t;
-  while(t>=M.proch){ appui("v"); M.proch += 1000/cpuAlea(6, 8.5); if(S.jeu!==J || J.phase!=="go") return; }
 }
 
 /* ---------- Mini circuit ---------- */

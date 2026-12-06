@@ -372,7 +372,11 @@ function prevoirAjustGage(){ if(ajustGage.prevu) return; ajustGage.prevu = true;
 /* Échelle de niveau à droite : Medium, Hard, Impossible ; elle se remplit jusqu'au niveau du gage */
 function niveauGage(n){
   var gn = $("gNiv"), ord = ["medium","hard","impossible"], k = ord.indexOf(n);
-  gn.hidden = k < 0; if(k < 0) return;
+  gn.hidden = k < 0;
+  /* l'échelle s'allume d'abord, le gage apparaît juste après */
+  var ge = $("gage"); clearTimeout(niveauGage.t); ge.classList.toggle("niv-avant", k >= 0);
+  if(k < 0) return;
+  niveauGage.t = setTimeout(function(){ ge.classList.remove("niv-avant"); }, [1100, 1500, 2050][k]);
   gn.className = "g-niv"; void gn.offsetWidth; gn.className = "g-niv niv-"+n;
   Array.prototype.forEach.call(gn.querySelectorAll(".gn-pas"), function(p){
     var i = ord.indexOf(p.getAttribute("data-n"));

@@ -35,7 +35,6 @@ var JEUX = [
   {id:"chrono",  type:"Feeling", nom:"Chrono à l'aveugle", ic:"⏱️"},
   {id:"course",  type:"Course",  nom:"Mini circuit", ic:"🏎️"},
   {id:"uno",     type:"Cartes",  nom:"Dernière carte", ic:"🎴"},
-  {id:"corde",   type:"Force",   nom:"Tir à la corde", ic:"🪢"},
   {id:"duel",    type:"Combat",  nom:"Duel de bolides", ic:"💥"},
   {id:"gp",      type:"Course",  nom:"Grand Prix de Noël", ic:"🏁"},
   {id:"rallye",  type:"Course",  nom:"Rallye du salon", ic:"🎄"},

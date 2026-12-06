@@ -1,47 +1,5 @@
-/* Le Jeu de Noël · Mini-jeux : tir à la corde, dernière carte, mini circuit, chrono, réflexe, carte haute + appuis */
+/* Le Jeu de Noël · Mini-jeux : dernière carte, mini circuit, chrono, réflexe, carte haute + appuis */
 "use strict";
-/* Mini-jeu 6 : tir à la corde (chaque tape tire la corde de son côté) */
-var CORDE_PAS = 0.05, CORDE_DUREE = 20000;
-function majCorde(side){
-  var J = S.jeu;
-  $("crCorde").style.setProperty("--p", J.p.toFixed(3));
-  $("crTapB").textContent = J.taps.b; $("crTapV").textContent = J.taps.v;
-  if(side){
-    var z = $(side==="b"?"crZoneB":"crZoneV"); z.classList.add("flash"); clearTimeout(z._t); z._t = setTimeout(function(){ z.classList.remove("flash"); }, 120);
-    var c = $("crCorde"); c.classList.remove("secoue"); void c.offsetWidth; c.classList.add("secoue");
-  }
-}
-function corde(){
-  S.jeu = {id:"corde", phase:"pret", p:0, taps:{b:0, v:0}};
-  montrer("corde");
-  $("crB").textContent = "← "+S.noms.b; $("crV").textContent = S.noms.v+" →";
-  $("crSub").textContent = "Tapez le plus vite possible sur votre téléphone pour tirer le nœud dans votre zone.";
-  majCorde();
-  var n = 3; $("crMsg").textContent = "3"; bip(660, 0.15, 0.07);
-  (function decompte(){
-    plus_tard(function(){
-      n--;
-      if(n>0){ $("crMsg").textContent = String(n); bip(660, 0.15, 0.07); decompte(); return; }
-      $("crMsg").textContent = "TIREZ !"; bip(1320, 0.25, 0.08);
-      S.jeu.phase = "go"; diffuser();
-      plus_tard(function(){ if(S.jeu && S.jeu.phase==="go") $("crMsg").textContent = ""; }, 900);
-      plus_tard(function(){
-        if(!S.jeu || S.jeu.phase!=="go") return;
-        if(S.jeu.p===0){ S.jeu.phase = "fini"; $("crMsg").textContent = "Égalité !"; $("crSub").textContent = "On recommence."; plus_tard(corde, 2000); }
-        else gagnerCorde(S.jeu.p<0 ? "b" : "v", true);
-      }, CORDE_DUREE);
-    }, 900);
-  })();
-}
-function gagnerCorde(g, parTemps){
-  var J = S.jeu; J.phase = "fini";
-  $("crMsg").textContent = S.noms[g]+" gagne !";
-  $("crSub").textContent = parTemps ? "Temps écoulé : le nœud était de son côté." : "";
-  bip(880, 0.15, 0.07); plus_tard(function(){ bip(1320, 0.3, 0.07); }, 150);
-  diffuser();
-  plus_tard(function(){ finManche(autre(g), S.noms[g]+" a tiré la corde ("+J.taps[g]+" tapes contre "+J.taps[autre(g)]+")"); }, 2400);
-}
-
 /* Mini-jeu 5 : Dernière carte (premier à vider sa main) */
 var UC = ["r","j","v","b"], NOM_COUL = {r:"Rouge", j:"Jaune", v:"Vert", b:"Bleu"}, MAIN_DEPART = 5;
 function unoPaquet(){
@@ -503,11 +461,6 @@ function appui(side){
       var ms = Math.round(performance.now()-S.jeu.t0);
       finManche(autre(side), S.noms[side]+" a tapé en "+(ms/1000).toFixed(2).replace(".",",")+" s");
     }
-  } else if(S.ecran==="corde" && S.jeu.phase==="go"){
-    S.jeu.taps[side]++;
-    S.jeu.p = Math.max(-1, Math.min(1, S.jeu.p + (side==="b" ? -CORDE_PAS : CORDE_PAS)));
-    majCorde(side);
-    if(Math.abs(S.jeu.p) >= 1) gagnerCorde(S.jeu.p<0 ? "b" : "v", false);
   } else if(S.ecran==="chrono" && S.jeu.phase==="go" && S.jeu.t[side]===null){
     S.jeu.t[side] = (performance.now()-S.jeu.t0)/1000;
     $(side==="b"?"chB":"chV").textContent = S.noms[side]+" · a tapé ✓";

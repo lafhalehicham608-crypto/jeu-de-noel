@@ -318,24 +318,6 @@ thead td{font-weight:600}
 .mg-dash{border-color:#ff7af2;background:rgba(255,122,242,.08)} .mg-dash b{font-size:34px}
 .mg-ulti b{font-size:12px;text-align:center} .mg-ulti:disabled{opacity:.35}
 .mg-btn.appui{filter:brightness(1.8);transform:scale(.95)!important}
-/* Tir à la corde */
-.arene{position:relative;width:min(92vw,1100px);height:clamp(90px,17vh,170px)}
-.arene .zone{position:absolute;top:0;bottom:0;width:18%;border-radius:18px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);
-  box-shadow:0 0 16px color-mix(in srgb,var(--c) 40%,transparent),inset 0 0 22px color-mix(in srgb,var(--c) 22%,transparent);transition:box-shadow .15s,background .15s}
-.arene .zone.b{left:0;--c:var(--bleu)} .arene .zone.v{right:0;--c:var(--violet)}
-.arene .zone.flash{background:color-mix(in srgb,var(--c) 26%,transparent);box-shadow:0 0 34px var(--c),inset 0 0 36px color-mix(in srgb,var(--c) 45%,transparent)}
-.arene .zone span{position:absolute;left:0;right:0;top:6%;display:flex;align-items:flex-start;justify-content:center;font-weight:800;font-size:clamp(18px,2.4vw,40px);color:var(--c);font-variant-numeric:tabular-nums;opacity:.85}
-.arene .centre{position:absolute;left:50%;top:-10%;bottom:-10%;width:2px;margin-left:-1px;background:repeating-linear-gradient(to bottom,var(--fg) 0 8px,transparent 8px 16px);opacity:.4}
-.corde{--p:0;position:absolute;left:10%;width:80%;top:50%;height:clamp(12px,2vh,22px);border-radius:99px;
-  background:repeating-linear-gradient(115deg,#ecd6ab 0 9px,#b38d55 9px 13px,#ecd6ab 13px 22px);
-  box-shadow:0 0 14px rgba(236,214,171,.35),0 5px 12px rgba(0,0,0,.6);
-  transform:translate(calc(var(--p) * 40%),-50%);transition:transform .12s ease-out}
-.corde.secoue{animation:cordeSecoue .12s linear}
-@keyframes cordeSecoue{50%{margin-top:2px}}
-.noeud{position:absolute;left:50%;top:50%;width:clamp(24px,2.6vw,40px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#fff,#ff4d5e 45%,#9e1420);box-shadow:0 0 18px #ff4d5e}
-.noeud::after{content:"";position:absolute;left:50%;top:85%;width:clamp(8px,.9vw,14px);height:clamp(26px,3vw,46px);transform:translateX(-50%);
-  background:linear-gradient(#ff4d5e,#9e1420);clip-path:polygon(0 0,100% 0,100% 100%,50% 80%,0 100%)}
 /* Dernière carte */
 .k-r{--k:#e0303d;--k2:#9e1420} .k-j{--k:#f7c51e;--k2:#c48a00} .k-v{--k:#2ea44f;--k2:#16692e} .k-b{--k:#1f6fd6;--k2:#0d4396} .k-w{--k:#262626;--k2:#0a0a0a}
 /* Cartes façon vraies cartes : bord blanc, face colorée brillante, losange central, coins indexés */
@@ -1104,6 +1086,11 @@ body.m-action #mInstaller{display:none}
 .niv-impossible .gn-pas.actif .gn-nom{text-shadow:0 0 22px color-mix(in srgb,var(--k) 70%,transparent)}
 .g-niv.niv-impossible{animation:gnTremble .5s linear 1.25s 1}
 @keyframes gnTremble{20%{transform:translate(-3px,calc(-50% + 2px))}40%{transform:translate(3px,calc(-50% - 2px))}60%{transform:translate(-2px,calc(-50% - 1px))}80%{transform:translate(2px,calc(-50% + 1px))}}
+/* le niveau passe en premier : le reste de l'écran du gage arrive ensuite */
+#gage > :not(.g-niv){transition:opacity .7s ease}
+#gage #gTexte{transition:opacity .7s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+#gage.niv-avant > :not(.g-niv){opacity:0;pointer-events:none;transition:none}
+#gage.niv-avant #gTexte{transform:translateY(18px) scale(.97)}
 @media (prefers-reduced-motion:reduce){.gn-pas.actif .gn-bar,.gn-pas.actif .gn-nom,.g-niv{animation:none!important}}
 
 /* Curling de Noël */

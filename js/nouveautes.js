@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"84", date:"6 décembre", titre:"Le niveau du gage passe en premier, et un peu de ménage", img:"",
+    points:["Sur l'écran du gage, l'échelle Medium · Hard · Impossible s'allume d'abord, puis le texte du gage apparaît",
+            "Le Visuel 4 « Épure » est retiré : il ne collait pas à l'ambiance. Un nouveau visuel viendra plus tard",
+            "Le mini-jeu Tir à la corde est retiré du tirage et du Labo"] },
   { v:"83", date:"6 décembre", titre:"Curling de Noël et niveau du gage", img:"",
     points:["Nouveau mini-jeu 🥌 Curling de Noël : piste en 3D, 2 manches de 3 pierres, la plus proche du centre marque",
             "Sur le téléphone : choisis l'effet, tire vers le bas comme un lance-pierre et lâche, puis frotte l'écran pour balayer",

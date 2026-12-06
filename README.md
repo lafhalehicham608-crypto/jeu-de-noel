@@ -42,7 +42,6 @@ Code couleur partout : **bleu = Lui**, **violet = Elle**.
 | Chrono à l'aveugle | Taper au plus près d'une durée cible annoncée. |
 | Mini circuit | Course vue de dessus, 2 tours, sortir de la piste = explosion. |
 | Dernière carte | Jeu de cartes à couleurs (main privée sur le téléphone). Design original. |
-| Tir à la corde | Taper le plus vite possible. |
 | Duel de bolides | Combat de voitures vue de dessus, 100 PV chacun, 90 s. Les voitures dérivent ; nitro (tenir), missiles à tête légèrement chercheuse, chocs qui font mal à celle qui se fait percuter, barils explosifs, plaques de boost, bonus (réparation, triple tir, nitro plein). Au temps : le plus de PV gagne. |
 | Rallye du salon | Mini-voitures de rallye (un petit sapin sanglé sur le toit) vues de dessus, sur un circuit posé sur le parquet du salon autour du sapin, 3 tours, un seul écran. Tout est rendu dans Blender. La voiture accélère seule : on tourne (elle dérape et laisse des traces), nitro à tenir, bordures sucre d'orge le long desquelles on glisse (la voiture se redresse toute seule près du bord), obstacles à contourner sur la route (boules, pomme de pin, cube en bois). Flèches dorées = accélérateur, planches en bois = tremplin, cadeaux = bonus au hasard (turbo, nitro pleine, ou flaque de chocolat laissée derrière soi qui fait partir l'autre en tête-à-queue). Mêmes touches et même manette que le Grand Prix. |
 | Grand Prix de Noël | Course en fausse 3D, écran partagé (Lui en haut, Elle en bas), route de nuit enneigée, 3 tours. La voiture accélère seule : on tourne, on évite le trafic et le décor (sortir de la route ralentit). Nitro à tenir, aspiration derrière l'autre pour la remplir, plaques de boost. Petit coup de pouce au joueur très en retard. |
@@ -76,10 +75,9 @@ Dans le texte d'un gage :
 - **Z** = l'endroit où s'écrit la partie du corps tirée.
 
 ### Visuels
-- **Visuel 4 · Épure** : version épurée. Fond graphite chaud, deux lueurs très douces (bleu = Lui, violet = Elle) qui respirent, grain presque invisible, aucun décor. Titres en Instrument Serif, interface en Manrope, traits d'un pixel et verre dépoli ; l'or seulement pour l'important (`visuel-4.css`).
 - **Visuel 3 · Noir & or** : Noël et sexy façon lingerie chic. Noir profond satiné, dentelle brodée de fil d'or en haut et en bas, gui doré, cœurs dorés qui tombent avec la neige, boutons or, nœuds de satin noir liseré d'or, contour de lèvres doré sur l'écran de gage. Titres en Bodoni Moda italique, touches manuscrites en Pinyon Script. Le rouge n'est qu'une petite touche. Fichier `visuel-3.css`.
 - **Visuel 2 · Nuit dorée** (par défaut) : décor de salon rendu dans Blender (rideau de velours prune, boules de Noël et guirlandes floues, `img/fond-salon.webp`), or champagne, titres en Cormorant Garamond, interface en Manrope, verre dépoli, neige fine. Fichier `visuel-2.css`, actif quand la page a `data-visuel="2"`.
-- **Visuel 1 · Néon** : le visuel d'origine (`style.css` seul). On choisit le visuel en bas de l'écran **Modes** (1, 2, 3 ou 4). Le choix est gardé sur la télé et suivi par les téléphones.
+- **Visuel 1 · Néon** : le visuel d'origine (`style.css` seul). On choisit le visuel en bas de l'écran **Modes** (1, 2 ou 3). Le choix est gardé sur la télé et suivi par les téléphones.
 - Une copie complète du site tel qu'il était avant la refonte visuelle est gardée dans la branche `visuel-1`.
 
 ---
@@ -87,7 +85,7 @@ Dans le texte d'un gage :
 
 ## Mode contre le CPU (pour tester seul)
 
-Sur l'écran **Qui joue ce soir ?**, le bouton **🤖 Jouer contre le CPU** met le CPU à la place d'Elle (prénom « CPU 🤖 », déjà prêt). On joue Lui au clavier (ZQSD, etc.) ou avec son téléphone. Dans le Labo, la ligne **Adversaire (côté Elle)** fait la même chose. Le CPU joue réflexe, carte haute, chrono, tir à la corde, mini circuit, dernière carte, quiz (environ une bonne réponse sur deux), la Bombe, Rouge ou Noir, Blackjack, duel de bolides, Grand Prix, Rallye du salon, sumo et duel de mages. Dessine-moi et Qui est-ce ? demandent un humain : ils sont sautés à la roulette quand le CPU joue. Les gages restent à choisir à l'écran. Code : `js/cpu.js`.
+Sur l'écran **Qui joue ce soir ?**, le bouton **🤖 Jouer contre le CPU** met le CPU à la place d'Elle (prénom « CPU 🤖 », déjà prêt). On joue Lui au clavier (ZQSD, etc.) ou avec son téléphone. Dans le Labo, la ligne **Adversaire (côté Elle)** fait la même chose. Le CPU joue réflexe, carte haute, chrono, mini circuit, dernière carte, quiz (environ une bonne réponse sur deux), la Bombe, Rouge ou Noir, Blackjack, duel de bolides, Grand Prix, Rallye du salon, sumo et duel de mages. Dessine-moi et Qui est-ce ? demandent un humain : ils sont sautés à la roulette quand le CPU joue. Les gages restent à choisir à l'écran. Code : `js/cpu.js`.
 
 ## 2. Banque à gages
 
@@ -118,7 +116,7 @@ js/jeux/quiz.js       quiz culture générale
 js/jeux/qui-est-ce.js Qui est-ce ?
 js/jeux/mages.js      Duel de mages
 js/jeux/traque.js     ancien jeu La Traque, retiré du tirage en v80 (garde le joystick JOY / envoyerJoy partagé avec Sumo et Duel de mages)
-js/jeux/classiques.js corde, dernière carte, circuit, chrono, réflexe, carte haute
+js/jeux/classiques.js dernière carte, circuit, chrono, réflexe, carte haute
 js/jeux/bolides.js    Duel de bolides
 js/jeux/grandprix.js  Grand Prix de Noël
 js/jeux/rallye.js     Rallye du salon (le tracé de la piste y est recopié depuis le script Blender)
@@ -133,7 +131,6 @@ img/                  images 3D rendues dans Blender : fond-salon (décor du Vis
                       ro-disque / ro-cadre / ro-pointeur / ro-moyeu (roue des classes n°2, blender/scene_roue.py)
 visuel-2.css          Visuel 2 « Nuit dorée » (surcharge de style.css)
 visuel-3.css          Visuel 3 « Noir & or » (surcharge de style.css)
-visuel-4.css          Visuel 4 « Épure » (surcharge de style.css)
 manifest.webmanifest  fiche de l'appli installable (nom, icônes, plein écran)
 icone-*.png, apple-touch-icon.png  icônes de l'appli
 ```
@@ -148,7 +145,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=83` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=84` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.
