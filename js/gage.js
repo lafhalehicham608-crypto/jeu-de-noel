@@ -53,11 +53,12 @@ function afficherGage(g){
   if(S.gj && !(g.dmin && g.dmax)){ g.dmin = JEUX_GAGE[S.gj].dmin; g.dmax = JEUX_GAGE[S.gj].dmax; }
   feuEteindre();
   S.gtexte = g.texte;
-  S.gt = (g.dmin && g.dmax) ? {dmin:g.dmin, dmax:g.dmax, duree:0, tirage:false, fin:0, reste:0, pause:false, fini:false} : null;
+  S.gt = (g.dmin && g.dmax && !sonId(g.son)) ? {dmin:g.dmin, dmax:g.dmax, duree:0, tirage:false, fin:0, reste:0, pause:false, fini:false} : null;
   S.gc = CORPS[g.corps] ? {type:g.corps, res:"", tourne:false, vu:false} : null;
   S.oblig = !!g.obligatoire;
   montrer("gage");
   $("gage").className = "screen "+S.perdant;
+  sonPreparer(g); /* gage musical : la chanson remplace le minuteur */
   $("gQui").textContent = S.noms[S.perdant];
   var gcl = $("gClasse"), cl = CLASSE[S.gclasse]; gcl.hidden = !cl;
   if(cl){ gcl.textContent = cl.emoji+"  "+cl.nom; gcl.style.setProperty("--c1", cl.c1); gcl.style.setProperty("--c2", cl.c2); }
@@ -65,7 +66,7 @@ function afficherGage(g){
   niveauGage(g.niveau, S.nivVu); S.nivVu = false;
   afficherTexteGage();
   $("gOblig").hidden = !S.oblig; $("gage").classList.toggle("oblig", S.oblig);
-  $("gNote").textContent = S.oblig ? "Ce gage est obligatoire : impossible de boire pour y échapper." : g.labo ? "Gage de test du Labo." : g.exemple ? "Gage d'exemple : la banque n'a pas encore de gage "+NOM_NIV[g.niveau]+" pour "+(S.perdant==="b"?"lui":"elle")+"." : "";
+  $("gNote").textContent = sonNote() || (S.oblig ? "Ce gage est obligatoire : impossible de boire pour y échapper." : g.labo ? "Gage de test du Labo." : g.exemple ? "Gage d'exemple : la banque n'a pas encore de gage "+NOM_NIV[g.niveau]+" pour "+(S.perdant==="b"?"lui":"elle")+"." : "");
   neon(S.perdant);
   boutonsGage();
 }
@@ -240,7 +241,7 @@ function finMinuteur(){
 function boutonsGage(){
   var a = $("gActions"); a.innerHTML = "";
   var gt = S.gt, gc = S.gc;
-  $("btnPasserMinuteur").hidden = !(S.ecran==="gage" && gt && gt.lance && !gt.fini);
+  $("btnPasserMinuteur").hidden = !(S.ecran==="gage" && ((gt && gt.lance && !gt.fini) || (S.gs && ["joue","pause","bloque","charge"].indexOf(S.gs.etat)>=0)));
   function bouton(txt, c, plein){ var b = document.createElement("button"); if(plein!==false){ b.className = "plein"; b.setAttribute("data-primary",""); } b.textContent = txt; b.onclick = function(){ choisir(c); }; a.appendChild(b); return b; }
   if(!S.fait){
     var f = bouton(S.oblig ? "Je le fais (obligatoire)" : "Je le fais", "fais"); if(!S.oblig) bouton("Je bois", "bois", false);
@@ -250,6 +251,7 @@ function boutonsGage(){
   if(S.fait!==true) return;
   var b = null;
   if(gc && !gc.vu){ if(gc.res || gc.tourne) return; b = bouton("Tourner la roue", "corps"); }
+  else if(S.gs){ b = sonBoutons(bouton); }
   else if(gt && !gt.duree){ if(gt.tirage) return; b = bouton("Tirer la durée", "duree"); }
   else if(gt && !gt.lance){ b = bouton("Lancer le minuteur", "go"); }
   else if(gt){ b = gt.fini ? bouton("Manche suivante", "fait") : bouton(gt.pause ? "Reprendre" : "Pause", "pause"); }
@@ -262,6 +264,14 @@ function choisir(c){
   if(c==="corps"){ tournerCorps(); return; }
   if(c==="duree"){ tirerDuree(); return; }
   if(c==="pause"){ basculerPause(); return; }
+  if(c==="son-play"){ sonAction("play"); return; }
+  if(c==="son-pause"){ sonAction("pause"); return; }
+  if(c==="son-recommencer"){ sonAction("recommencer"); return; }
+  if(c==="passer" && S.gs){
+    if(S.fait!==true || S.gs.etat==="fini" || S.gs.etat==="attente") return;
+    sonDetruire(); S.gs = null; $("btnPasserMinuteur").hidden = true;
+    S.st[S.perdant].fait++; S.tot[S.perdant].fait++; bip(990, 0.12, 0.06); mancheSuivante(); return;
+  }
   if(c==="passer"){
     if(!gt || !gt.lance || gt.fini) return;
     gt.fini = true; $("btnPasserMinuteur").hidden = true;
@@ -277,7 +287,7 @@ function choisir(c){
     var a = $("gActions"); a.innerHTML = ""; a.appendChild(verreBu(S.perdant));
     S.fait = "bu"; diffuser();
     plus_tard(mancheSuivante, 1500);
-  } else if(c==="fait" && S.fait===true && (!gc || gc.vu) && (!gt || gt.fini)){
+  } else if(c==="fait" && S.fait===true && (!gc || gc.vu) && (!gt || gt.fini) && (!S.gs || S.gs.etat==="fini" || S.gs.etat==="erreur")){
     S.st[S.perdant].fait++; S.tot[S.perdant].fait++; mancheSuivante();
   }
 }
@@ -303,6 +313,7 @@ function feuEteindre(){
 }
 function mancheSuivante(){
   feuEteindre(); S.gj = null; S.gclasse = null;
+  sonDetruire(); S.gs = null;
   S.jeu = null; S.perdant = null; S.fait = false; S.gt = null; S.gc = null; S.oblig = false;
   if(S.labo){ retourLabo(); return; }
   if(S.manche >= nbManches()){ finPartie(); return; }

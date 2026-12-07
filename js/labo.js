@@ -20,6 +20,7 @@ var LB_GAGES = [
   {id:"oblig", nom:"Gage obligatoire", info:"Pas de « Je bois », cadre doré", g:{texte:"Gage test obligatoire : fais 10 squats.", obligatoire:true}},
   {id:"classes", nom:"Roue des classes", info:"La roue tourne, puis un gage de la classe tombe", g:null},
   {id:"banque", nom:"Tiré de la banque", info:"Un vrai gage, selon le niveau choisi", g:null},
+  {id:"bq-son", nom:"Gage musical de la banque", info:"Un gage avec un son YouTube : Play sur la télé", g:null},
   {id:"bq-oblig", nom:"Obligatoire de la banque", info:"Un des gages obligatoires enregistrés", g:null}
 ];
 
@@ -44,6 +45,10 @@ function laboGage(t){
     var niv = SEQUENCE[S.partie].niveaux, dispo = BANQUE.filter(function(x){ return x.pour===pour && niv.indexOf(x.niveau)>=0; });
     if(!dispo.length){ laboMessage("La banque n'a pas de gage "+niv.map(function(n){ return NOM_NIV[n]; }).join(" ou ")+" pour "+pour+"."); return; }
     g = dispo[rnd(dispo.length)];
+  } else if(t.id==="bq-son"){
+    var so = BANQUE.filter(function(x){ return x.pour===pour && x.son; });
+    if(!so.length){ laboMessage("Aucun gage musical (avec un lien de son) enregistré pour "+pour+"."); return; }
+    g = so[rnd(so.length)];
   } else if(t.id==="bq-oblig"){
     var ob = BANQUE.filter(function(x){ return x.pour===pour && x.obligatoire; });
     if(!ob.length){ laboMessage("Aucun gage obligatoire enregistré pour "+pour+"."); return; }
@@ -54,7 +59,7 @@ function laboGage(t){
     g.labo = true; g.niveau = "medium";
   }
   S.perdant = s;
-  afficherGage({niveau:g.niveau, texte:g.texte, dmin:g.dmin, dmax:g.dmax, corps:g.corps, jeu:g.jeu, classe:g.classe, obligatoire:!!g.obligatoire, labo:!!g.labo});
+  afficherGage({niveau:g.niveau, texte:g.texte, dmin:g.dmin, dmax:g.dmax, corps:g.corps, jeu:g.jeu, classe:g.classe, son:g.son, obligatoire:!!g.obligatoire, labo:!!g.labo});
 }
 function laboAutre(id){
   reinitLabo();

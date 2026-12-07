@@ -82,7 +82,7 @@ function etat(){
   var ds = (S.ecran==="dessin" && U && U.id==="dessin") ? dsResume() : null;
   var bm = (S.ecran==="bombe" && U && U.id==="bombe") ? bmResume() : null;
   var cu = (S.ecran==="curling" && U && U.id==="curling") ? cuResume() : null;
-  return {attenteGage:S.ecran==="resultat" && !!S.attenteGage, blackjack:bjResume(), casino:csResume(), bombe:bm, curling:cu, dessin:ds, traque:tq, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null};
+  return {attenteGage:S.ecran==="resultat" && !!S.attenteGage, blackjack:bjResume(), casino:csResume(), bombe:bm, curling:cu, dessin:ds, traque:tq, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, gs:(S.ecran==="gage" && S.gs) ? {etat:S.gs.etat, err:S.gs.err||""} : null, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null};
 }
 function diffuser(){
   if(room && !estManette){ room.emit("etat", etat()).catch(function(){}); }
@@ -293,7 +293,7 @@ function rendreManette(e){
     var box = $("mGageBtns"); box.className = "m-gage "+e.perdant;
     var gt = e.gt, gc = e.gc, moi = e.perdant===COTE, qui = noms[e.perdant]||"L'autre";
     if(gt && gt.lance && !gt.fini){ mChrono.fin = Date.now() + (gt.reste||0); mChrono.pause = !!gt.pause; mChrono.reste = gt.reste||0; mChrono.total = (gt.duree||1)*1000; }
-    var cle = e.perdant+"|"+e.fait+"|"+e.manche+"|"+(e.oblig?1:0)+"|"+(gt ? [gt.duree, gt.tirage, gt.pause, gt.fini, gt.lance, gt.feu].join(",") : "")+"|"+(gc ? [gc.res, gc.tourne, gc.vu].join(",") : "");
+    var cle = e.perdant+"|"+e.fait+"|"+e.manche+"|"+(e.oblig?1:0)+"|"+(gt ? [gt.duree, gt.tirage, gt.pause, gt.fini, gt.lance, gt.feu].join(",") : "")+"|"+(gc ? [gc.res, gc.tourne, gc.vu].join(",") : "")+"|"+(e.gs ? e.gs.etat : "");
     if(box.getAttribute("data-k")!==cle){
       box.setAttribute("data-k",cle); box.innerHTML = "";
       var btn = function(txt, c, plein){ var b = el("button", (plein===false ? "" : "plein ")+"m-gros", txt); b.onclick = function(){ envoyer("choix", c==="pause" ? {c:"pause"} : {c:c, side:COTE}); }; box.appendChild(b); return b; };
@@ -304,6 +304,7 @@ function rendreManette(e){
       else if(e.fait===false){
         if(gt && !gt.duree) info(gt.dmin===gt.dmax ? "⏱ Ce gage dure "+fmtDuree(gt.dmin) : "⏱ Ce gage durera entre "+fmtDuree(gt.dmin)+" et "+fmtDuree(gt.dmax)+", tiré au hasard");
         if(gc && !gc.res) info("◎ La partie du corps sera tirée à la roue");
+        if(e.gs) info("🎵 Gage musical : il dure toute la chanson, jouée sur la télé.");
         if(gt && JEUX_GAGE[gt.jeu]) info(JEUX_GAGE[gt.jeu].icone+" "+JEUX_GAGE[gt.jeu].nom+" : "+JEUX_GAGE[gt.jeu].regle);
         if(e.oblig){ var ob = el("p","m-oblig","🔒 Gage exceptionnel · obligatoire"); box.appendChild(ob); info("Impossible de boire pour y échapper."); }
         if(moi){ btn(e.oblig ? "Je le fais (obligatoire)" : "Je le fais", "fais"); if(!e.oblig) btn("Je bois", "bois", false); }
@@ -313,6 +314,17 @@ function rendreManette(e){
       else if(gc && !gc.vu){
         if(moi && !gc.res && !gc.tourne){ info("Roue du corps "+(CORPS[gc.type] ? CORPS[gc.type].nom : "")); btn("Tourner la roue", "corps"); }
         else info(gc.res ? "Regarde la télé…" : gc.tourne ? "La roue tourne…" : qui+" doit tourner la roue.");
+      } else if(e.gs){
+        /* gage musical : le son sort de la télé, les deux téléphones servent de télécommande */
+        var sb = function(txt, c, plein){ var b = el("button", (plein===false ? "" : "plein ")+"m-gros", txt); b.onclick = function(){ envoyer("choix", {c:c}); }; box.appendChild(b); return b; };
+        var es = e.gs.etat;
+        if(es==="attente"){ info("🎵 Le son va se jouer sur la télé."); sb("▶  Play", "son-play"); }
+        else if(es==="charge") info("Chargement du son sur la télé…");
+        else if(es==="bloque"){ info("La télé a bloqué le son : appuie sur Play directement sur la télé."); sb("▶  Réessayer", "son-play"); }
+        else if(es==="joue"){ info("🎵 Ça joue sur la télé"); sb("❚❚  Pause", "son-pause"); sb("↺  Recommencer", "son-recommencer", false); }
+        else if(es==="pause"){ info("Son en pause"); sb("▶  Reprendre", "son-play"); sb("↺  Recommencer", "son-recommencer", false); }
+        else if(es==="fini"){ var mf = el("div","montre m-montre"); mf.style.color = "var(--"+(e.perdant==="b"?"bleu":"violet")+")"; box.appendChild(mf); majMontre(mf, "ARRÊTEZ !", 1, "stop", ""); if(moi) btn("Manche suivante", "fait"); }
+        else if(es==="erreur"){ info("⚠ "+(e.gs.err||"Le son ne peut pas être lu.")); if(moi) btn("C'est fait", "fait"); }
       } else if(gt && !gt.duree){
         if(moi && !gt.tirage){ info("Durée : "+fourchette(gt, " et ", "entre ")); btn("Tirer la durée", "duree"); }
         else info(gt.tirage ? "Tirage de la durée…" : qui+" doit tirer la durée.");

@@ -80,7 +80,7 @@ function tirerGage(classe){
   }
   if(dispo.length){
     var g = dispo[rnd(dispo.length)]; utilises[g.id] = 1;
-    return {niveau:g.niveau, texte:g.texte, dmin:g.dmin, dmax:g.dmax, corps:g.corps, jeu:g.jeu, classe:g.classe, obligatoire:!!g.obligatoire};
+    return {niveau:g.niveau, texte:g.texte, dmin:g.dmin, dmax:g.dmax, corps:g.corps, jeu:g.jeu, classe:g.classe, son:g.son, obligatoire:!!g.obligatoire};
   }
   var n = niv[rnd(niv.length)];
   if(!paquets[n] || !paquets[n].length) paquets[n] = melange(GAGES[n]);
@@ -98,7 +98,7 @@ function brancherDb(){
   if(unsubBanque) unsubBanque();
   unsubBanque = gagesCol().onSnapshot(function(snap){
     clearTimeout(t); banqueEtat = "ok";
-    BANQUE = snap.docs.map(function(d){ var x = d.data()||{}; return {id:d.id, texte:String(x.texte||""), pour:x.pour, niveau:x.niveau, cree:+x.cree||0, dmin:+x.dmin||0, dmax:+x.dmax||0, corps:CORPS[x.corps] ? x.corps : "", jeu:JEUX_GAGE[x.jeu] ? x.jeu : "", classe:CLASSE[x.classe] ? x.classe : "", obligatoire:!!x.obligatoire}; })
+    BANQUE = snap.docs.map(function(d){ var x = d.data()||{}; return {id:d.id, texte:String(x.texte||""), pour:x.pour, niveau:x.niveau, cree:+x.cree||0, dmin:+x.dmin||0, dmax:+x.dmax||0, corps:CORPS[x.corps] ? x.corps : "", jeu:JEUX_GAGE[x.jeu] ? x.jeu : "", classe:CLASSE[x.classe] ? x.classe : "", son:sonId(x.son), obligatoire:!!x.obligatoire}; })
       .filter(function(g){ return g.texte && (g.pour==="lui"||g.pour==="elle") && NOM_NIV[g.niveau]; });
     rendreBanque();
   }, function(){ clearTimeout(t); banqueEtat = "erreur"; rendreBanque(); });
@@ -202,7 +202,7 @@ function rendreBanque(){
   else if(banqueEtat==="erreur") vide = "Impossible de lire la banque. Recharge la page.";
   $("bqVide").textContent = vide;
 }
-var ouverts = {}, dernierFiltre = null, editDmin = 0, editDmax = 0, editCorps = "", editJeu = "", editClasse = "", editOblig = false;
+var ouverts = {}, dernierFiltre = null, editDmin = 0, editDmax = 0, editCorps = "", editJeu = "", editClasse = "", editSon = "", editOblig = false;
 /* Codes de la banque : chacun ne voit que les gages dont il a le code */
 var CODES = {lui:"0000", elle:"0000"}, deverrouille = {lui:false, elle:false}, codeSaisi = {}, codeErreur = {};
 function ligneGage(g){
@@ -219,6 +219,7 @@ function ligneGage(g){
       ed.appendChild(el("span","sub","Classe :")); ed.appendChild(sCl);
       var sJe = el("select"); remplirSelectJeu(sJe, editJeu); sJe.onchange = function(){ editJeu = sJe.value; };
       ed.appendChild(el("span","sub","Mini-jeu :")); ed.appendChild(sJe);
+      var cs = champSon(editSon); ed.appendChild(cs.bloc); cs.input.oninput = function(){ editSon = cs.input.value; };
       var lo = el("label","bq-oblig"), co = document.createElement("input"); co.type = "checkbox"; co.checked = editOblig;
       co.disabled = !editOblig && nbObligatoires(g.pour)>=MAX_OBLIG; co.onchange = function(){ editOblig = co.checked; };
       lo.appendChild(co); lo.appendChild(el("span",null," 🔒 Obligatoire")); ed.appendChild(lo);
@@ -226,7 +227,7 @@ function ligneGage(g){
       sv.onclick = function(){
         var t = editTexte.trim().slice(0,300); if(!t) return;
         var d = lireDurees(sMin, sMax);
-        gagesCol().doc(g.id).update({texte:t, dmin:d.dmin||null, dmax:d.dmax||null, corps:CORPS[sCo.value] ? sCo.value : null, jeu:JEUX_GAGE[sJe.value] ? sJe.value : null, classe:CLASSE[sCl.value] ? sCl.value : null, obligatoire:co.checked ? true : null}).catch(function(){ $("bqMsg").textContent = "La modification n'a pas été enregistrée, réessaie."; });
+        gagesCol().doc(g.id).update({texte:t, dmin:d.dmin||null, dmax:d.dmax||null, corps:CORPS[sCo.value] ? sCo.value : null, jeu:JEUX_GAGE[sJe.value] ? sJe.value : null, classe:CLASSE[sCl.value] ? sCl.value : null, son:cs.lire()||null, obligatoire:co.checked ? true : null}).catch(function(){ $("bqMsg").textContent = "La modification n'a pas été enregistrée, réessaie."; });
         editId = null; rendreBanque();
       };
       an.onclick = function(){ editId = null; rendreBanque(); };
@@ -237,10 +238,11 @@ function ligneGage(g){
       if(g.dmin) pt.appendChild(el("span","bq-chrono","⏱ "+(g.dmin===g.dmax ? fmtDuree(g.dmin) : fmtDuree(g.dmin)+" – "+fmtDuree(g.dmax))));
       if(g.corps) pt.appendChild(el("span","bq-chrono corps","◎ roue "+CORPS[g.corps].nom));
       if(g.jeu) pt.appendChild(el("span","bq-chrono jeu",JEUX_GAGE[g.jeu].icone+" "+JEUX_GAGE[g.jeu].nom));
+      if(g.son) pt.appendChild(el("span","bq-chrono son","🎵 son"));
       if(g.obligatoire){ li.classList.add("oblig"); pt.insertBefore(el("span","bq-badge-oblig","🔒 OBLIGATOIRE"), pt.firstChild); }
       li.appendChild(pt);
       var md = el("button","mini","Modifier");
-      md.onclick = function(){ editId = g.id; editTexte = g.texte; editDmin = g.dmin||0; editDmax = g.dmax||0; editCorps = g.corps||""; editJeu = g.jeu||""; editClasse = g.classe||""; editOblig = !!g.obligatoire; rendreBanque(); };
+      md.onclick = function(){ editId = g.id; editTexte = g.texte; editDmin = g.dmin||0; editDmax = g.dmax||0; editCorps = g.corps||""; editJeu = g.jeu||""; editClasse = g.classe||""; editSon = g.son||""; editOblig = !!g.obligatoire; rendreBanque(); };
       var sp = el("button","mini danger", supId===g.id ? "Confirmer" : "Supprimer");
       sp.onclick = function(){
         if(supId===g.id){ supId = null; gagesCol().doc(g.id).delete().catch(function(){ $("bqMsg").textContent = "La suppression a échoué, réessaie."; }); return; }
@@ -298,6 +300,7 @@ function remplirSelectJeu(sel, val){
 }
 remplirSelectJeu($("bqJeu"), "");
 remplirSelectClasse($("bqClasse"), "");
+var bqSon = champSon(""); $("bqSonZone").appendChild(bqSon.bloc);
 /* Gages obligatoires : pas de « Je bois », 3 maximum par personne */
 var MAX_OBLIG = 3;
 function nbObligatoires(pour){ return BANQUE.filter(function(g){ return g.pour===pour && g.obligatoire; }).length; }
@@ -314,13 +317,14 @@ function ajouterGages(){
     if(CORPS[$("bqCorps").value]) doc.corps = $("bqCorps").value;
     if(JEUX_GAGE[$("bqJeu").value]) doc.jeu = $("bqJeu").value;
     if(CLASSE[$("bqClasse").value]) doc.classe = $("bqClasse").value;
+    if(bqSon.lire()) doc.son = bqSon.lire();
     if(oblig) doc.obligatoire = true;
     return gagesCol().add(doc);
   })).then(function(){
     $("bqMsg").textContent = lignes.length===1 ? "Gage ajouté." : lignes.length+" gages ajoutés.";
   }).catch(function(){ $("bqMsg").textContent = "Certains gages n'ont pas été enregistrés, vérifie la liste."; });
   $("bqTexte").value = "";
-  remplirSelectDuree($("bqDmin"), 0); remplirSelectDuree($("bqDmax"), 0); remplirSelectCorps($("bqCorps"), ""); remplirSelectJeu($("bqJeu"), ""); $("bqOblig").checked = false;
+  remplirSelectDuree($("bqDmin"), 0); remplirSelectDuree($("bqDmax"), 0); remplirSelectCorps($("bqCorps"), ""); remplirSelectJeu($("bqJeu"), ""); $("bqOblig").checked = false; bqSon.vider();
 }
 /* Ajout direct sous une classe : le gage prend la classe, le niveau et le joueur de l'endroit où on clique */
 var ajoutIci = null, ajoutBrouillon = "", ajoutFocus = false;

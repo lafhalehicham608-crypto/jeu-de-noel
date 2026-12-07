@@ -14,9 +14,9 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=85">
-<link rel="stylesheet" href="visuel-2.css?v=85">
-<link rel="stylesheet" href="visuel-3.css?v=85">
+<link rel="stylesheet" href="style.css?v=86">
+<link rel="stylesheet" href="visuel-2.css?v=86">
+<link rel="stylesheet" href="visuel-3.css?v=86">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}</script>
 </head>
 <body>
@@ -334,6 +334,7 @@
     <p class="qui" id="gQui"></p>
     <p class="texte" id="gTexte"></p>
     <p class="sub" id="gDuree"></p>
+    <div class="g-son" id="gSon" hidden></div>
     <div class="rc" id="gCorps" hidden></div>
     <div class="feu" id="gFeu" hidden><span class="feu-lampe"></span><span class="feu-txt" id="gFeuTxt"></span></div>
     <div class="montre" id="gMontre" hidden></div>
@@ -379,6 +380,7 @@
         <div class="bq-duree"><span class="sub">Minuteur (facultatif) : entre</span><select id="bqDmin" aria-label="Durée minimale"></select><span class="sub">et</span><select id="bqDmax" aria-label="Durée maximale"></select></div>
         <div class="bq-duree"><span class="sub">Roue du corps (facultatif) :</span><select id="bqCorps" aria-label="Roue du corps"></select></div>
         <div class="bq-duree"><span class="sub">Classe :</span><select id="bqClasse" aria-label="Classe du gage"></select></div>
+        <div class="bq-duree" id="bqSonZone"></div>
         <div class="bq-duree"><span class="sub">Mini-jeu (facultatif) :</span><select id="bqJeu" aria-label="Mini-jeu du gage"></select></div>
         <label class="bq-oblig"><input type="checkbox" id="bqOblig"> <span>🔒 Gage obligatoire</span> <small id="bqObligN"></small></label>
         <p class="bq-astuce">Avec un minuteur, écris X à l'endroit du temps. Avec la roue du corps, écris Z à l'endroit de la partie du corps. Exemple : « Embrasse-moi sur Z pendant X ».</p>
@@ -629,30 +631,31 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=85"></script>
-<script src="js/classes.js?v=85"></script>
-<script src="js/base.js?v=85"></script>
-<script src="js/tv.js?v=85"></script>
-<script src="js/nouveautes.js?v=85"></script>
-<script src="js/jeux/quiz.js?v=85"></script>
-<script src="js/jeux/casino.js?v=85"></script>
-<script src="js/jeux/blackjack.js?v=85"></script>
-<script src="js/personnages.js?v=85"></script>
-<script src="js/jeux/qui-est-ce.js?v=85"></script>
-<script src="js/jeux/mages.js?v=85"></script>
-<script src="js/jeux/traque.js?v=85"></script>
-<script src="js/jeux/classiques.js?v=85"></script>
-<script src="js/jeux/bolides.js?v=85"></script>
-<script src="js/jeux/grandprix.js?v=85"></script>
-<script src="js/jeux/rallye.js?v=85"></script>
-<script src="js/jeux/sumo.js?v=85"></script>
-<script src="js/jeux/dessin.js?v=85"></script>
-<script src="js/jeux/bombe.js?v=85"></script>
-<script src="js/jeux/curling.js?v=85"></script>
-<script src="js/gage.js?v=85"></script>
-<script src="js/labo.js?v=85"></script>
-<script src="js/cpu.js?v=85"></script>
-<script src="js/manette.js?v=85"></script>
-<script src="js/demarrage.js?v=85"></script>
+<script src="config.js?v=86"></script>
+<script src="js/classes.js?v=86"></script>
+<script src="js/son.js?v=86"></script>
+<script src="js/base.js?v=86"></script>
+<script src="js/tv.js?v=86"></script>
+<script src="js/nouveautes.js?v=86"></script>
+<script src="js/jeux/quiz.js?v=86"></script>
+<script src="js/jeux/casino.js?v=86"></script>
+<script src="js/jeux/blackjack.js?v=86"></script>
+<script src="js/personnages.js?v=86"></script>
+<script src="js/jeux/qui-est-ce.js?v=86"></script>
+<script src="js/jeux/mages.js?v=86"></script>
+<script src="js/jeux/traque.js?v=86"></script>
+<script src="js/jeux/classiques.js?v=86"></script>
+<script src="js/jeux/bolides.js?v=86"></script>
+<script src="js/jeux/grandprix.js?v=86"></script>
+<script src="js/jeux/rallye.js?v=86"></script>
+<script src="js/jeux/sumo.js?v=86"></script>
+<script src="js/jeux/dessin.js?v=86"></script>
+<script src="js/jeux/bombe.js?v=86"></script>
+<script src="js/jeux/curling.js?v=86"></script>
+<script src="js/gage.js?v=86"></script>
+<script src="js/labo.js?v=86"></script>
+<script src="js/cpu.js?v=86"></script>
+<script src="js/manette.js?v=86"></script>
+<script src="js/demarrage.js?v=86"></script>
 </body>
 </html>

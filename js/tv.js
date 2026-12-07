@@ -4,6 +4,7 @@
 var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","traque","curling","libre","resultat","classe","gage","fin","banque","persos","labo"];
 function montrer(id){
   gen++;
+  if(id!=="gage" && typeof sonDetruire==="function" && S.gs){ sonDetruire(); S.gs = null; }
   S.ecran = id;
   document.body.setAttribute("data-ecran", id);
   document.body.classList.toggle("ecran-canvas", ["course","duel","gp","rallye","sumo","mages","traque","bombe","blackjack","curling"].indexOf(id)>=0);

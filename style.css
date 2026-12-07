@@ -1166,3 +1166,17 @@ html[data-visuel] #resultat button.cdo::after,html[data-visuel] #resultat button
 .cu-balai .cu-aide{opacity:.9;font-size:24px;letter-spacing:.04em}
 .cu-balai .cu-titre{color:#e9f4fb}
 @keyframes cuBalai{to{box-shadow:inset 0 0 60px rgba(233,244,251,.35)}}
+/* Gage musical : le lecteur YouTube en grand sur la télé */
+.g-son{width:min(62vw,108vh);max-width:100%;flex:none}
+.g-son-cadre{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--c,#e7c27d) 60%,transparent),0 24px 60px rgba(0,0,0,.6),0 0 70px color-mix(in srgb,var(--c,#e7c27d) 25%,transparent)}
+.g-son-cadre iframe,.g-son-cadre > div{position:absolute;inset:0;width:100%;height:100%;border:0}
+#gage.b .g-son-cadre{--c:var(--bleu)} #gage.v .g-son-cadre{--c:var(--violet)}
+#gage.son-joue .g-son-cadre{animation:sonPulse 1.6s ease-in-out infinite alternate}
+@keyframes sonPulse{to{box-shadow:0 0 0 3px color-mix(in srgb,var(--c,#e7c27d) 80%,transparent),0 24px 60px rgba(0,0,0,.6),0 0 110px color-mix(in srgb,var(--c,#e7c27d) 45%,transparent)}}
+/* pendant la chanson, le texte du gage se fait plus discret pour laisser la place aux paroles */
+#gage.mode-son:has(#gSon:not([hidden])) .texte{font-size:clamp(18px,2.2vw,34px)!important;max-width:60ch!important}
+.bq-son{display:flex;align-items:center;gap:.6em;flex-wrap:wrap;width:100%}
+.bq-son input{flex:1 1 260px;min-width:0;font:inherit;font-size:15px;color:var(--fg);background:rgba(0,0,0,.3);border:1px solid var(--line,rgba(255,255,255,.2));border-radius:10px;padding:.45em .7em}
+.bq-son-etat{font-size:13px;color:var(--mute)} .bq-son-etat.ok{color:#3ddc84} .bq-son-etat.ko{color:#ff6b6b}
+.bq-chrono.son{background:rgba(255,92,154,.14)}
