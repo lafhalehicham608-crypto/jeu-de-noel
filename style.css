@@ -1180,3 +1180,43 @@ html[data-visuel] #resultat button.cdo::after,html[data-visuel] #resultat button
 .bq-son input{flex:1 1 260px;min-width:0;font:inherit;font-size:15px;color:var(--fg);background:rgba(0,0,0,.3);border:1px solid var(--line,rgba(255,255,255,.2));border-radius:10px;padding:.45em .7em}
 .bq-son-etat{font-size:13px;color:var(--mute)} .bq-son-etat.ok{color:#3ddc84} .bq-son-etat.ko{color:#ff6b6b}
 .bq-chrono.son{background:rgba(255,92,154,.14)}
+/* Labo v2 : en-tête, onglets, pages */
+#labo{padding-top:clamp(52px,7vh,80px)}
+.lb-tete{display:flex;flex-direction:column;align-items:center;gap:4px;width:min(1200px,100%)}
+.lb-barre{display:flex;align-items:center;gap:10px;width:min(1200px,100%)}
+.lb-barre .lb-retour{flex:none}
+.lb-aide{margin:0;color:var(--mute);font-size:clamp(13px,1.2vw,18px);text-align:center}
+.lb-onglets{flex:1;min-width:0;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:6px;border-radius:18px;background:var(--bg2);border:1px solid var(--line)}
+button.lb-onglet{flex:1 1 180px;border:0;border-radius:12px;padding:.8em 1em;font-size:clamp(14px,1.3vw,19px);font-weight:700;color:var(--mute);background:transparent;box-shadow:none}
+button.lb-onglet[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+button.lb-onglet:hover,button.lb-onglet:focus-visible{transform:none;box-shadow:0 0 0 2px var(--fg)}
+.lb-page{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2vh,20px);width:min(1200px,100%)}
+.lb-page[hidden]{display:none!important}
+.lb-reglages{padding:14px 18px;border-radius:18px;border:1px dashed var(--line);width:100%;box-sizing:border-box}
+.lb-reg[hidden]{display:none!important}
+button.lb-tuile{flex-direction:row;align-items:center;gap:12px}
+#labo .lb-grille{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.lb-ico{flex:none;width:2.2em;height:2.2em;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:clamp(17px,1.6vw,24px);background:rgba(255,255,255,.06)}
+.lb-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+/* liste de tous les gages */
+.lb-filtres{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.lb-classes{border-radius:18px;max-width:100%}
+.lb-cherche{width:min(560px,100%);box-sizing:border-box;font:inherit;font-size:16px;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:.6em 1.1em}
+.lb-liste{width:100%}
+.lb-lignes{display:flex;flex-direction:column;gap:8px;width:100%}
+.lb-compte{margin:0 0 4px;color:var(--mute);font-size:clamp(12px,1.05vw,15px);text-align:center}
+.lb-vide{color:var(--mute);text-align:center;margin:1em 0}
+button.lb-ligne{display:grid;grid-template-columns:1fr auto;grid-template-areas:"tags go" "txt go";gap:6px 16px;align-items:center;text-align:left;width:100%;
+  padding:.8em 1em;border-radius:14px;border:1px solid var(--line);border-left:4px solid var(--c,var(--line));background:var(--bg2);box-shadow:none}
+button.lb-ligne.b{--c:var(--bleu)} button.lb-ligne.v{--c:var(--violet)}
+button.lb-ligne.or{border-color:#c99a45}
+button.lb-ligne:hover,button.lb-ligne:focus-visible{transform:none;border-color:var(--fg);box-shadow:0 0 0 2px var(--fg)}
+.lb-tags{grid-area:tags;display:flex;flex-wrap:wrap;gap:5px}
+.lb-tag{font-size:clamp(10px,.85vw,13px);font-weight:700;padding:.15em .65em;border-radius:999px;background:rgba(255,255,255,.08);color:var(--fg);letter-spacing:.02em}
+.lb-tag.non{opacity:.55;font-style:italic} .lb-tag.or{color:#f2c86b;background:rgba(242,200,107,.12)}
+.lb-tag.niv.medium{color:var(--n-medium,#7fd3a0)} .lb-tag.niv.hard{color:var(--n-hard,#ff9f43)} .lb-tag.niv.impossible{color:var(--n-impossible,#ff4d6d)}
+.lb-ligne-txt{grid-area:txt;font-size:clamp(14px,1.2vw,18px);line-height:1.35;color:var(--fg);font-weight:400}
+.lb-ligne-go{grid-area:go;font-weight:800;font-size:clamp(12px,1vw,15px);color:var(--c);white-space:nowrap}
+.lb-verrou{display:flex;flex-direction:column;align-items:center;gap:8px}
+.lb-verrou-row{display:flex;gap:8px}
+.lb-verrou input{font:inherit;font-size:18px;letter-spacing:.3em;text-align:center;width:8em;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.5em}
