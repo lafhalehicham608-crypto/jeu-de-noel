@@ -126,7 +126,7 @@ js/jeux/sumo.js       Sumo sur la glace
 js/jeux/dessin.js     Dessine-moi (et sa liste de mots)
 js/jeux/bombe.js      La Bombe
 js/jeux/curling.js    Curling de Noël
-js/jeux/paroles.js    Connaissez-vous les paroles ? + éditeur Banque › Paroles (chansons rangées en privé : medias/paroles, jamais de paroles dans le code)
+js/jeux/paroles.js    Connaissez-vous les paroles ? + éditeur Banque › Paroles (titre + lien YouTube ; paroles synchronisées cherchées sur lrclib.net et rangées en privé : medias/paroles ; coupure tirée au hasard ; jamais de paroles dans le code)
 sorciere-*.webp       ancienne sorcière illustrée (secours du Duel de mages si les images 3D ne chargent pas)
 img/                  images 3D rendues dans Blender : fond-salon (décor du Visuel 2), voiture-b / voiture-v (Duel de bolides), bombe (La Bombe),
                       mg-ciel / mg-ile / mage-lui-* / mage-elle-* (Duel de mages),
@@ -149,7 +149,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=89` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=90` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

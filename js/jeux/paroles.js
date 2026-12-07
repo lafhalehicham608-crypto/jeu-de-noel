@@ -16,12 +16,53 @@ function brancherParoles(){
   unsubParoles = medias().doc("paroles").onSnapshot(function(d){
     var x = d.exists ? d.data()||{} : {};
     PAROLES = (Array.isArray(x.chansons) ? x.chansons : []).map(function(c){
-      return {id:String(c.id||""), artiste:String(c.artiste||""), titre:String(c.titre||""), son:sonId(c.son), debut:+c.debut||0, arret:+c.arret||0, reponse:String(c.reponse||"")};
+      return {id:String(c.id||""), artiste:String(c.artiste||""), titre:String(c.titre||""), son:sonId(c.son), debut:+c.debut||0, arret:+c.arret||0, reponse:String(c.reponse||""),
+              lrc:String(c.lrc||""), lignes:lireLrc(c.lrc), decalage:+c.decalage||0, duree:+c.duree||0, lrcDuree:+c.lrcDuree||0};
     }).filter(function(c){ return c.id; });
     parolesEtat = "ok"; if(S.ecran==="chansons") rendreChansons();
   }, function(){ parolesEtat = "erreur"; if(S.ecran==="chansons") rendreChansons(); });
 }
-function chansonOk(c){ return !!(c.son && c.reponse.trim() && c.arret > c.debut); }
+/* une chanson est jouable avec ses paroles synchronisées (trouvées toutes seules), ou réglée à la main (ancienne façon) */
+function chansonOk(c){ return !!(c.son && (paCandidats(c).length || (c.reponse.trim() && c.arret > c.debut))); }
+/* paroles synchronisées (format LRC « [01:02.34] texte ») → [[secondes, texte]] */
+function lireLrc(lrc){
+  var out = [];
+  String(lrc||"").split(/\r?\n/).forEach(function(l){
+    var m = l.match(/^\[(\d+):(\d+(?:\.\d+)?)\]\s*(.*)$/); if(!m) return;
+    out.push([(+m[1])*60 + (+m[2]), m[3].trim()]);
+  });
+  return out;
+}
+/* texte d'une ligne sans les « (ah, ah) » d'ambiance */
+function ligneNette(t){ return String(t||"").replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim(); }
+/* les lignes où l'on peut couper : ni trop courtes ni trop longues, pas au tout début */
+function paCandidats(c){
+  var L = c.lignes || [], out = [];
+  for(var i=2;i<L.length-1;i++){
+    var n = motsParoles(ligneNette(L[i][1])).length;
+    if(L[i][0] >= 14 && n >= 3 && n <= 16 && L[i+1][0] - L[i][0] >= 1.2) out.push(i);
+  }
+  return out;
+}
+/* une coupure tirée au hasard (les lignes déjà jouées passent en dernier) */
+function paCoupe(c){
+  var cand = paCandidats(c);
+  if(!cand.length) return {id:c.id, artiste:c.artiste, titre:c.titre, son:c.son, debut:c.debut, arret:c.arret, reponse:c.reponse, suite:PA_SUITE};
+  var vus = []; try{ vus = JSON.parse(localStorage.getItem("jdn-paroles-lignes") || "[]"); }catch(e){}
+  var neuves = cand.filter(function(i){ return vus.indexOf(c.id+":"+i)<0; });
+  if(!neuves.length){ vus = vus.filter(function(k){ return k.indexOf(c.id+":")!==0; }); neuves = cand; }
+  var i = neuves[rnd(neuves.length)], L = c.lignes, d = c.decalage||0;
+  vus.push(c.id+":"+i); try{ localStorage.setItem("jdn-paroles-lignes", JSON.stringify(vus.slice(-400))); }catch(e){}
+  /* une ligne très courte : on demande aussi la suivante */
+  var fin = i, rep = ligneNette(L[i][1]);
+  if(motsParoles(rep).length < 5 && i+2 < L.length && ligneNette(L[i+1][1])){ fin = i+1; rep += " "+ligneNette(L[i+1][1]); }
+  var arret = Math.max(0.5, L[i][0] + d - 0.2);
+  /* on démarre au début d'une ligne, une vingtaine de secondes avant la coupure */
+  var debut = 0;
+  for(var k=i-1;k>=0;k--){ if(L[k][0] + d <= arret - 18){ debut = Math.max(0, L[k][0] + d - 0.6); break; } }
+  var apres = (L[fin+1] ? L[fin+1][0] : L[fin][0]+5) - L[i][0];
+  return {id:c.id, artiste:c.artiste, titre:c.titre, son:c.son, debut:debut, arret:arret, reponse:rep, suite:Math.max(4, Math.min(12, apres + 1.2))};
+}
 function chansonsJouables(){ return PAROLES.filter(chansonOk); }
 /* un jeu peut-il sortir au tirage ? (les paroles demandent au moins une chanson complète) */
 function jeuDispo(id){ return id!=="paroles" || chansonsJouables().length>0; }
@@ -135,7 +176,7 @@ function paroles(){
   /* les chansons pas encore jouées d'abord */
   var vues = []; try{ vues = JSON.parse(localStorage.getItem("jdn-paroles-vues") || "[]"); }catch(e){}
   var neuves = melange(dispo.filter(function(c){ return vues.indexOf(c.id)<0; })), vieilles = melange(dispo.filter(function(c){ return vues.indexOf(c.id)>=0; }));
-  S.jeu.liste = neuves.concat(vieilles).slice(0, PA_MANCHES);
+  S.jeu.liste = neuves.concat(vieilles).slice(0, PA_MANCHES).map(paCoupe);
   if(!neuves.length) vues = [];
   S.jeu.liste.forEach(function(c){ if(vues.indexOf(c.id)<0) vues.push(c.id); });
   try{ localStorage.setItem("jdn-paroles-vues", JSON.stringify(vues.slice(-200))); }catch(e){}
@@ -183,8 +224,9 @@ function paRevele(){
   if(pb!==pv) bip(1320, 0.2, 0.07); else bip(700, 0.2, 0.06);
   rendreParoles(); diffuser();
   /* la chanson reprend là où elle s'était arrêtée, pour entendre la bonne réponse */
-  paLire(J.c, J.c.arret, J.c.arret + PA_SUITE, function(){});
-  plus_tard(function(){ if(J.n < J.liste.length) paChanson(); else paFin(); }, (PA_SUITE+1.5)*1000);
+  var suite = J.c.suite || PA_SUITE;
+  paLire(J.c, J.c.arret, J.c.arret + suite, function(){});
+  plus_tard(function(){ if(J.n < J.liste.length) paChanson(); else paFin(); }, (Math.max(suite, 7)+1.5)*1000);
 }
 function paFin(){
   var J = S.jeu; if(!J || J.id!=="paroles") return;
@@ -242,18 +284,41 @@ function rendreParoles(){
   $("paBarreBox").hidden = J.phase!=="saisie";
 }
 
-/* ---------- Banque › Paroles : ajouter les chansons (télé, ordinateur ou téléphone) ---------- */
-var chSon = null, chEdit = null, chSup = null, chLecteur = null, chSuivi = null;
-function ouvrirChansons(){ montrer("chansons"); chEdit = null; chViderForm(); rendreChansons(); }
-function chViderForm(){
-  $("chArtiste").value = "Aya Nakamura"; $("chTitre").value = ""; $("chDebut").value = ""; $("chArret").value = ""; $("chParoles").value = "";
-  if(chSon) chSon.vider();
-  $("chAjouter").textContent = "Ajouter la chanson"; $("chAnnuler").hidden = true; chFermerLecteur();
-}
+/* ---------- Banque › Paroles : on donne le titre et le lien, le site trouve les paroles tout seul ----------
+   Les paroles synchronisées viennent de LRCLIB (base ouverte) et sont rangées en privé avec la banque.
+   Elles ne sont jamais affichées ici : pas de spoil, la coupure est tirée au hasard pendant la partie. */
+var chSon = null, chSup = null, chOcc = false;
+function ouvrirChansons(){ montrer("chansons"); chViderForm(); $("chMsg").textContent = ""; rendreChansons(); }
+function chViderForm(){ $("chArtiste").value = $("chArtiste").value || "Aya Nakamura"; $("chTitre").value = ""; if(chSon) chSon.vider(); chRemplirTitres(); }
 function chRemplirTitres(){
   var dl = $("chTitres"), a = $("chArtiste").value.trim(); dl.innerHTML = "";
   (PA_TITRES[a] || []).forEach(function(t){ var o = document.createElement("option"); o.value = t; dl.appendChild(o); });
 }
+/* durée d'une vidéo YouTube (secondes), avec un lecteur invisible */
+function dureeVideo(id, cb){
+  var hote = el("div"); hote.style.cssText = "position:fixed;left:-9999px;top:0;width:200px;height:120px;opacity:0;pointer-events:none";
+  var cible = el("div"); hote.appendChild(cible); document.body.appendChild(hote);
+  var fini = false, p = null;
+  function rendre(d, err){ if(fini) return; fini = true; try{ if(p) p.destroy(); }catch(e){} if(hote.parentNode) hote.parentNode.removeChild(hote); cb(d, err); }
+  sonChargerApi(function(err){
+    if(err){ rendre(0, SON_ERREURS[err]); return; }
+    p = new YT.Player(cible, {videoId:id, width:200, height:120, playerVars:{autoplay:0, controls:0},
+      events:{ onReady:function(ev){ var t0 = Date.now(); (function lire(){ var d = 0; try{ d = ev.target.getDuration(); }catch(e){} if(d || Date.now()-t0 > 4000) rendre(d||0); else setTimeout(lire, 200); })(); },
+               onError:function(ev){ rendre(0, SON_ERREURS[ev.data] || "Cette vidéo ne peut pas être lue ("+ev.data+")."); } }});
+  });
+  setTimeout(function(){ rendre(0); }, 12000);
+}
+/* cherche les paroles synchronisées, en gardant la version dont la durée colle le mieux à la vidéo */
+function chercherParoles(artiste, titre, duree){
+  var u = "https://lrclib.net/api/search?track_name="+encodeURIComponent(titre)+(artiste ? "&artist_name="+encodeURIComponent(artiste) : "");
+  return fetch(u).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(liste){
+    liste = (liste || []).filter(function(x){ return x && x.syncedLyrics && lireLrc(x.syncedLyrics).length >= 8; });
+    if(!liste.length) return null;
+    liste.sort(function(a, b){ return duree ? Math.abs(a.duration-duree) - Math.abs(b.duration-duree) : 0; });
+    return liste[0];
+  });
+}
+function chEcart(c){ return c.duree && c.lrcDuree ? Math.round(c.duree - c.lrcDuree) : 0; }
 function rendreChansons(){
   if(!chSon){ chSon = champSon(""); $("chSonZone").appendChild(chSon.bloc); chSon.input.placeholder = "Lien YouTube de la chanson"; }
   var L = $("chListe"); L.innerHTML = "";
@@ -264,79 +329,66 @@ function rendreChansons(){
   Object.keys(parArtiste).sort().forEach(function(a){
     L.appendChild(el("h3", "ch-artiste", a));
     parArtiste[a].forEach(function(c){
-      var li = el("div","ch-item"+(chansonOk(c) ? "" : " incomplet"));
+      var jouable = chansonOk(c), ec = chEcart(c);
+      var li = el("div","ch-item"+(jouable ? "" : " incomplet"));
       var tx = el("div","ch-txt");
       tx.appendChild(el("b", null, c.titre || "Sans titre"));
-      tx.appendChild(el("span","sub", (c.son ? "🎵 " : "⚠ pas de son · ")+ecrireTemps(c.debut)+" → coupure à "+ecrireTemps(c.arret)+" · "+motsParoles(c.reponse).length+" mots à trouver"+(chansonOk(c) ? "" : " · incomplète")));
+      var info = !c.son ? "⚠ pas de lien YouTube" : c.lignes.length ? "🎵 paroles trouvées · "+paCandidats(c).length+" coupures possibles" : jouable ? "🎵 réglée à la main" : "⚠ paroles introuvables";
+      if(c.lignes.length && Math.abs(ec) > 3) info += " · ⚠ la vidéo dure "+Math.abs(ec)+" s de "+(ec>0 ? "plus" : "moins")+" que la chanson : prends plutôt la version « Audio » officielle";
+      tx.appendChild(el("span","sub", info));
       li.appendChild(tx);
       var row = el("div","row");
-      var bm = el("button","mini","Modifier"); bm.onclick = function(){ chModifier(c); }; row.appendChild(bm);
+      if(c.son && !c.lignes.length){ var br = el("button","mini","Rechercher"); br.onclick = function(){ chAjouter(c); }; row.appendChild(br); }
       var bs = el("button","mini"+(chSup===c.id ? " danger" : ""), chSup===c.id ? "Confirmer ?" : "Supprimer");
       bs.onclick = function(){
-        if(chSup===c.id){ chSup = null; sauverChansons(PAROLES.filter(function(x){ return x.id!==c.id; })).catch(function(){ $("chMsg").textContent = "La suppression a échoué."; }); return; }
+        if(chSup===c.id){ chSup = null; sauverChansons(PAROLES.filter(function(x){ return x.id!==c.id; }).map(chPropre)).catch(function(){ $("chMsg").textContent = "La suppression a échoué."; }); return; }
         chSup = c.id; rendreChansons(); setTimeout(function(){ if(chSup===c.id){ chSup = null; rendreChansons(); } }, 3000);
       };
       row.appendChild(bs); li.appendChild(row); L.appendChild(li);
     });
   });
   if(!PAROLES.length && parolesEtat==="ok") L.appendChild(el("p","sub","Pas encore de chanson. Ajoute la première ci-dessus."));
+  $("chAjouter").disabled = chOcc;
 }
-function chModifier(c){
-  chEdit = c.id;
-  $("chArtiste").value = c.artiste; $("chTitre").value = c.titre; $("chDebut").value = c.debut ? ecrireTemps(c.debut) : ""; $("chArret").value = c.arret ? ecrireTemps(c.arret) : "";
-  $("chParoles").value = c.reponse; chSon.vider(); chSon.input.value = c.son ? "https://youtu.be/"+c.son : ""; chRemplirTitres();
-  $("chAjouter").textContent = "Enregistrer"; $("chAnnuler").hidden = false; $("chMsg").textContent = "";
-  try{ $("chArtiste").scrollIntoView({behavior:"smooth", block:"center"}); }catch(e){}
-}
-$("chAjouter").onclick = function(){
+/* ce qu'on range dans Firestore (sans les champs calculés) */
+function chPropre(c){ return {id:c.id, artiste:c.artiste, titre:c.titre, son:c.son, lrc:c.lrc||"", duree:c.duree||0, lrcDuree:c.lrcDuree||0, decalage:c.decalage||0, debut:c.debut||0, arret:c.arret||0, reponse:c.reponse||""}; }
+/* ajoute (ou complète) une chanson : durée de la vidéo, puis recherche des paroles */
+function chAjouter(base){
   if(!CLE || !db){ $("chMsg").textContent = "Ouvre d'abord la banque avec le code d'accès."; return; }
-  var c = {id:chEdit || "c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), artiste:$("chArtiste").value.trim().slice(0,60), titre:$("chTitre").value.trim().slice(0,80),
-           son:chSon.lire(), debut:lireTemps($("chDebut").value), arret:lireTemps($("chArret").value), reponse:$("chParoles").value.trim().replace(/\s+/g," ").slice(0,400)};
+  if(chOcc) return;
+  var c = base ? chPropre(base) : {id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), artiste:$("chArtiste").value.trim().slice(0,60), titre:$("chTitre").value.trim().slice(0,80), son:chSon.lire()};
   if(!c.titre){ $("chMsg").textContent = "Il manque le titre."; return; }
-  if(isNaN(c.debut) || isNaN(c.arret)){ $("chMsg").textContent = "Temps non compris : écris par exemple 1:05."; return; }
-  if(c.arret && c.arret<=c.debut){ $("chMsg").textContent = "La coupure doit venir après le début."; return; }
-  var liste = PAROLES.filter(function(x){ return x.id!==c.id; }), i = PAROLES.findIndex(function(x){ return x.id===c.id; });
-  if(i>=0) liste.splice(i, 0, c); else liste.push(c);
-  sauverChansons(liste).then(function(){ $("chMsg").textContent = chansonOk(c) ? "✓ Chanson prête à jouer" : "✓ Enregistrée, mais incomplète (son, coupure ou paroles)"; }).catch(function(){ $("chMsg").textContent = "L'enregistrement a échoué, réessaie."; });
-  chEdit = null; chViderForm();
-};
-$("chAnnuler").onclick = function(){ chEdit = null; chViderForm(); $("chMsg").textContent = ""; };
-$("chRetour").onclick = function(){ chFermerLecteur(); ouvrirBanque(); };
-$("bqParoles").onclick = function(){ ouvrirChansons(); };
-$("chArtiste").oninput = chRemplirTitres;
-/* écoute dans l'éditeur, pour trouver le bon moment de coupure */
-function chFermerLecteur(){
-  if(chSuivi){ clearInterval(chSuivi); chSuivi = null; }
-  if(chLecteur){ try{ chLecteur.destroy(); }catch(e){} chLecteur = null; }
-  var z = $("chLecteur"); z.innerHTML = ""; z.hidden = true; $("chIci").disabled = true; $("chTemps").textContent = "";
-}
-function chEcouter(de, jusqua){
-  var id = chSon.lire(); if(!id){ $("chMsg").textContent = "Colle d'abord le lien YouTube."; return; }
-  if(chSuivi){ clearInterval(chSuivi); chSuivi = null; }
-  function suivre(){
-    chSuivi = setInterval(function(){
-      var t = 0; try{ t = chLecteur.getCurrentTime(); }catch(e){}
-      $("chTemps").textContent = ecrireTemps(Math.floor(t*10)/10);
-      if(jusqua && t >= jusqua - 0.04){ try{ chLecteur.pauseVideo(); }catch(e){} clearInterval(chSuivi); chSuivi = null; $("chTemps").textContent = "coupé à "+ecrireTemps(jusqua); }
-    }, 40);
-  }
-  if(chLecteur && chLecteur._id===id){ try{ chLecteur.seekTo(de, true); chLecteur.playVideo(); }catch(e){} suivre(); return; }
-  chFermerLecteur();
-  var z = $("chLecteur"); z.hidden = false; var cible = el("div"); cible.id = "chCible"; z.appendChild(cible);
-  sonChargerApi(function(err){
-    if(err){ $("chMsg").textContent = SON_ERREURS[err]; return; }
-    chLecteur = new YT.Player("chCible", {videoId:id, width:"100%", height:"100%", playerVars:{autoplay:1, start:Math.floor(de), rel:0, playsinline:1, modestbranding:1},
-      events:{ onReady:function(ev){ ev.target._id = id; try{ ev.target.seekTo(de, true); ev.target.playVideo(); }catch(e){} $("chIci").disabled = false; suivre(); },
-               onError:function(ev){ $("chMsg").textContent = SON_ERREURS[ev.data] || "Vidéo illisible."; } }});
+  if(!c.son){ $("chMsg").textContent = "Colle le lien YouTube de la chanson."; return; }
+  chOcc = true; rendreChansons();
+  var msg = function(t){ $("chMsg").textContent = t; };
+  msg("Écoute de la vidéo…");
+  dureeVideo(c.son, function(duree, err){
+    if(err){ chOcc = false; rendreChansons(); msg("✗ "+err); return; }
+    c.duree = Math.round(duree||0);
+    msg("Recherche des paroles…");
+    chercherParoles(c.artiste, c.titre, c.duree).catch(function(){ return chercherParoles("", c.titre, c.duree); }).then(function(x){
+      if(!x && c.artiste) return chercherParoles("", c.titre+" "+c.artiste, c.duree);
+      return x;
+    }).then(function(x){
+      if(x){ c.lrc = x.syncedLyrics; c.lrcDuree = Math.round(x.duration||0); }
+      var liste = PAROLES.map(chPropre), i = liste.findIndex(function(y){ return y.id===c.id; });
+      if(i>=0) liste[i] = c; else liste.push(c);
+      return sauverChansons(liste).then(function(){
+        chOcc = false;
+        var ec = c.duree && c.lrcDuree ? Math.round(c.duree - c.lrcDuree) : 0;
+        if(!x) msg("⚠ Paroles introuvables pour « "+c.titre+" » : vérifie l'orthographe du titre et de l'artiste.");
+        else if(Math.abs(ec) > 3) msg("✓ Paroles trouvées, mais la vidéo dure "+Math.abs(ec)+" s de "+(ec>0 ? "plus" : "moins")+" que la chanson : les coupures risquent d'être décalées. Prends plutôt la version « Audio » officielle.");
+        else msg("✓ « "+c.titre+" » est prête à jouer");
+        if(!base){ $("chTitre").value = ""; chSon.vider(); }
+        rendreChansons();
+      });
+    }).catch(function(){ chOcc = false; rendreChansons(); msg("✗ La recherche a échoué (connexion ?). Réessaie."); });
   });
 }
-$("chEcouter").onclick = function(){ var d = lireTemps($("chDebut").value), a = lireTemps($("chArret").value); chEcouter(isNaN(d) ? 0 : d, isNaN(a) || !a ? 0 : a); };
-$("chAvant").onclick = function(){ var a = lireTemps($("chArret").value); if(!a || isNaN(a)){ $("chMsg").textContent = "Choisis d'abord le moment de coupure."; return; } chEcouter(Math.max(0, a-6), a); };
-$("chIci").onclick = function(){
-  if(!chLecteur) return; var t = 0; try{ t = chLecteur.getCurrentTime(); chLecteur.pauseVideo(); }catch(e){}
-  if(chSuivi){ clearInterval(chSuivi); chSuivi = null; }
-  $("chArret").value = ecrireTemps(Math.floor(t*10)/10); $("chTemps").textContent = "coupure notée à "+ecrireTemps(Math.floor(t*10)/10);
-};
+$("chAjouter").onclick = function(){ chAjouter(null); };
+$("chRetour").onclick = function(){ ouvrirBanque(); };
+$("bqParoles").onclick = function(){ ouvrirChansons(); };
+$("chArtiste").oninput = chRemplirTitres;
 
 /* ---------- Téléphones ---------- */
 function paResume(){

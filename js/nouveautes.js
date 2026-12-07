@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"90", date:"7 décembre", titre:"Les paroles se trouvent toutes seules", img:"",
+    points:["Dans Banque à gages › Paroles, donne juste le titre et le lien YouTube : le site trouve les paroles tout seul, sans te les montrer",
+            "Pendant la partie, la musique se coupe à un moment tiré au hasard : jamais deux fois la même coupure de suite",
+            "Astuce : la version « Audio » officielle colle mieux aux paroles qu'un clip"] },
   { v:"89", date:"7 décembre", titre:"Nouveau mini-jeu : Connaissez-vous les paroles ?", img:"",
     points:["🎤 La télé joue une chanson et la coupe d'un coup : chacun écrit la suite sur son téléphone, un point par mot juste",
             "2 chansons par manche, puis la chanson reprend pour entendre la bonne réponse",

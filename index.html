@@ -14,9 +14,9 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=89">
-<link rel="stylesheet" href="visuel-2.css?v=89">
-<link rel="stylesheet" href="visuel-3.css?v=89">
+<link rel="stylesheet" href="style.css?v=90">
+<link rel="stylesheet" href="visuel-2.css?v=90">
+<link rel="stylesheet" href="visuel-3.css?v=90">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}</script>
 </head>
 <body>
@@ -434,18 +434,11 @@
         <div class="row"><button class="petit" id="chRetour">Retour</button></div>
       </div>
       <p class="sub" id="chTotal"></p>
-      <p class="bq-astuce">Pour chaque chanson : colle le lien YouTube, écoute, appuie sur « Couper ici » au moment où la musique doit s'arrêter, puis écris les paroles qui suivent, celles qu'il faudra trouver (quelques mots ou une phrase). Tout reste privé, rangé avec la banque.</p>
+      <p class="bq-astuce">Donne juste le titre et le lien YouTube : le site trouve tout seul les paroles et les range en privé, sans te les montrer. Pendant la partie, la musique est coupée à un moment tiré au hasard. Astuce : la version « Audio » officielle colle mieux aux paroles qu'un clip.</p>
       <div class="ajout ch-form">
         <div class="ch-ligne"><input id="chArtiste" maxlength="60" placeholder="Artiste" autocomplete="off"><input id="chTitre" maxlength="80" placeholder="Titre" list="chTitres" autocomplete="off"><datalist id="chTitres"></datalist></div>
         <div class="bq-duree" id="chSonZone"></div>
-        <div class="ch-ligne ch-temps">
-          <label>Le son démarre à <input id="chDebut" placeholder="0:00" autocomplete="off"></label>
-          <label>Il se coupe à <input id="chArret" placeholder="1:05" autocomplete="off"></label>
-        </div>
-        <div class="row ch-ecoute"><button class="petit" id="chEcouter">▶ Écouter</button><button class="petit plein" id="chIci" disabled>⏸ Couper ici</button><button class="petit" id="chAvant">↺ Les 6 s avant la coupure</button><span class="sub" id="chTemps"></span></div>
-        <div class="ch-lecteur" id="chLecteur" hidden></div>
-        <textarea id="chParoles" rows="3" maxlength="400" placeholder="Les paroles à trouver, juste après la coupure"></textarea>
-        <div class="row"><button class="plein" id="chAjouter">Ajouter la chanson</button><button class="petit" id="chAnnuler" hidden>Annuler</button><span class="sub" id="chMsg"></span></div>
+        <div class="row"><button class="plein" id="chAjouter">Ajouter la chanson</button><span class="sub" id="chMsg"></span></div>
       </div>
       <div class="ch-liste" id="chListe"></div>
     </div>
@@ -700,32 +693,32 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=89"></script>
-<script src="js/classes.js?v=89"></script>
-<script src="js/son.js?v=89"></script>
-<script src="js/base.js?v=89"></script>
-<script src="js/tv.js?v=89"></script>
-<script src="js/nouveautes.js?v=89"></script>
-<script src="js/jeux/quiz.js?v=89"></script>
-<script src="js/jeux/casino.js?v=89"></script>
-<script src="js/jeux/blackjack.js?v=89"></script>
-<script src="js/personnages.js?v=89"></script>
-<script src="js/jeux/qui-est-ce.js?v=89"></script>
-<script src="js/jeux/mages.js?v=89"></script>
-<script src="js/joystick.js?v=89"></script>
-<script src="js/jeux/classiques.js?v=89"></script>
-<script src="js/jeux/bolides.js?v=89"></script>
-<script src="js/jeux/grandprix.js?v=89"></script>
-<script src="js/jeux/rallye.js?v=89"></script>
-<script src="js/jeux/sumo.js?v=89"></script>
-<script src="js/jeux/dessin.js?v=89"></script>
-<script src="js/jeux/bombe.js?v=89"></script>
-<script src="js/jeux/curling.js?v=89"></script>
-<script src="js/jeux/paroles.js?v=89"></script>
-<script src="js/gage.js?v=89"></script>
-<script src="js/labo.js?v=89"></script>
-<script src="js/cpu.js?v=89"></script>
-<script src="js/manette.js?v=89"></script>
-<script src="js/demarrage.js?v=89"></script>
+<script src="config.js?v=90"></script>
+<script src="js/classes.js?v=90"></script>
+<script src="js/son.js?v=90"></script>
+<script src="js/base.js?v=90"></script>
+<script src="js/tv.js?v=90"></script>
+<script src="js/nouveautes.js?v=90"></script>
+<script src="js/jeux/quiz.js?v=90"></script>
+<script src="js/jeux/casino.js?v=90"></script>
+<script src="js/jeux/blackjack.js?v=90"></script>
+<script src="js/personnages.js?v=90"></script>
+<script src="js/jeux/qui-est-ce.js?v=90"></script>
+<script src="js/jeux/mages.js?v=90"></script>
+<script src="js/joystick.js?v=90"></script>
+<script src="js/jeux/classiques.js?v=90"></script>
+<script src="js/jeux/bolides.js?v=90"></script>
+<script src="js/jeux/grandprix.js?v=90"></script>
+<script src="js/jeux/rallye.js?v=90"></script>
+<script src="js/jeux/sumo.js?v=90"></script>
+<script src="js/jeux/dessin.js?v=90"></script>
+<script src="js/jeux/bombe.js?v=90"></script>
+<script src="js/jeux/curling.js?v=90"></script>
+<script src="js/jeux/paroles.js?v=90"></script>
+<script src="js/gage.js?v=90"></script>
+<script src="js/labo.js?v=90"></script>
+<script src="js/cpu.js?v=90"></script>
+<script src="js/manette.js?v=90"></script>
+<script src="js/demarrage.js?v=90"></script>
 </body>
 </html>
