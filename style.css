@@ -282,12 +282,6 @@ thead td{font-weight:600}
 .pads-duel .bl-n span{font-size:22px;letter-spacing:.12em;color:#9fe9ff}
 .pads-duel .bl-n{box-shadow:inset 0 0 0 3px #5ad8ff,inset 0 0 40px rgba(90,216,255,.3)}
 .pads-duel .feu span{font-size:36px;letter-spacing:.1em}
-/* La Traque */
-#traque{padding:0}
-#cvTraque{width:100%;height:100%;display:block}
-#m-traque{position:fixed;inset:0;box-sizing:border-box;display:grid;grid-template-rows:auto 1fr;gap:14px;align-items:end;justify-items:stretch;
-  padding:max(52px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px));transition:background .3s}
-#m-traque.danger{background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 40%,rgba(160,0,30,.45))}
 .tq-haut{text-align:center;align-self:start}
 .tq-role{margin:0;font-weight:800;font-size:20px}
 .tq-bas{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:end;padding-bottom:6px}
@@ -538,6 +532,17 @@ li.oblig{border-left:4px solid #ffcc4d;padding-left:10px;background:linear-gradi
 .g-oblig{margin:0 0 .3em;font-weight:900;letter-spacing:.18em;text-transform:uppercase;font-size:clamp(14px,1.8vw,26px);color:#ffcc4d;text-shadow:0 0 18px rgba(255,204,77,.6);animation:gObligP 1.6s ease-in-out infinite}
 @keyframes gObligP{50%{text-shadow:0 0 34px rgba(255,204,77,.95);transform:scale(1.04)}}
 #gage.oblig::after{content:"";position:absolute;inset:14px;border:5px double #ffcc4d;border-radius:20px;pointer-events:none;box-shadow:0 0 30px rgba(255,204,77,.35),inset 0 0 30px rgba(255,204,77,.15)}
+/* Le gage écrit sur le téléphone */
+.m-carte{width:100%;box-sizing:border-box;padding:16px 18px 18px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1.5px solid var(--cc,rgba(255,255,255,.18));box-shadow:0 10px 30px -14px var(--cc,#000);margin:0 0 14px}
+.m-carte.b{--cc:var(--bleu)} .m-carte.v{--cc:var(--violet)}
+.m-niv{display:flex;align-items:center;gap:6px;margin:0 0 10px;--k:var(--n-medium)}
+.m-niv.niv-hard{--k:var(--n-hard)} .m-niv.niv-impossible{--k:var(--n-impossible)}
+.m-niv i{width:22px;height:8px;border-radius:5px;background:rgba(255,255,255,.14)}
+.m-niv i.on{background:var(--k);box-shadow:0 0 10px var(--k)}
+.m-niv span{margin-left:6px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:var(--k)}
+.m-gtexte{margin:0;font-size:clamp(19px,5.4vw,24px);line-height:1.35;font-weight:700;text-wrap:pretty;overflow-wrap:anywhere}
+.m-gx{color:var(--or,#ffcc4d);white-space:nowrap}
+.m-gtexte .g-corps{font-size:1em}
 .m-oblig{margin:0;font-weight:900;color:#ffcc4d;text-align:center;letter-spacing:.08em;text-transform:uppercase;font-size:15px}
 /* Montre du minuteur : cadran néon, anneau qui se vide, temps au centre */
 .montre{--w:min(30vh,300px);position:relative;width:var(--w);height:calc(var(--w)*1.1);margin:1vh auto 3vh;color:var(--bleu)}
@@ -670,10 +675,6 @@ button.vp-pm{width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);padding:
   .su-bas{grid-template-columns:auto 1fr auto;align-items:center;height:100%}
   .su-bas .tq-joy{width:min(72vh,36vw);max-width:none;grid-column:1}
   .su-charge{grid-column:3;width:min(66vh,30vw);min-height:0;aspect-ratio:1/1;border-radius:50%}
-  /* Traque : joystick à gauche · pouvoirs à droite */
-  #m-traque{grid-template-rows:1fr;padding:38px max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
-  #m-traque .tq-haut{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:36vw}
-  #m-traque .tq-role{font-size:15px} #m-traque .mg-info{font-size:12px}
   .tq-bas{grid-template-columns:auto 1fr min(34vw,260px);align-items:center;height:100%;padding:0}
   .tq-bas .tq-joy{width:min(72vh,36vw);max-width:none;grid-column:1}
   .tq-pouvoirs{grid-column:3;gap:6px}
@@ -1074,6 +1075,17 @@ html[data-visuel] #resultat button.cdo::after,html[data-visuel] #resultat button
 .cdo-cta{padding:.45em 1.3em;border-radius:999px;border:1px solid color-mix(in srgb,var(--c) 60%,transparent);color:var(--fg);font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.95em;
   background:color-mix(in srgb,var(--c) 14%,transparent);animation:cdoCta 1.8s ease-in-out infinite}
 @keyframes cdoCta{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 10%,transparent),0 0 30px color-mix(in srgb,var(--c) 35%,transparent)}}
+/* le même cadeau sur le téléphone */
+#m-cadeau{justify-content:center}
+.m-cdo-zone{width:100%;gap:0}
+.m-cdo-zone .res-pour{margin:0;font-size:20px;text-align:center}
+.m-cdo-zone .res-pour b{color:var(--c)}
+#m-cadeau button.cdo,html[data-visuel] #m-cadeau button.cdo{position:relative;display:block;width:min(86vw,50vh);aspect-ratio:1;padding:0;margin:-4vh auto -5vh;border:0!important;border-radius:0;min-height:0;
+  background:none!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;overflow:visible;cursor:pointer;transform:none;animation:none;outline:none;-webkit-tap-highlight-color:transparent}
+html[data-visuel] #m-cadeau button.cdo::after,html[data-visuel] #m-cadeau button.cdo::before{content:none}
+.m-cdo-zone .res-aide{margin:0;display:flex;justify-content:center}
+.m-cdo-zone .cdo-cta{font-size:15px}
+.m-cdo-zone.ouvre .res-pour,.m-cdo-zone.ouvre .res-aide{opacity:0;transition:opacity .4s}
 @media (prefers-reduced-motion:reduce){.cdo-boite,.cdo-couv,.cdo-halo,.cdo-sol,.cdo-etin i,.cdo-cta{animation:none!important}}
 
 /* ============ Nouveautés (patch notes) ============ */
@@ -1220,3 +1232,9 @@ button.lb-ligne:hover,button.lb-ligne:focus-visible{transform:none;border-color:
 .lb-verrou{display:flex;flex-direction:column;align-items:center;gap:8px}
 .lb-verrou-row{display:flex;gap:8px}
 .lb-verrou input{font:inherit;font-size:18px;letter-spacing:.3em;text-align:center;width:8em;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.5em}
+
+/* Accueil télé : consignes et état des manettes lisibles depuis le canapé */
+#accueil .accueil-bas .txt{max-width:clamp(280px,30vw,520px);gap:clamp(10px,1.4vh,18px)}
+#accueil .accueil-bas .etat-manette{font-size:clamp(16px,1.6vw,26px);line-height:1.35;color:color-mix(in srgb,var(--fg,#fff) 82%,transparent);margin:0}
+#accueil #etatManette{font-size:clamp(17px,1.75vw,28px);font-weight:800;color:var(--fg,#fff)}
+#accueil .qr-etat{font-size:clamp(14px,1.35vw,22px);font-weight:600}

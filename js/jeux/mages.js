@@ -458,7 +458,7 @@ function mgIle(){
 
 /* ---------- Personnages ---------- */
 var SPRITES_SORCIERE = {"repos": {"w": 323, "h": 433, "ax": 207, "sol": 420}, "attaque": {"w": 420, "h": 433, "ax": 202, "sol": 424}, "touchee": {"w": 323, "h": 445, "ax": 160, "sol": 430}, "ultime": {"w": 512, "h": 440, "ax": 269, "sol": 424}, "victoire": {"w": 504, "h": 461, "ax": 286, "sol": 451}};
-(function(){ for(var k in SPRITES_SORCIERE){ var im = new Image(); im.src = "sorciere-"+k+".webp?v="+(typeof VERSION_SITE!=="undefined" ? VERSION_SITE : "1"); SPRITES_SORCIERE[k].img = im; } })();
+(function(){ if(estManette) return; for(var k in SPRITES_SORCIERE){ var im = new Image(); im.src = "sorciere-"+k+".webp?v="+(typeof VERSION_SITE!=="undefined" ? VERSION_SITE : "1"); SPRITES_SORCIERE[k].img = im; } })();
 /* ---------- Rendus 3D (Blender : blender/scene_mage.py, scene_ile.py, scene_ciel.py) ----------
    Mages : une image par pose, même cadre (560 px, pieds en MG_PIED), regard vers la droite.
    MG_POSES[pose].c = position du cristal du bâton dans l'image (pour sa lueur à la couleur de l'élément).
@@ -467,7 +467,7 @@ var MG_V = (document.currentScript && /[?&]v=([^&]+)/.exec(document.currentScrip
 var MG_POSES = {repos:{c:[365.5,197.4]}, attaque:{c:[515.4,218.1]}, touchee:{c:[37.1,258.2]}, saut:{c:[411.7,177.8]}, ultime:{c:[325.2,105.5]}, victoire:{c:[339.3,109.2]}};
 var MG_PIED = [280, 511.7], MG_ECH = 0.4;
 var MG_IMG = {};
-function mgCharger(n){ var im = new Image(); im.src = "img/"+n+".webp?v="+MG_V; MG_IMG[n] = im; }
+function mgCharger(n){ var im = new Image(); if(!estManette) im.src = "img/"+n+".webp?v="+MG_V; MG_IMG[n] = im; }
 ["mg-ciel","mg-ile","mage-lui-portrait","mage-elle-portrait"].forEach(mgCharger);
 ["lui","elle"].forEach(function(p){ Object.keys(MG_POSES).forEach(function(k){ mgCharger("mage-"+p+"-"+k); }); });
 function mgPret(n){ var im = MG_IMG[n]; return im && im.complete && im.naturalWidth>0 ? im : null; }

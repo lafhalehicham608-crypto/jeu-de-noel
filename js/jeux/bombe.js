@@ -185,7 +185,7 @@ function bmDessiner(ctx, W, H, J, now, r){
     ctx.font = "800 "+Math.round(H*0.05)+"px Sora, system-ui, sans-serif"; ctx.fillStyle = C[J.perdant]; ctx.fillText((S.noms[J.perdant]||"")+" a explosé", W/2, H*0.6);
   }
 }
-var BM_IMG = new Image(); BM_IMG.src = "img/bombe.webp?v="+((document.currentScript && /[?&]v=([^&]+)/.exec(document.currentScript.src) || [0,"1"])[1]);
+var BM_IMG = new Image(); if(!estManette) BM_IMG.src = "img/bombe.webp?v="+((document.currentScript && /[?&]v=([^&]+)/.exec(document.currentScript.src) || [0,"1"])[1]);
 function bmBombe(ctx, W, H, J, x, y, rot, now){
   var R = H*0.12, reste = J.phase==="jeu" ? Math.max(0, J.total-J.brule) : J.total, urgent = J.phase==="jeu" && reste<8;
   if(urgent){ x += (Math.random()-0.5)*R*0.08*(1-reste/8+0.3); y += (Math.random()-0.5)*R*0.08*(1-reste/8+0.3); }

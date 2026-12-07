@@ -116,7 +116,8 @@ js/demarrage.js       démarrage, salon temps réel, banque privée, mode banque
 js/jeux/quiz.js       quiz culture générale
 js/jeux/qui-est-ce.js Qui est-ce ?
 js/jeux/mages.js      Duel de mages
-js/jeux/traque.js     ancien jeu La Traque, retiré du tirage en v80 (garde le joystick JOY / envoyerJoy partagé avec Sumo et Duel de mages)
+js/joystick.js        joystick partagé (JOY / JOYK / envoyerJoy) de Sumo et du Duel de mages
+sw.js                 mise en mémoire du site sur l'appareil (fichiers ?v= gardés, page par le réseau d'abord, jamais Firebase en direct)
 js/jeux/classiques.js dernière carte, circuit, chrono, réflexe, carte haute
 js/jeux/bolides.js    Duel de bolides
 js/jeux/grandprix.js  Grand Prix de Noël
@@ -147,7 +148,7 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=87` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=88` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
 3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.

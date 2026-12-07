@@ -2,6 +2,12 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"88", date:"7 décembre", titre:"Le cadeau et le gage arrivent sur le téléphone", img:"img/cadeau-couvercle-b.webp",
+    points:["Le coffret 3D s'affiche aussi sur le téléphone : touche-le, il s'ouvre dans ta main et la télé révèle le gage",
+            "Le gage est écrit sur le téléphone, avec son niveau (Medium, Hard, Impossible), la durée tirée et la partie du corps",
+            "L'accueil de la télé est plus lisible de loin : consignes et état des manettes en plus gros",
+            "Le site se garde en mémoire sur l'appareil : il s'ouvre presque tout de suite et tient les petites coupures de wifi",
+            "Les téléphones ne téléchargent plus les images des mini-jeux, ils chargent plus vite"] },
   { v:"85", date:"6 décembre", titre:"Un coffret à ouvrir pour révéler le gage", img:"img/cadeau-couvercle-v.webp",
     points:["Nouvel écran « Révéler le gage » : un coffret noir laqué créé en 3D, ruban à la couleur du perdant, qui flotte et tressaute",
             "En l'ouvrant, le couvercle s'envole, des rayons dorés jaillissent avec une gerbe d'étincelles, puis la roue arrive",

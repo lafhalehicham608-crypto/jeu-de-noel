@@ -14,9 +14,9 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=87">
-<link rel="stylesheet" href="visuel-2.css?v=87">
-<link rel="stylesheet" href="visuel-3.css?v=87">
+<link rel="stylesheet" href="style.css?v=88">
+<link rel="stylesheet" href="visuel-2.css?v=88">
+<link rel="stylesheet" href="visuel-3.css?v=88">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}</script>
 </head>
 <body>
@@ -257,10 +257,6 @@
     <div class="qui-reps" id="quiRep"></div>
     <div class="qui-grille" id="quiGrille"></div>
     <div class="cotes"><span class="cb" id="quiB"></span><span class="cv" id="quiV"></span></div>
-  </section>
-
-  <section class="screen" id="traque" hidden>
-    <canvas id="cvTraque"></canvas>
   </section>
 
   <section class="screen" id="mages" hidden>
@@ -504,13 +500,6 @@
     <p class="eyebrow" id="mUnoInfo"></p>
     <div id="mUnoCorps" class="m-gage"></div>
   </section>
-  <section id="m-traque" hidden>
-    <div class="tq-haut"><p class="tq-role" id="mTqRole"></p><p class="mg-info" id="mTqInfo"></p></div>
-    <div class="tq-bas">
-      <div class="tq-joy" id="mTqJoy"><div class="tq-bouton" id="mTqBouton"></div></div>
-      <div class="tq-pouvoirs" id="mTqPouvoirs"></div>
-    </div>
-  </section>
   <section id="m-mages" hidden>
     <div class="mg-haut">
       <p class="mg-info" id="mMgInfo"></p>
@@ -635,6 +624,7 @@
   </section>
   <section class="screen" id="m-gage" hidden>
     <p class="eyebrow" id="mGageQui"></p>
+    <div class="m-carte" id="mGageCarte" hidden></div>
     <div class="m-gage" id="mGageBtns"></div>
   </section>
   <div id="mInstaller" hidden>
@@ -642,6 +632,17 @@
     <button class="plein" id="mInstBtn" hidden>Installer</button>
     <button class="petit" id="mInstFermer" aria-label="Fermer">✕</button>
   </div>
+  <section class="screen" id="m-cadeau" hidden>
+    <div class="res-reveler m-cdo-zone" id="mCdoZone">
+      <p class="res-pour" id="mCdoPour"></p>
+      <button class="cdo" id="mCdo" aria-label="Ouvrir le cadeau et révéler le gage">
+        <span class="cdo-halo"></span><span class="cdo-rayons"></span><span class="cdo-sol"></span>
+        <span class="cdo-boite"><img class="cdo-corps" id="mCdoCorps" alt=""><img class="cdo-couv" id="mCdoCouv" alt=""></span>
+        <span class="cdo-etin" id="mCdoEtin"></span>
+      </button>
+      <p class="res-aide"><span class="cdo-cta">Touche le cadeau</span></p>
+    </div>
+  </section>
   <section class="screen" id="m-ok" hidden>
     <p class="eyebrow" id="mOkTitre"></p>
     <button class="plein m-gros" id="mOk">Continuer</button>
@@ -652,31 +653,31 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=87"></script>
-<script src="js/classes.js?v=87"></script>
-<script src="js/son.js?v=87"></script>
-<script src="js/base.js?v=87"></script>
-<script src="js/tv.js?v=87"></script>
-<script src="js/nouveautes.js?v=87"></script>
-<script src="js/jeux/quiz.js?v=87"></script>
-<script src="js/jeux/casino.js?v=87"></script>
-<script src="js/jeux/blackjack.js?v=87"></script>
-<script src="js/personnages.js?v=87"></script>
-<script src="js/jeux/qui-est-ce.js?v=87"></script>
-<script src="js/jeux/mages.js?v=87"></script>
-<script src="js/jeux/traque.js?v=87"></script>
-<script src="js/jeux/classiques.js?v=87"></script>
-<script src="js/jeux/bolides.js?v=87"></script>
-<script src="js/jeux/grandprix.js?v=87"></script>
-<script src="js/jeux/rallye.js?v=87"></script>
-<script src="js/jeux/sumo.js?v=87"></script>
-<script src="js/jeux/dessin.js?v=87"></script>
-<script src="js/jeux/bombe.js?v=87"></script>
-<script src="js/jeux/curling.js?v=87"></script>
-<script src="js/gage.js?v=87"></script>
-<script src="js/labo.js?v=87"></script>
-<script src="js/cpu.js?v=87"></script>
-<script src="js/manette.js?v=87"></script>
-<script src="js/demarrage.js?v=87"></script>
+<script src="config.js?v=88"></script>
+<script src="js/classes.js?v=88"></script>
+<script src="js/son.js?v=88"></script>
+<script src="js/base.js?v=88"></script>
+<script src="js/tv.js?v=88"></script>
+<script src="js/nouveautes.js?v=88"></script>
+<script src="js/jeux/quiz.js?v=88"></script>
+<script src="js/jeux/casino.js?v=88"></script>
+<script src="js/jeux/blackjack.js?v=88"></script>
+<script src="js/personnages.js?v=88"></script>
+<script src="js/jeux/qui-est-ce.js?v=88"></script>
+<script src="js/jeux/mages.js?v=88"></script>
+<script src="js/joystick.js?v=88"></script>
+<script src="js/jeux/classiques.js?v=88"></script>
+<script src="js/jeux/bolides.js?v=88"></script>
+<script src="js/jeux/grandprix.js?v=88"></script>
+<script src="js/jeux/rallye.js?v=88"></script>
+<script src="js/jeux/sumo.js?v=88"></script>
+<script src="js/jeux/dessin.js?v=88"></script>
+<script src="js/jeux/bombe.js?v=88"></script>
+<script src="js/jeux/curling.js?v=88"></script>
+<script src="js/gage.js?v=88"></script>
+<script src="js/labo.js?v=88"></script>
+<script src="js/cpu.js?v=88"></script>
+<script src="js/manette.js?v=88"></script>
+<script src="js/demarrage.js?v=88"></script>
 </body>
 </html>

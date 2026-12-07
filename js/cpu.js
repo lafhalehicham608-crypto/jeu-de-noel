@@ -34,7 +34,7 @@ function majCpuBouton(){
 setInterval(function(){
   if(!cpuActif() || estManette) return;
   var J = S.jeu;
-  if(!J || ["reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","bombe","quiz","casino","blackjack","mages","traque","curling"].indexOf(S.ecran)<0){
+  if(!J || ["reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","bombe","quiz","casino","blackjack","mages","curling"].indexOf(S.ecran)<0){
     if(CPU.jeu){ cpuReset(); } return;
   }
   if(CPU.jeu!==J){ cpuReset(); CPU.jeu = J; }
@@ -55,7 +55,6 @@ setInterval(function(){
     else if(S.ecran==="rallye") cpuRallye(J, M, t);
     else if(S.ecran==="sumo") cpuSumo(J, M, t);
     else if(S.ecran==="mages") cpuMages(J, M, t);
-    else if(S.ecran==="traque") cpuTraque(J, M, t);
   }catch(e){ if(window.console) console.warn("CPU", e); }
 }, 50);
 
@@ -311,26 +310,4 @@ function cpuMages(J, M, t){
   }
 }
 
-/* ---------- La Traque : le CPU joue Emilia et fuit ---------- */
-function cpuTraque(J, M, t){
-  var me = J.p.v, k = J.p.b;
-  if(J.phase!=="chasse"){ JOY.v = {x:0, y:0}; return; }
-  var d = Math.hypot(k.x-me.x, k.y-me.y);
-  var best = null, bestS = -Infinity;
-  for(var i=0;i<16;i++){
-    var a = i/16*Math.PI*2, cx = Math.cos(a), cy = Math.sin(a);
-    if(tqCollision(me.x+cx*28, me.y+cy*28, TQ.R)) continue;
-    var px = me.x+cx*80, py = me.y+cy*80, s = Math.hypot(k.x-px, k.y-py);
-    if(tqCollision(px, py, TQ.R)) s -= 60;
-    var bord = Math.min(px, 1000-px, py, 600-py); if(bord<110) s -= (110-bord)*1.4;
-    if(M.a!==undefined) s += Math.cos(a-M.a)*18;
-    if(s>bestS){ bestS = s; best = a; }
-  }
-  if(best===null) best = Math.atan2(me.y-k.y, me.x-k.x);
-  M.a = best;
-  JOY.v = {x:Math.cos(best), y:Math.sin(best)};
-  if(d<150 && !(me.cd.brume>0)) pouvoirTraque("v", "brume");
-  else if(d<120 && !(me.cd.nuee>0)) pouvoirTraque("v", "nuee");
-  else if(d<70 && !me.utilise.charme) pouvoirTraque("v", "charme");
-}
 if($("btnCpu")) $("btnCpu").onclick = function(){ activerCpu(!S.cpu); };

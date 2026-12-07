@@ -50,7 +50,8 @@ function blTracerCarrosserie(x){
 }
 /* Voitures rendues dans Blender (img/voiture-b|v.webp, même cadre 92 x 52) ; le dessin à la main reste en secours. */
 var BL_IMG = {}, BL_V = (document.currentScript && /[?&]v=([^&]+)/.exec(document.currentScript.src) || [0,"1"])[1];
-["b","v"].forEach(function(s){ var im = new Image(); im.src = "img/voiture-"+s+".webp?v="+BL_V; BL_IMG[s] = im; });
+/* images seulement sur la télé : les téléphones ne dessinent jamais les jeux */
+if(!estManette) ["b","v"].forEach(function(s){ var im = new Image(); im.src = "img/voiture-"+s+".webp?v="+BL_V; BL_IMG[s] = im; });
 function blImgPrete(s){ var im = BL_IMG[s]; return im && im.complete && im.naturalWidth>0 ? im : null; }
 function blVoiture(col, s, mode){
   var im = mode!=="epave" ? blImgPrete(s) : null;

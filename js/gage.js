@@ -32,14 +32,17 @@ function preparerCadeau(s){
   var v = "?v="+(typeof VERSION_SITE!=="undefined" ? VERSION_SITE : "1");
   $("cdoCorps").src = "img/cadeau-corps-"+s+".webp"+v; $("cdoCouv").src = "img/cadeau-couvercle-"+s+".webp"+v;
   $("btnReveler").classList.remove("ouvre"); $("resReveler").classList.remove("ouvre");
-  var e = $("cdoEtin"); e.innerHTML = "";
+  cdoEtincelles($("cdoEtin"));
+}
+function cdoEtincelles(e){
+  e.innerHTML = "";
   for(var i=0;i<14;i++){ var t = document.createElement("i"), a = Math.random()*Math.PI*2, r = 34+Math.random()*16;
     t.style.left = (50+Math.cos(a)*r)+"%"; t.style.top = (50+Math.sin(a)*r*0.8)+"%";
     t.style.animationDelay = (-Math.random()*3)+"s"; t.style.animationDuration = (2.2+Math.random()*2)+"s"; t.style.setProperty("--t", (6+Math.random()*10)+"px");
     e.appendChild(t); }
 }
-function cdoGerbe(){
-  var e = $("cdoEtin");
+function cdoGerbe(e){
+  e = e || $("cdoEtin");
   for(var i=0;i<34;i++){ var t = document.createElement("i"), a = -Math.PI/2 + (Math.random()-0.5)*2.2, d = 90+Math.random()*260;
     t.className = "jet"; t.style.left = "49%"; t.style.top = "42%";
     t.style.setProperty("--dx", (Math.cos(a)*d)+"px"); t.style.setProperty("--dy", (Math.sin(a)*d)+"px"); t.style.setProperty("--t", (5+Math.random()*9)+"px");
@@ -52,7 +55,7 @@ function afficherGage(g){
   S.gclasse = g.exemple ? null : (g.labo ? (CLASSE[g.classe] ? g.classe : null) : classeDe(g));
   if(S.gj && !(g.dmin && g.dmax)){ g.dmin = JEUX_GAGE[S.gj].dmin; g.dmax = JEUX_GAGE[S.gj].dmax; }
   feuEteindre();
-  S.gtexte = g.texte;
+  S.gtexte = g.texte; S.gniveau = NOM_NIV[g.niveau] ? g.niveau : null;
   S.gt = (g.dmin && g.dmax && !sonId(g.son)) ? {dmin:g.dmin, dmax:g.dmax, duree:0, tirage:false, fin:0, reste:0, pause:false, fini:false} : null;
   S.gc = CORPS[g.corps] ? {type:g.corps, res:"", tourne:false, vu:false} : null;
   S.oblig = !!g.obligatoire;

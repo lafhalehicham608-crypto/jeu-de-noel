@@ -4,7 +4,13 @@
 if(estManette){ $("tv").hidden = true; $("manette").hidden = false; document.body.style.overflow = "hidden"; }
 else { montrer("accueil"); }
 
-var VERSION_SITE = "87";
+var VERSION_SITE = "88";
+/* Mise en mémoire du site (sw.js) : ouverture quasi instantanée et tient les petites coupures de wifi.
+   Pas en local (sauf ?sw=1) pour ne pas garder d'anciens fichiers pendant les essais. */
+(function(){
+  if(!("serviceWorker" in navigator) || location.protocol!=="https:" && !/[?&]sw=1/.test(location.search)) return;
+  window.addEventListener("load", function(){ navigator.serviceWorker.register("sw.js?v="+VERSION_SITE).catch(function(){}); });
+})();
 /* ---------- Liaison télé ↔ téléphone (Firebase Realtime Database) ----------
    La télé et la manette partagent un « salon » salles/<id> :
    - etat        : l'état du jeu publié par la télé

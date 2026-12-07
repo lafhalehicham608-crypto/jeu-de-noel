@@ -77,12 +77,10 @@ function etat(){
           phase:U.phase, rep:{b:U.rep.b||"", v:U.rep.v||""}, theme:U.theme||null, question:U.question||null, acc:U.acc||null};
   }
   var mg = (S.ecran==="mages" && U && U.id==="mages") ? mgResume() : null;
-  var tq = null;
-  if(S.ecran==="traque" && U && U.id==="traque") tq = {manche:U.manche, wins:U.wins, pret:tqEtatPouvoirs(), proche:!!U.proche, phase:U.phase};
   var ds = (S.ecran==="dessin" && U && U.id==="dessin") ? dsResume() : null;
   var bm = (S.ecran==="bombe" && U && U.id==="bombe") ? bmResume() : null;
   var cu = (S.ecran==="curling" && U && U.id==="curling") ? cuResume() : null;
-  return {attenteGage:S.ecran==="resultat" && !!S.attenteGage, blackjack:bjResume(), casino:csResume(), bombe:bm, curling:cu, dessin:ds, traque:tq, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, gs:(S.ecran==="gage" && S.gs) ? {etat:S.gs.etat, err:S.gs.err||""} : null, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null};
+  return {attenteGage:S.ecran==="resultat" && !!S.attenteGage, blackjack:bjResume(), casino:csResume(), bombe:bm, curling:cu, dessin:ds, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, gs:(S.ecran==="gage" && S.gs) ? {etat:S.gs.etat, err:S.gs.err||""} : null, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null, gtexte:S.ecran==="gage" ? String(S.gtexte||"") : "", gniveau:S.ecran==="gage" ? S.gniveau||null : null};
 }
 function diffuser(){
   if(room && !estManette){ room.emit("etat", etat()).catch(function(){}); }
@@ -116,7 +114,6 @@ function brancherTV(){
   room.on("casino", function(m){ if(m.data) csMiser(m.data.side, m.data.c); });
   room.on("blackjack", function(m){ if(m.data) bjAction(m.data.side, m.data.a); });
   room.on("qui", function(m){ if(m.data && S.ecran==="qui") quiAction(m.data); });
-  room.on("traque", function(m){ if(m.data && S.ecran==="traque") pouvoirTraque(m.data.side, m.data.p); });
   room.on("curling", function(m){ if(m.data && S.ecran==="curling") cuAction(m.data); });
   room.on("bombe", function(m){ if(m.data && S.ecran==="bombe") bmRepondre(m.data.side, m.data.i, m.data.ok); });
   room.on("dessin", function(m){ if(m.data && S.ecran==="dessin") dsAction(m.data); });
@@ -143,7 +140,7 @@ var SALLE = null; /* identifiant du salon temps réel */
 $("mBjTirer").onclick = function(){ envoyer("blackjack",{a:"tirer", side:COTE}); };
 $("mBjRester").onclick = function(){ envoyer("blackjack",{a:"rester", side:COTE}); };
 Array.prototype.forEach.call(document.querySelectorAll(".m-vers-banque"), function(b){ b.onclick = function(){ location.href = location.pathname + "#banque"; }; });
-var MV = ["m-attente","m-noms","m-pads","m-course","m-duel","m-gp","m-sumo","m-dessin","m-bombe","m-curling","m-mages","m-traque","m-uno","m-quiz","m-casino","m-blackjack","m-qui","m-libre","m-gage","m-ok"];
+var MV = ["m-attente","m-noms","m-pads","m-course","m-duel","m-gp","m-sumo","m-dessin","m-bombe","m-curling","m-mages","m-uno","m-quiz","m-casino","m-blackjack","m-qui","m-libre","m-gage","m-cadeau","m-ok"];
 function rendreUnoManette(u, noms){
   mMontrer("m-uno");
   var box = $("mUnoCorps"); box.innerHTML = "";
@@ -194,7 +191,7 @@ Array.prototype.forEach.call(document.querySelectorAll(".pad4"), function(p){
     p.addEventListener(ev, function(){ if(tenu[s][d]){ tenu[s][d] = false; p.classList.remove("appui"); envoyerDir(); } });
   });
 });
-var M_ACTION = ["m-course","m-duel","m-gp","m-sumo","m-mages","m-traque"];
+var M_ACTION = ["m-course","m-duel","m-gp","m-sumo","m-mages"];
 function mMontrer(id){
   MV.forEach(function(v){$(v).hidden = v!==id});
   document.body.classList.toggle("m-action", M_ACTION.indexOf(id)>=0);
@@ -215,6 +212,23 @@ function chargerAvatarManette(){
 }
 function envoyer(topic,data){ if(room) room.emit(topic,data).catch(function(){}); if(navigator.vibrate) try{navigator.vibrate(25)}catch(e){} }
 
+/* Le gage écrit sur le téléphone : niveau, texte (X = durée, Z = partie du corps) */
+function mCarteGage(e, gt, gc){
+  var carte = $("mGageCarte"), cle = [e.gtexte, e.gniveau, e.fait, gt ? gt.duree : "", gc ? gc.res : ""].join("|");
+  if(carte.getAttribute("data-k")===cle) return;
+  carte.setAttribute("data-k", cle); carte.innerHTML = ""; carte.hidden = !e.gtexte || e.fait==="bu";
+  if(carte.hidden) return;
+  carte.className = "m-carte "+e.perdant;
+  var ord = ["medium","hard","impossible"], k = ord.indexOf(e.gniveau);
+  if(k>=0){ var nv = el("div","m-niv niv-"+e.gniveau); ord.forEach(function(n, i){ nv.appendChild(el("i", i<=k ? "on" : "")); }); nv.appendChild(el("span","",NOM_NIV[e.gniveau])); carte.appendChild(nv); }
+  var p = el("p","m-gtexte"), morceaux = String(e.gtexte).split(/\b([XZ])\b/);
+  morceaux.forEach(function(m, i){
+    if(i%2===0){ p.appendChild(document.createTextNode(m)); return; }
+    if(m==="X") p.appendChild(el("b","m-gx", gt ? (gt.duree ? fmtDuree(gt.duree) : fourchette(gt, " à ")) : "X"));
+    else p.appendChild(gc && gc.res ? etiquetteCorps(gc) : el("b","m-gx", gc ? "?" : "Z"));
+  });
+  carte.appendChild(p);
+}
 function rendreManette(e){
   if(e && e.visuel && e.visuel!==document.documentElement.getAttribute("data-visuel")) document.documentElement.setAttribute("data-visuel", e.visuel);
   /* La télé a une version plus récente : le téléphone se recharge tout seul (une fois par version) */
@@ -226,7 +240,7 @@ function rendreManette(e){
   $("mPadB").textContent = noms.b || "Bleu"; $("mPadV").textContent = noms.v || "Violet";
   neon(COTE);
   $("mCrB").textContent = noms.b || "Bleu"; $("mCrV").textContent = noms.v || "Violet";
-  if((M.ecran==="traque" || M.ecran==="sumo" || M.ecran==="mages") && e.ecran!==M.ecran) envoyerJoy(0, 0, true);
+  if((M.ecran==="sumo" || M.ecran==="mages") && e.ecran!==M.ecran) envoyerJoy(0, 0, true);
   if((M.ecran==="course" || M.ecran==="duel" || M.ecran==="gp" || M.ecran==="rallye" || M.ecran==="sumo" || M.ecran==="mages") && e.ecran!==M.ecran){ tenu = {b:{}, v:{}}; envoyerDir(); }
   if(e.ecran==="blackjack" && e.blackjack){
     rendreBlackjackManette(e.blackjack, noms);
@@ -259,8 +273,6 @@ function rendreManette(e){
       lb.setAttribute("data-k", noms.b+"|"+noms.v); lb.innerHTML = "";
       [["b","plein"],["v",""]].forEach(function(x){ var bt = el("button","m-gros "+x[1], (noms[x[0]]||"")+" a gagné"); bt.style.borderColor = "var(--"+(x[0]==="b"?"bleu":"violet")+")"; bt.onclick = function(){ envoyer("libre",{g:x[0]}); }; lb.appendChild(bt); });
     }
-  } else if(e.ecran==="traque"){
-    rendreTraqueManette(e.traque, noms);
   } else if(e.ecran==="mages"){
     rendreMagesManette(e.mages, noms);
   } else if(e.ecran==="duel"){
@@ -292,14 +304,15 @@ function rendreManette(e){
     $("mGageQui").textContent = "Gage pour "+(noms[e.perdant]||"")+(CLASSE[e.gclasse] ? "  ·  "+CLASSE[e.gclasse].emoji+" "+CLASSE[e.gclasse].nom : "");
     var box = $("mGageBtns"); box.className = "m-gage "+e.perdant;
     var gt = e.gt, gc = e.gc, moi = e.perdant===COTE, qui = noms[e.perdant]||"L'autre";
+    mCarteGage(e, gt, gc);
     if(gt && gt.lance && !gt.fini){ mChrono.fin = Date.now() + (gt.reste||0); mChrono.pause = !!gt.pause; mChrono.reste = gt.reste||0; mChrono.total = (gt.duree||1)*1000; }
     var cle = e.perdant+"|"+e.fait+"|"+e.manche+"|"+(e.oblig?1:0)+"|"+(gt ? [gt.duree, gt.tirage, gt.pause, gt.fini, gt.lance, gt.feu].join(",") : "")+"|"+(gc ? [gc.res, gc.tourne, gc.vu].join(",") : "")+"|"+(e.gs ? e.gs.etat : "");
     if(box.getAttribute("data-k")!==cle){
       box.setAttribute("data-k",cle); box.innerHTML = "";
       var btn = function(txt, c, plein){ var b = el("button", (plein===false ? "" : "plein ")+"m-gros", txt); b.onclick = function(){ envoyer("choix", c==="pause" ? {c:"pause"} : {c:c, side:COTE}); }; box.appendChild(b); return b; };
       var info = function(txt){ box.appendChild(el("p","sub",txt)); };
-      if(gc && gc.res && e.fait!=="bu"){ var rz = el("p","m-corps"); rz.appendChild(etiquetteCorps(gc)); box.appendChild(rz); }
-      if(gt && gt.duree && e.fait===true && !gt.lance) info("Durée : "+fmtDuree(gt.duree));
+      if(gc && gc.res && e.fait!=="bu" && !/\bZ\b/.test(e.gtexte||"")){ var rz = el("p","m-corps"); rz.appendChild(etiquetteCorps(gc)); box.appendChild(rz); }
+      if(gt && gt.duree && e.fait===true && !gt.lance && !/\bX\b/.test(e.gtexte||"")) info("Durée : "+fmtDuree(gt.duree));
       if(e.fait==="bu"){ box.appendChild(verreBu(e.perdant)); }
       else if(e.fait===false){
         if(gt && !gt.duree) info(gt.dmin===gt.dmax ? "⏱ Ce gage dure "+fmtDuree(gt.dmin) : "⏱ Ce gage durera entre "+fmtDuree(gt.dmin)+" et "+fmtDuree(gt.dmax)+", tiré au hasard");
@@ -343,10 +356,10 @@ function rendreManette(e){
     mMontrer("m-ok"); $("mOk").hidden = true;
     var ce = CLASSE[e.gclasse];
     $("mOkTitre").textContent = ce ? "Classe du gage : "+ce.emoji+" "+ce.nom : "La roue des gages tourne…";
-  } else if(e.ecran==="resultat" && e.attenteGage){
-    mMontrer("m-ok"); $("mOk").hidden = false;
-    $("mOkTitre").textContent = "Gage pour "+(noms[e.perdant]||"");
-    $("mOk").textContent = "🎁 Révéler le gage";
+  } else if(e.ecran==="resultat" && (e.attenteGage || mCdo.jusque > Date.now() || (mCdo.attendait && !mCdo.ouvert))){
+    /* le cadeau 3D : il flotte, on le touche, il s'ouvre ici et la télé révèle le gage */
+    if(!e.attenteGage && !mCdo.ouvert) mOuvrirCadeau(false);
+    mMontrer("m-cadeau"); mPreparerCadeau(e.perdant, noms[e.perdant]||"");
   } else if(e.ecran==="roulette" || e.ecran==="resultat" || e.ecran==="banque" || e.ecran==="persos" || e.ecran==="qui" || e.ecran==="labo"){
     mMontrer("m-ok"); $("mOkTitre").textContent = e.ecran==="roulette" ? "Tirage du mini-jeu…" : e.ecran==="banque" ? "Banque à gages ouverte sur la télé" : e.ecran==="persos" ? "Personnages ouverts sur la télé" : e.ecran==="labo" ? "Labo ouvert sur la télé" : e.ecran==="qui" ? "Qui est-ce ? · regarde la télé" : "Résultat à l'écran";
     $("mOk").hidden = true;
@@ -357,7 +370,8 @@ function rendreManette(e){
     $("mOk").textContent = e.ecran==="accueil" ? "Jouer" : e.ecran==="modes" ? "Mode classique" : e.ecran==="intro" ? "Lancer la partie" : "Continuer";
   }
   $("mQuitter").hidden = e.ecran==="accueil";
-  $("mPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","traque","curling"].indexOf(e.ecran)<0;
+  $("mPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling"].indexOf(e.ecran)<0;
+  mCdo.attendait = e.ecran==="resultat" && !!e.attenteGage;
   M.ecran = e.ecran;
 }
 function brancherManette(){
@@ -381,6 +395,28 @@ $("mValiderNoms").onclick = function(){
 };
 $("mPasPret").onclick = function(){ envoyer("nom", {side:COTE, pret:false}); };
 $("mOk").onclick = function(){ envoyer("ok",{}); };
+var mCdo = {cle:"", ouvert:false, jusque:0};
+function mPreparerCadeau(s, nom){
+  var cle = s+"|"+nom+"|"+(M.ecran==="resultat" ? "r" : "n");
+  if(mCdo.cle===cle && M.ecran==="resultat") return;
+  mCdo.cle = cle;
+  if(mCdo.ouvert && mCdo.jusque > Date.now()) return;
+  mCdo.ouvert = false;
+  var v = "?v="+VERSION_SITE, z = $("mCdoZone");
+  $("mCdoCorps").src = "img/cadeau-corps-"+s+".webp"+v; $("mCdoCouv").src = "img/cadeau-couvercle-"+s+".webp"+v;
+  z.className = "res-reveler m-cdo-zone "+s; $("mCdo").classList.remove("ouvre");
+  $("mCdoPour").innerHTML = ""; $("mCdoPour").appendChild(document.createTextNode("Un gage attend ")); $("mCdoPour").appendChild(el("b","",nom));
+  cdoEtincelles($("mCdoEtin"));
+}
+function mOuvrirCadeau(envoi){
+  if(mCdo.ouvert) return;
+  mCdo.ouvert = true; mCdo.jusque = Date.now()+1600;
+  $("mCdo").classList.add("ouvre"); $("mCdoZone").classList.add("ouvre");
+  try{ if(navigator.vibrate) navigator.vibrate([30,60,30,60,140]); }catch(er){}
+  setTimeout(function(){ cdoGerbe($("mCdoEtin")); }, 500);
+  if(envoi) envoyer("ok",{});
+}
+$("mCdo").onclick = function(){ mOuvrirCadeau(true); };
 var mqT=null, mpT=null;
 /* Minuteur affiché sur le téléphone, recalé à chaque état reçu de la télé */
 var mChrono = {fin:0, pause:false, reste:0, total:1000};
