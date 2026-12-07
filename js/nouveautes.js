@@ -2,6 +2,11 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"89", date:"7 décembre", titre:"Nouveau mini-jeu : Connaissez-vous les paroles ?", img:"",
+    points:["🎤 La télé joue une chanson et la coupe d'un coup : chacun écrit la suite sur son téléphone, un point par mot juste",
+            "2 chansons par manche, puis la chanson reprend pour entendre la bonne réponse",
+            "Ajoute tes chansons dans Banque à gages › Paroles : lien YouTube, bouton « Couper ici », puis les paroles à trouver. Tout reste privé",
+            "Le jeu ne sort au tirage que quand au moins une chanson est prête"] },
   { v:"88", date:"7 décembre", titre:"Le cadeau et le gage arrivent sur le téléphone", img:"img/cadeau-couvercle-b.webp",
     points:["Le coffret 3D s'affiche aussi sur le téléphone : touche-le, il s'ouvre dans ta main et la télé révèle le gage",
             "Le gage est écrit sur le téléphone, avec son niveau (Medium, Hard, Impossible), la durée tirée et la partie du corps",

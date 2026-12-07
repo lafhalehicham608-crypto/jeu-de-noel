@@ -80,7 +80,8 @@ function etat(){
   var ds = (S.ecran==="dessin" && U && U.id==="dessin") ? dsResume() : null;
   var bm = (S.ecran==="bombe" && U && U.id==="bombe") ? bmResume() : null;
   var cu = (S.ecran==="curling" && U && U.id==="curling") ? cuResume() : null;
-  return {attenteGage:S.ecran==="resultat" && !!S.attenteGage, blackjack:bjResume(), casino:csResume(), bombe:bm, curling:cu, dessin:ds, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, gs:(S.ecran==="gage" && S.gs) ? {etat:S.gs.etat, err:S.gs.err||""} : null, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null, gtexte:S.ecran==="gage" ? String(S.gtexte||"") : "", gniveau:S.ecran==="gage" ? S.gniveau||null : null};
+  var pa = (S.ecran==="paroles" && U && U.id==="paroles") ? paResume() : null;
+  return {attenteGage:S.ecran==="resultat" && !!S.attenteGage, blackjack:bjResume(), casino:csResume(), bombe:bm, curling:cu, paroles:pa, dessin:ds, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, gs:(S.ecran==="gage" && S.gs) ? {etat:S.gs.etat, err:S.gs.err||""} : null, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null, gtexte:S.ecran==="gage" ? String(S.gtexte||"") : "", gniveau:S.ecran==="gage" ? S.gniveau||null : null};
 }
 function diffuser(){
   if(room && !estManette){ room.emit("etat", etat()).catch(function(){}); }
@@ -115,6 +116,7 @@ function brancherTV(){
   room.on("blackjack", function(m){ if(m.data) bjAction(m.data.side, m.data.a); });
   room.on("qui", function(m){ if(m.data && S.ecran==="qui") quiAction(m.data); });
   room.on("curling", function(m){ if(m.data && S.ecran==="curling") cuAction(m.data); });
+  room.on("paroles", function(m){ if(m.data && S.ecran==="paroles") paRepondre(m.data.side, m.data.t); });
   room.on("bombe", function(m){ if(m.data && S.ecran==="bombe") bmRepondre(m.data.side, m.data.i, m.data.ok); });
   room.on("dessin", function(m){ if(m.data && S.ecran==="dessin") dsAction(m.data); });
   room.on("mage", function(m){ if(m.data && S.ecran==="mages") actionMage(m.data.side, m.data.a); });
@@ -140,7 +142,7 @@ var SALLE = null; /* identifiant du salon temps réel */
 $("mBjTirer").onclick = function(){ envoyer("blackjack",{a:"tirer", side:COTE}); };
 $("mBjRester").onclick = function(){ envoyer("blackjack",{a:"rester", side:COTE}); };
 Array.prototype.forEach.call(document.querySelectorAll(".m-vers-banque"), function(b){ b.onclick = function(){ location.href = location.pathname + "#banque"; }; });
-var MV = ["m-attente","m-noms","m-pads","m-course","m-duel","m-gp","m-sumo","m-dessin","m-bombe","m-curling","m-mages","m-uno","m-quiz","m-casino","m-blackjack","m-qui","m-libre","m-gage","m-cadeau","m-ok"];
+var MV = ["m-attente","m-noms","m-pads","m-course","m-duel","m-gp","m-sumo","m-dessin","m-bombe","m-curling","m-paroles","m-mages","m-uno","m-quiz","m-casino","m-blackjack","m-qui","m-libre","m-gage","m-cadeau","m-ok"];
 function rendreUnoManette(u, noms){
   mMontrer("m-uno");
   var box = $("mUnoCorps"); box.innerHTML = "";
@@ -279,6 +281,8 @@ function rendreManette(e){
     mMontrer("m-duel");
   } else if(e.ecran==="gp" || e.ecran==="rallye"){
     mMontrer("m-gp");
+  } else if(e.ecran==="paroles" && e.paroles){
+    rendreParolesManette(e.paroles, noms);
   } else if(e.ecran==="curling"){
     rendreCurlingManette(e.curling);
   } else if(e.ecran==="bombe"){
@@ -370,7 +374,7 @@ function rendreManette(e){
     $("mOk").textContent = e.ecran==="accueil" ? "Jouer" : e.ecran==="modes" ? "Mode classique" : e.ecran==="intro" ? "Lancer la partie" : "Continuer";
   }
   $("mQuitter").hidden = e.ecran==="accueil";
-  $("mPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling"].indexOf(e.ecran)<0;
+  $("mPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles"].indexOf(e.ecran)<0;
   mCdo.attendait = e.ecran==="resultat" && !!e.attenteGage;
   M.ecran = e.ecran;
 }

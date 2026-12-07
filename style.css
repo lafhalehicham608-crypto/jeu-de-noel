@@ -1238,3 +1238,90 @@ button.lb-ligne:hover,button.lb-ligne:focus-visible{transform:none;border-color:
 #accueil .accueil-bas .etat-manette{font-size:clamp(16px,1.6vw,26px);line-height:1.35;color:color-mix(in srgb,var(--fg,#fff) 82%,transparent);margin:0}
 #accueil #etatManette{font-size:clamp(17px,1.75vw,28px);font-weight:800;color:var(--fg,#fff)}
 #accueil .qr-etat{font-size:clamp(14px,1.35vw,22px);font-weight:600}
+
+/* ---------- Connaissez-vous les paroles ? (télé) ---------- */
+#paroles{gap:clamp(12px,2.2vh,26px);--or-pa:#f2c86b}
+.pa-scene{display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,70px);width:min(94vw,1300px)}
+.pa-disque{position:relative;flex:none;width:clamp(120px,22vh,250px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,#1b1b22 0 30%,#0b0b0f 31% 33%,#17171d 34% 100%);
+  box-shadow:0 0 0 2px rgba(242,200,107,.35),0 20px 50px rgba(0,0,0,.6),0 0 60px rgba(242,200,107,.12);
+  animation:paTourne 1.8s linear infinite;animation-play-state:paused}
+#paroles.joue .pa-disque{animation-play-state:running}
+.pa-sillons{position:absolute;inset:6%;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.06) 0 1px,transparent 1px 5px);
+  -webkit-mask:radial-gradient(circle,transparent 34%,#000 35%);mask:radial-gradient(circle,transparent 34%,#000 35%)}
+.pa-sillons::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 12%,rgba(255,255,255,.18) 16%,transparent 22% 62%,rgba(255,255,255,.12) 66%,transparent 72%)}
+.pa-etiquette{position:absolute;inset:33%;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:clamp(20px,4vh,46px);
+  background:radial-gradient(circle at 40% 35%,#ffe3a0,var(--or-pa) 45%,#a8823f);box-shadow:inset 0 0 0 3px rgba(0,0,0,.25)}
+@keyframes paTourne{to{transform:rotate(360deg)}}
+.pa-info{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(4px,.8vh,10px);min-width:0;text-align:left}
+.pa-artiste{margin:0;font-size:clamp(16px,1.8vw,30px);letter-spacing:.2em;text-transform:uppercase;color:var(--or-pa);font-weight:700}
+.pa-titre{margin:0;font-size:clamp(34px,5.2vw,92px);font-weight:800;line-height:1.02;text-wrap:balance;text-shadow:0 0 40px rgba(242,200,107,.25)}
+.pa-eq{display:flex;align-items:flex-end;gap:clamp(4px,.5vw,9px);height:clamp(26px,5vh,56px);margin-top:4px}
+.pa-eq i{width:clamp(6px,.7vw,12px);height:18%;border-radius:4px;background:linear-gradient(to top,var(--or-pa),#fff3cf);opacity:.35;transition:height .3s}
+#paroles.joue .pa-eq i{opacity:1;animation:paEq .9s ease-in-out infinite alternate}
+#paroles.joue .pa-eq i:nth-child(2n){animation-duration:.62s} #paroles.joue .pa-eq i:nth-child(3n){animation-duration:.78s;animation-delay:-.3s} #paroles.joue .pa-eq i:nth-child(5n){animation-duration:.5s;animation-delay:-.15s}
+@keyframes paEq{from{height:15%}to{height:100%}}
+#paroles[data-phase="intro"] .pa-titre{animation:paArrive .8s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes paArrive{from{opacity:0;transform:translateY(20px) scale(.96)}}
+/* les trous à remplir */
+.pa-trous{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1vw,16px) clamp(8px,.9vw,14px);width:min(92vw,1400px)}
+.pa-trou{display:inline-flex;align-items:center;justify-content:center;min-width:calc(var(--l,4) * clamp(13px,1.35vw,26px));height:clamp(40px,6.5vh,72px);padding:0 .3em;
+  border-bottom:4px solid var(--or-pa);border-radius:6px 6px 2px 2px;background:rgba(242,200,107,.07);font-size:clamp(22px,2.9vw,50px);font-weight:800;color:var(--or-pa);
+  animation:paTrou .45s var(--d,0s) cubic-bezier(.2,1.3,.4,1) both}
+@keyframes paTrou{from{opacity:0;transform:translateY(12px) scaleX(.6)}}
+.pa-trou.vu{background:rgba(242,200,107,.16);border-bottom-color:#fff3cf;animation:paVu .6s var(--d,0s) cubic-bezier(.2,1.3,.4,1) both}
+@keyframes paVu{from{transform:rotateX(90deg);opacity:0}}
+#paroles[data-phase="saisie"] .pa-titre{font-size:clamp(26px,3.4vw,60px)}
+#paroles[data-phase="saisie"] .pa-disque,#paroles[data-phase="revele"] .pa-disque{width:clamp(90px,14vh,170px)}
+#paroles[data-phase="revele"] .pa-titre{font-size:clamp(24px,3vw,52px)}
+/* les réponses */
+.pa-reps{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,36px);width:min(94vw,1500px)}
+.pa-rep{--c:var(--bleu);padding:clamp(12px,1.6vh,22px) clamp(14px,1.6vw,28px);border-radius:20px;border:2px solid color-mix(in srgb,var(--c) 60%,transparent);
+  background:color-mix(in srgb,var(--c) 9%,rgba(0,0,0,.35));text-align:left;animation:resApparait .6s .3s cubic-bezier(.2,1.2,.4,1) both}
+.pa-rep.v{--c:var(--violet);animation-delay:.45s}
+.pa-rep-tete{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+.pa-rep-nom{font-weight:800;color:var(--c);font-size:clamp(18px,1.9vw,32px)}
+.pa-rep-pts{font-weight:900;font-size:clamp(24px,2.6vw,46px)}
+.pa-rep-txt{margin:0;font-size:clamp(19px,2vw,36px);line-height:1.35;font-weight:600}
+.pa-rep-txt .ok,.m-pa-rep .ok{color:#5fe39a} .pa-rep-txt .ko,.m-pa-rep .ko{color:#ff6b7d;text-decoration:line-through;text-decoration-thickness:2px;opacity:.85}
+.pa-vide{color:var(--mute);font-style:italic}
+.pa-msg{font-size:clamp(17px,1.8vw,30px)!important;color:var(--fg)!important;min-height:1.3em}
+#paPlay{font-size:clamp(18px,1.8vw,30px)}
+#paroles .cotes span{font-size:clamp(17px,1.7vw,28px)}
+.pa-lecteur{position:fixed;right:10px;bottom:10px;width:200px;height:113px;opacity:0;pointer-events:none;z-index:-1}
+.pa-lecteur iframe{width:200px;height:113px;border:0}
+
+/* ---------- Banque › Paroles (éditeur) ---------- */
+.ch-ligne{display:flex;gap:10px;flex-wrap:wrap}
+.ch-ligne input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.6em .8em}
+.ch-temps label{flex:1 1 200px;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
+.ch-temps input{flex:1;max-width:110px;text-align:center}
+.ch-ecoute{align-items:center;flex-wrap:wrap;gap:8px}
+#chTemps{font-variant-numeric:tabular-nums;font-weight:700;color:var(--fg)}
+.ch-lecteur{width:min(100%,520px);aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.ch-lecteur iframe,.ch-lecteur > div{width:100%;height:100%;border:0}
+#chParoles{font:inherit;font-size:16px}
+.ch-liste{display:flex;flex-direction:column;gap:8px}
+.ch-artiste{margin:10px 0 2px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#f2c86b}
+.ch-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:.7em 1em;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
+.ch-item.incomplet{border-style:dashed;opacity:.8}
+.ch-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ch-item .row{flex:none}
+button.mini.danger{border-color:var(--danger);color:var(--danger)}
+
+/* ---------- Connaissez-vous les paroles ? (téléphone) ---------- */
+.m-pa{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.m-pa-chanson{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px}
+.m-pa-artiste{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#f2c86b;font-weight:700}
+.m-pa-titre{font-size:26px;line-height:1.1}
+.m-pa-eq{display:flex;align-items:flex-end;gap:6px;height:60px}
+.m-pa-eq i{width:10px;border-radius:4px;background:linear-gradient(to top,#f2c86b,#fff3cf);animation:paEq .8s ease-in-out infinite alternate}
+.m-pa-eq i:nth-child(2n){animation-duration:.55s} .m-pa-eq i:nth-child(3n){animation-duration:.7s;animation-delay:-.3s}
+.m-pa-aide{margin:0;text-align:center;font-size:17px;color:var(--fg)}
+.m-pa-txt{width:100%;box-sizing:border-box;font:inherit;font-size:20px;line-height:1.35;color:var(--fg);background:rgba(0,0,0,.35);border:2px solid #f2c86b;border-radius:16px;padding:.6em .8em;resize:none}
+.m-pa-chrono{margin:0;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mute)} .m-pa-chrono.urgent{color:#ff6b7d}
+.m-pa-score{margin:0;font-size:40px;font-weight:900}
+.m-pa-rep{margin:0;font-size:20px;line-height:1.4;text-align:center}
+.m-pa-label{margin:6px 0 0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.m-pa-vrai{margin:0;font-size:19px;line-height:1.4;text-align:center;color:#f2c86b;font-weight:700}
+@media (prefers-reduced-motion:reduce){.pa-disque,.pa-eq i,.m-pa-eq i,.pa-trou{animation:none!important}}

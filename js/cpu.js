@@ -2,7 +2,7 @@
    Quand il est activé, le CPU joue le côté Elle ("v") dans tous les mini-jeux sauf Dessine-moi et Qui est-ce ?
    (il faut un humain pour dessiner ou répondre). Il passe par les mêmes entrées qu'un téléphone. */
 "use strict";
-var CPU_SANS = ["dessin","qui"];   /* jeux impossibles contre le CPU : sautés à la roulette */
+var CPU_SANS = ["dessin","qui","paroles"];   /* jeux impossibles contre le CPU : sautés à la roulette */
 var CPU = {s:"v", jeu:null, m:{}};
 function cpuActif(){ return S.cpu==="v"; }
 function cpuReset(){

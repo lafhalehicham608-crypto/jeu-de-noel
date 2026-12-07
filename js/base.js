@@ -46,7 +46,8 @@ var JEUX = [
   {id:"blackjack", type:"Cartes", nom:"Blackjack", ic:"♠️"},
   {id:"qui",     type:"Déduction", nom:"Qui est-ce ?", ic:"🕵️"},
   {id:"mages",   type:"Combat", nom:"Duel de mages", ic:"🪄"},
-  {id:"curling", type:"Adresse", nom:"Curling de Noël", ic:"🥌"}
+  {id:"curling", type:"Adresse", nom:"Curling de Noël", ic:"🥌"},
+  {id:"paroles", type:"Musique", nom:"Connaissez-vous les paroles ?", ic:"🎤"}
 ];
 var VALEURS = {11:"V",12:"D",13:"R",14:"A"};
 
@@ -103,7 +104,7 @@ function brancherDb(){
     rendreBanque();
   }, function(){ clearTimeout(t); banqueEtat = "erreur"; rendreBanque(); });
   chargerAvatars();
-  brancherPersos();
+  brancherPersos(); brancherParoles();
 }
 function nomPour(p){ return p==="lui" ? "Lui" : "Elle"; }
 
