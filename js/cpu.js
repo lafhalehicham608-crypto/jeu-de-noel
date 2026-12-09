@@ -34,7 +34,7 @@ function majCpuBouton(){
 setInterval(function(){
   if(!cpuActif() || estManette) return;
   var J = S.jeu;
-  if(!J || ["reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","bombe","quiz","casino","blackjack","mages","curling"].indexOf(S.ecran)<0){
+  if(!J || ["reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","bombe","quiz","casino","blackjack","mages","curling","pileface"].indexOf(S.ecran)<0){
     if(CPU.jeu){ cpuReset(); } return;
   }
   if(CPU.jeu!==J){ cpuReset(); CPU.jeu = J; }
@@ -42,6 +42,7 @@ setInterval(function(){
   try{
     if(S.ecran==="reflexe") cpuReflexe(J, M, t);
     else if(S.ecran==="carte") cpuCarte(J, M, t);
+    else if(S.ecran==="pileface") cpuPileFace(J, M, t);
     else if(S.ecran==="chrono") cpuChrono(J, M, t);
     else if(S.ecran==="course") cpuCourse(J);
     else if(S.ecran==="uno") cpuUno(J, M, t);
@@ -68,6 +69,11 @@ function cpuCarte(J, M, t){
   if(J.phase!=="tirage" || J.c.v!==null){ M.quand = 0; return; }
   if(!M.quand) M.quand = t + cpuAlea(700, 1600);
   if(t>=M.quand){ M.quand = 0; appui("v"); }
+}
+function cpuPileFace(J, M, t){
+  if(J.phase!=="choix" || J.qui!=="v"){ M.quand = 0; return; }
+  if(!M.quand) M.quand = t + cpuAlea(800, 1700);
+  if(t>=M.quand){ M.quand = 0; pfChoisir("v", Math.random()<0.5 ? "pile" : "face"); }
 }
 function cpuChrono(J, M, t){
   if(J.phase!=="go" || J.t.v!==null) return;

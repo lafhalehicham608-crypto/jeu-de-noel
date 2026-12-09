@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"91", date:"9 décembre", titre:"Nouveau mini-jeu : Pile ou face", img:"",
+    points:["Un joueur annonce Pile ou Face sur son téléphone, à tour de rôle",
+            "Une vraie pièce de 1 € est lancée en 3D : bonne réponse, il gagne ; mauvaise, il perd",
+            "Jouable aussi contre le CPU, et dans le Labo"] },
   { v:"90", date:"7 décembre", titre:"Les paroles se trouvent toutes seules", img:"",
     points:["Dans Banque à gages › Paroles, donne juste le titre et le lien YouTube : le site trouve les paroles tout seul, sans te les montrer",
             "Pendant la partie, la musique se coupe à un moment tiré au hasard : jamais deux fois la même coupure de suite",

@@ -1,7 +1,7 @@
 /* Le Jeu de Noël · Écrans de la télé : accueil, joueurs, modes, intro de partie, roulette des mini-jeux */
 "use strict";
 /* ---------- Affichage TV ---------- */
-var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","libre","resultat","classe","gage","fin","banque","chansons","persos","labo"];
+var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface","libre","resultat","classe","gage","fin","banque","chansons","persos","labo"];
 function montrer(id){
   gen++;
   if(id!=="gage" && typeof sonDetruire==="function" && S.gs){ sonDetruire(); S.gs = null; }
@@ -9,11 +9,11 @@ function montrer(id){
   document.body.setAttribute("data-ecran", id);
   document.body.classList.toggle("ecran-canvas", ["course","duel","gp","rallye","sumo","mages","bombe","blackjack","curling"].indexOf(id)>=0);
   ECRANS.forEach(function(e){$(e).hidden = e!==id});
-  $("hud").hidden = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","libre","resultat","classe","gage","modes","labo","fin"].indexOf(id)<0;
+  $("hud").hidden = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface","libre","resultat","classe","gage","modes","labo","fin"].indexOf(id)<0;
   if($("hud").hidden && !$("verresPanneau").hidden) fermerVerres();
   if(id!=="gage") neon(null);
   $("btnQuitter").hidden = id==="accueil" || id==="banque" || id==="persos";
-  $("btnPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles"].indexOf(id)<0;
+  $("btnPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface"].indexOf(id)<0;
   $("btnPasserMinuteur").hidden = true; $("btnPasser").classList.remove("confirme"); $("btnPasser").textContent = "Passer ce jeu";
   annulerQuitter();
   majHud();
@@ -53,7 +53,7 @@ function majHud(){
 }
 var hudPrec = {b:0, v:0};
 /* Passer un mini-jeu : on joue à un jeu libre dans la vraie vie et on désigne le gagnant */
-var ECRANS_JEUX = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles"];
+var ECRANS_JEUX = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface"];
 function passerJeu(){
   if(ECRANS_JEUX.indexOf(S.ecran)<0) return;
   S.jeu = null; touches = {}; DIRK = {b:0,v:0};
@@ -373,7 +373,7 @@ function fige(choix){
   }
   plus_tard(function(){ demarrer(JEUX[choix].id); }, 2100);
 }
-function demarrer(id){ if(id==="paroles") paroles(); else if(id==="curling") curling(); else if(id==="blackjack") blackjack(); else if(id==="casino") casino(); else if(id==="reflexe") reflexe(); else if(id==="chrono") chrono(); else if(id==="course") course(); else if(id==="uno") uno(); else if(id==="duel") duel(); else if(id==="gp") grandprix(); else if(id==="rallye") rallye(); else if(id==="sumo") sumo(); else if(id==="dessin") dessin(); else if(id==="bombe") bombe(); else if(id==="quiz") quiz(); else if(id==="qui") qui(); else if(id==="mages") mages(); else carteHaute(); }
+function demarrer(id){ if(id==="pileface") pileFace(); else if(id==="paroles") paroles(); else if(id==="curling") curling(); else if(id==="blackjack") blackjack(); else if(id==="casino") casino(); else if(id==="reflexe") reflexe(); else if(id==="chrono") chrono(); else if(id==="course") course(); else if(id==="uno") uno(); else if(id==="duel") duel(); else if(id==="gp") grandprix(); else if(id==="rallye") rallye(); else if(id==="sumo") sumo(); else if(id==="dessin") dessin(); else if(id==="bombe") bombe(); else if(id==="quiz") quiz(); else if(id==="qui") qui(); else if(id==="mages") mages(); else carteHaute(); }
 
 /* ---------- Visuel : 1 (néon), 2 (nuit dorée), ou 3 (velours & gui) ---------- */
 function visuelActuel(){ return document.documentElement.getAttribute("data-visuel")||"2"; }

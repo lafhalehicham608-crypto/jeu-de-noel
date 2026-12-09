@@ -47,7 +47,8 @@ var JEUX = [
   {id:"qui",     type:"Déduction", nom:"Qui est-ce ?", ic:"🕵️"},
   {id:"mages",   type:"Combat", nom:"Duel de mages", ic:"🪄"},
   {id:"curling", type:"Adresse", nom:"Curling de Noël", ic:"🥌"},
-  {id:"paroles", type:"Musique", nom:"Connaissez-vous les paroles ?", ic:"🎤"}
+  {id:"paroles", type:"Musique", nom:"Connaissez-vous les paroles ?", ic:"🎤"},
+  {id:"pileface", type:"Chance", nom:"Pile ou face", ic:"🪙"}
 ];
 var VALEURS = {11:"V",12:"D",13:"R",14:"A"};
 

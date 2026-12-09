@@ -14,12 +14,52 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=90">
-<link rel="stylesheet" href="visuel-2.css?v=90">
-<link rel="stylesheet" href="visuel-3.css?v=90">
+<link rel="stylesheet" href="style.css?v=91">
+<link rel="stylesheet" href="visuel-2.css?v=91">
+<link rel="stylesheet" href="visuel-3.css?v=91">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}</script>
 </head>
 <body>
+  <svg class="pf-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="euOr" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#fff3bf"/><stop offset=".35" stop-color="#e6c56d"/><stop offset=".72" stop-color="#b89133"/><stop offset="1" stop-color="#7d5f19"/></radialGradient>
+      <radialGradient id="euArgent" cx="38%" cy="32%" r="80%"><stop offset="0" stop-color="#ffffff"/><stop offset=".38" stop-color="#dfe3e8"/><stop offset=".75" stop-color="#abb1ba"/><stop offset="1" stop-color="#80868f"/></radialGradient>
+      <linearGradient id="euMotif" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4f6f8"/><stop offset="1" stop-color="#9aa0a9"/></linearGradient>
+      <linearGradient id="euMotifOr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset="1" stop-color="#9c7a24"/></linearGradient>
+      <filter id="euRelief" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="-.7" dy="-.7" stdDeviation=".3" flood-color="#fff" flood-opacity=".9"/><feDropShadow dx=".9" dy=".9" stdDeviation=".4" flood-color="#2a2a2a" flood-opacity=".55"/></filter>
+      <clipPath id="euCouronne"><path d="M100 2a98 98 0 1 0 .01 0zM100 34a66 66 0 1 1-.01 0z" clip-rule="evenodd"/></clipPath>
+      <path id="euEtoile" d="M0-5 1.18-1.62 4.76-1.55 1.9.62 2.94 4.05 0 2 -2.94 4.05 -1.9.62 -4.76-1.55 -1.18-1.62z"/>
+      <symbol id="euroPile" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="98" fill="url(#euOr)"/>
+        <g clip-path="url(#euCouronne)" id="euLignes" stroke="#8a6a1e" stroke-width="1.6" opacity=".75"></g>
+        <g id="euEtoilesPile" fill="url(#euMotifOr)" filter="url(#euRelief)"></g>
+        <circle cx="100" cy="100" r="66" fill="url(#euArgent)" stroke="#7d838c" stroke-width="1.2"/>
+        <g filter="url(#euRelief)" fill="#868c95">
+          <text x="84" y="138" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="96">1</text>
+          <text x="140" y="120" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="15" letter-spacing=".5">EURO</text>
+          <path d="M122 128h36M122 133h30" stroke="#868c95" stroke-width="1.6"/>
+        </g>
+        <circle cx="100" cy="100" r="97" fill="none" stroke="#6b5214" stroke-width="2"/>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#fff3bf" stroke-width=".8" opacity=".6"/>
+      </symbol>
+      <symbol id="euroFace" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="98" fill="url(#euOr)"/>
+        <g id="euEtoilesFace" fill="url(#euMotifOr)" filter="url(#euRelief)"></g>
+        <circle cx="100" cy="100" r="66" fill="url(#euArgent)" stroke="#7d838c" stroke-width="1.2"/>
+        <g filter="url(#euRelief)">
+          <path d="M100 42 150 71v58l-50 29-50-29V71z" fill="none" stroke="#868c95" stroke-width="2.4"/>
+          <g id="euFeuillage" stroke="#868c95" stroke-width="2.2" stroke-linecap="round"></g>
+          <path d="M100 136V100M100 110l-12-10M100 106l13-11M100 118l-9-7M100 116l10-8" stroke="#868c95" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+          <path d="M84 138q16-5 32 0" stroke="#868c95" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <text x="69" y="124" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="20" fill="#868c95">R</text>
+          <text x="131" y="124" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="20" fill="#868c95">F</text>
+          <text x="100" y="150" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="9" fill="#868c95">2026</text>
+        </g>
+        <circle cx="100" cy="100" r="97" fill="none" stroke="#6b5214" stroke-width="2"/>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#fff3bf" stroke-width=".8" opacity=".6"/>
+      </symbol>
+    </defs>
+  </svg>
 <div id="decor" aria-hidden="true"><div class="satin"></div><div class="neige n2"></div><div class="neige n1"></div><div class="coeurs" id="decorCoeurs"></div><div class="dentelle haut"></div><div class="dentelle bas"></div><div class="gui"><svg viewBox="0 0 120 170" xmlns="http://www.w3.org/2000/svg"><path d="M60 0V58" stroke="#d9b46e" stroke-width="1.5"/>
 <g fill="#b98d44"><path d="M60 70C38 58 20 64 14 78c16 6 34 2 46-8Z"/><path d="M60 70C82 58 100 64 106 78c-16 6-34 2-46-8Z"/><path d="M60 74C46 92 44 112 52 126c10-12 14-32 8-52Z" fill="#e2c07c"/><path d="M60 74C74 92 76 112 68 126c-10-12-14-32-8-52Z" fill="#9c7a3c"/><path d="M58 72C36 80 26 98 28 114c14-6 26-22 30-42Z" fill="#e2c07c"/><path d="M62 72C84 80 94 98 92 114c-14-6-26-22-30-42Z" fill="#9c7a3c"/></g>
 <g fill="none" stroke="#5e4720" stroke-width="1.2" opacity=".7"><path d="M60 70Q36 66 18 77M60 70Q84 66 102 77M60 76Q50 100 53 122M60 76Q70 100 67 122"/></g>
@@ -169,6 +209,22 @@
     <p class="mega" id="rfTexte"></p>
     <p class="sub" id="rfSub"></p>
     <div class="cotes"><span class="cb" id="rfB"></span><span class="cv" id="rfV"></span></div>
+  </section>
+
+  <section class="screen" id="pileface" hidden>
+    <p class="eyebrow">Chance · pile ou face</p>
+    <p class="pf-titre" id="pfTitre"></p>
+    <div class="pf-scene">
+      <div class="pf-ombre" id="pfOmbre"></div>
+      <div class="pf-lancer" id="pfLancer">
+        <div class="pf-piece" id="pfPiece">
+          <div class="pf-cote pf-face"><svg viewBox="0 0 200 200" aria-label="Face"><use href="#euroFace"/></svg></div>
+          <div class="pf-cote pf-pile"><svg viewBox="0 0 200 200" aria-label="Pile"><use href="#euroPile"/></svg></div>
+        </div>
+      </div>
+    </div>
+    <div class="row pf-boutons" id="pfBoutons"><button class="plein" id="pfPile">Pile · 1 €</button><button class="plein" id="pfFace">Face · l'arbre</button></div>
+    <p class="sub" id="pfSub"></p>
   </section>
 
   <section class="screen" id="carte" hidden>
@@ -643,6 +699,10 @@
     <p class="eyebrow" id="mPaInfo"></p>
     <div class="m-pa" id="mPaCorps"></div>
   </section>
+  <section class="screen" id="m-pileface" hidden>
+    <p class="eyebrow">Pile ou face</p>
+    <div class="m-pf" id="mPfCorps"></div>
+  </section>
   <section class="screen" id="m-quiz" hidden>
     <p class="eyebrow" id="mQzInfo"></p>
     <p class="sub" id="mQzQ"></p>
@@ -693,32 +753,33 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=90"></script>
-<script src="js/classes.js?v=90"></script>
-<script src="js/son.js?v=90"></script>
-<script src="js/base.js?v=90"></script>
-<script src="js/tv.js?v=90"></script>
-<script src="js/nouveautes.js?v=90"></script>
-<script src="js/jeux/quiz.js?v=90"></script>
-<script src="js/jeux/casino.js?v=90"></script>
-<script src="js/jeux/blackjack.js?v=90"></script>
-<script src="js/personnages.js?v=90"></script>
-<script src="js/jeux/qui-est-ce.js?v=90"></script>
-<script src="js/jeux/mages.js?v=90"></script>
-<script src="js/joystick.js?v=90"></script>
-<script src="js/jeux/classiques.js?v=90"></script>
-<script src="js/jeux/bolides.js?v=90"></script>
-<script src="js/jeux/grandprix.js?v=90"></script>
-<script src="js/jeux/rallye.js?v=90"></script>
-<script src="js/jeux/sumo.js?v=90"></script>
-<script src="js/jeux/dessin.js?v=90"></script>
-<script src="js/jeux/bombe.js?v=90"></script>
-<script src="js/jeux/curling.js?v=90"></script>
-<script src="js/jeux/paroles.js?v=90"></script>
-<script src="js/gage.js?v=90"></script>
-<script src="js/labo.js?v=90"></script>
-<script src="js/cpu.js?v=90"></script>
-<script src="js/manette.js?v=90"></script>
-<script src="js/demarrage.js?v=90"></script>
+<script src="config.js?v=91"></script>
+<script src="js/classes.js?v=91"></script>
+<script src="js/son.js?v=91"></script>
+<script src="js/base.js?v=91"></script>
+<script src="js/tv.js?v=91"></script>
+<script src="js/nouveautes.js?v=91"></script>
+<script src="js/jeux/quiz.js?v=91"></script>
+<script src="js/jeux/casino.js?v=91"></script>
+<script src="js/jeux/blackjack.js?v=91"></script>
+<script src="js/personnages.js?v=91"></script>
+<script src="js/jeux/qui-est-ce.js?v=91"></script>
+<script src="js/jeux/mages.js?v=91"></script>
+<script src="js/joystick.js?v=91"></script>
+<script src="js/jeux/classiques.js?v=91"></script>
+<script src="js/jeux/bolides.js?v=91"></script>
+<script src="js/jeux/grandprix.js?v=91"></script>
+<script src="js/jeux/rallye.js?v=91"></script>
+<script src="js/jeux/sumo.js?v=91"></script>
+<script src="js/jeux/dessin.js?v=91"></script>
+<script src="js/jeux/bombe.js?v=91"></script>
+<script src="js/jeux/curling.js?v=91"></script>
+<script src="js/jeux/paroles.js?v=91"></script>
+<script src="js/jeux/pileface.js?v=91"></script>
+<script src="js/gage.js?v=91"></script>
+<script src="js/labo.js?v=91"></script>
+<script src="js/cpu.js?v=91"></script>
+<script src="js/manette.js?v=91"></script>
+<script src="js/demarrage.js?v=91"></script>
 </body>
 </html>
