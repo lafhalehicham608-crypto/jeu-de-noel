@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"94", date:"11 décembre", titre:"Connexion par code", img:"",
+    points:["Plus de QR code : sur la télé, touche « Code » sous ton nom",
+            "Tape ce code dans l'appli du téléphone pour le connecter (majuscules ou minuscules, espaces au choix)",
+            "Les téléphones déjà connectés le restent"] },
   { v:"93", date:"11 décembre", titre:"Nouvelle classe : Provocation", img:"",
     points:["La roue des classes a une 13e case : 😈 Provocation",
             "Range tes gages dans cette classe depuis la Banque à gages : la case sort dès qu'elle a des gages"] },

@@ -12,7 +12,7 @@ Site en ligne : https://lafhalehicham608-crypto.github.io/jeu-de-noel/
 
 ## 1. Comment on joue
 
-1. **Accueil (télé)** : bouton JOUER et deux QR codes, **Lui** (bleu) et **Elle** (violet). Chacun scanne le sien : son téléphone devient sa manette.
+1. **Accueil (télé)** : bouton JOUER et deux boutons « Code », **Lui** (bleu) et **Elle** (violet). Le code (L ou E + l'identifiant de la salle) se tape dans l'appli du téléphone, qui devient la manette.
 2. **Joueurs** : chacun tape son prénom sur son téléphone et appuie sur « Valider · je suis prêt ». Quand les deux sont prêts, la partie classique démarre seule après 3 secondes (« Modifier mon prénom » annule). Le bouton « C'est parti » de la télé mène toujours aux modes.
 3. **Modes** : mode classique, banque à gages, et le **Labo**.
    - Le Labo est rangé en 4 onglets : **🎮 Mini-jeux** (réglages juste au-dessus : après le jeu, niveau, CPU, élément des mages), **🎁 Types de gage** (un exemple par option, ou un gage tiré de la banque), **📒 Tous mes gages** (toute la banque d'un joueur, derrière son code, filtrable par niveau, classe et mot-clé : on clique sur un gage précis pour le simuler comme s'il venait de tomber) et **🖥 Autres écrans**. On revient toujours sur l'onglet d'où l'on vient.
@@ -148,9 +148,9 @@ Les scripts sont de simples fichiers chargés dans l'ordre par `index.html` et p
 
 ## 4. Règles pour modifier le site
 
-1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=93` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
+1. **Changer la version à chaque publication**, sinon télés et téléphones gardent l'ancienne en mémoire : remplacer partout `?v=94` dans `index.html` (et dans `visuel-2.css` pour le fond) et `VERSION_SITE` dans `js/demarrage.js` par le numéro suivant. Les images de `img/` prennent la version du script qui les charge. Les téléphones se rechargent tout seuls quand la télé a une version plus récente.
 2. **Ne pas changer** les chemins Firebase ni le calcul de l'empreinte, sinon les données deviennent introuvables.
-3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les liens des QR codes), via le Labo : au moins le mini-jeu modifié et un gage.
+3. **Tester avant de jouer** : télé + deux téléphones (ou deux onglets avec les codes de connexion), via le Labo : au moins le mini-jeu modifié et un gage.
 4. **Ne pas modifier en même temps** que l'autre personne.
 5. **Rien de personnel dans le dépôt** : il est public.
 6. Publication : un commit sur `main` ; GitHub Pages met le site à jour en une minute environ.

@@ -1363,3 +1363,12 @@ html[data-visuel] .m-pf-btn::before,html[data-visuel] .m-pf-btn::after{content:n
 @keyframes mPfTourne{50%{transform:scaleY(.08)}}
 .m-pf-res{margin:0;font-size:40px;font-weight:900} .m-pf-res.ok{color:#5fe39a} .m-pf-res.ko{color:#ff6b7d}
 @media (prefers-reduced-motion:reduce){.pf-piece,.m-pf-piece{animation:none!important}}
+
+/* ---------- Code de connexion (remplace le QR code) ---------- */
+.qr-joueur .code-btn{margin-top:2px}
+.code-val{font-family:ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;font-weight:700;color:#fff;background:rgba(0,0,0,.45);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);
+  border-radius:12px;padding:.45em .7em;font-size:clamp(16px,1.7vw,30px);letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}
+.m-code{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(100%,360px);margin:6px auto}
+.m-code label{font-size:14px;color:var(--mute);text-align:center}
+.m-code input{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:20px;text-align:center;letter-spacing:.05em;padding:14px 10px;border-radius:14px}
+.m-code-err{margin:0;color:#ff8a9a;font-size:14px;text-align:center}

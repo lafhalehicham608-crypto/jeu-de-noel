@@ -4,7 +4,7 @@
 if(estManette){ $("tv").hidden = true; $("manette").hidden = false; document.body.style.overflow = "hidden"; }
 else { montrer("accueil"); }
 
-var VERSION_SITE = "93";
+var VERSION_SITE = "94";
 /* Mise en mémoire du site (sw.js) : ouverture quasi instantanée et tient les petites coupures de wifi.
    Pas en local (sauf ?sw=1) pour ne pas garder d'anciens fichiers pendant les essais. */
 (function(){
@@ -81,12 +81,29 @@ function SalonRT(id, role){
   return api;
 }
 function idAleatoire(){ return "jdn"+Math.random().toString(36).slice(2,12)+Math.random().toString(36).slice(2,8); }
-function afficherQR(id){
+/* Code de connexion : « L » (Lui) ou « E » (Elle) + l'identifiant de la salle, en groupes de 4.
+   Il contient la même chose que l'ancien QR code : la télé et le joueur. */
+function codeConnexion(id, c){
+  var corps = id.replace(/^jdn/, "").toLowerCase();
+  return (c==="b" ? "L" : "E")+" · "+corps.replace(/(.{4})(?=.)/g, "$1 ");
+}
+function lireCodeConnexion(txt){
+  var t = String(txt||"").toLowerCase().replace(/[^a-z0-9]/g, "");
+  var j = t.charAt(0)==="l" ? "b" : t.charAt(0)==="e" ? "v" : null, corps = t.slice(1);
+  if(!j || corps.length < 9 || corps.length > 30) return null;
+  return {id:"jdn"+corps, j:j};
+}
+var codeMasque = {};
+function afficherCodes(id){
   ["b","v"].forEach(function(c){
-    var url = location.origin + location.pathname + "?v=" + VERSION_SITE + "#manette=" + id + "&j=" + c;
-    var box = $(c==="b"?"qrB":"qrV"); box.innerHTML = "";
-    if(window.QRCode){ try{ new QRCode(box, {text:url, width:220, height:220, colorDark:"#000000", colorLight:"#ffffff", correctLevel:QRCode.CorrectLevel.M}); }catch(e){} }
-    box.title = url;
+    var X = c==="b" ? "B" : "V", val = $("code"+X), bt = $("codeBtn"+X);
+    val.textContent = codeConnexion(id, c);
+    bt.onclick = function(){
+      var ouvert = val.hidden;
+      val.hidden = !ouvert; bt.textContent = ouvert ? "Cacher" : "Code"; bt.setAttribute("aria-expanded", String(ouvert));
+      clearTimeout(codeMasque[c]);
+      if(ouvert) codeMasque[c] = setTimeout(function(){ val.hidden = true; bt.textContent = "Code"; bt.setAttribute("aria-expanded","false"); }, 90000);
+    };
   });
 }
 function firebaseOK(){
@@ -108,7 +125,7 @@ function demarrerTV(){
   room.onActif = function(a){ ov.hidden = a; if(a) diffuser(); };
   brancherTV();
   room.presence({role:"tv"});
-  afficherQR(id);
+  afficherCodes(id);
   majEtatManette();
 }
 function lireHash(){
@@ -116,6 +133,18 @@ function lireHash(){
   location.hash.replace(/^#/, "").split("&").forEach(function(kv){ var p = kv.split("="); if(p[0]) o[p[0]] = decodeURIComponent(p[1]||""); });
   return o;
 }
+/* Saisie du code sur le téléphone : on garde la télé et le joueur, puis on relance la manette */
+(function(){
+  var f = $("mCodeForm"); if(!f) return;
+  f.onsubmit = function(e){
+    e.preventDefault();
+    var r = lireCodeConnexion($("mCode").value), err = $("mCodeErr");
+    if(!r){ err.hidden = false; err.textContent = "Code incomplet : il commence par L ou E, suivi de lettres et de chiffres."; return; }
+    try{ localStorage.setItem("jdn-manette", JSON.stringify(r)); }catch(er){}
+    try{ history.replaceState(null, "", location.pathname+"?m="+r.id+"&j="+r.j+"#manette="+r.id+"&j="+r.j); }catch(er){}
+    location.reload();
+  };
+})();
 function demarrerManette(){
   var h = lireHash();
   /* Appli installée : on retrouve la dernière télé et le dernier joueur de ce téléphone */
@@ -125,6 +154,7 @@ function demarrerManette(){
   var id = (h.manette || "").replace(/[^a-z0-9]/gi, "");
   COTE = h.j==="b" || h.j==="v" ? h.j : null;
   if(id && !COTE){
+    $("mCodeForm").hidden = true;
     $("mAttTitre").textContent = "Qui es-tu ?";
     $("mAttSub").textContent = "Choisis ton joueur pour cette manette.";
     var ch = el("div","m-choix-cote");
@@ -133,8 +163,8 @@ function demarrerManette(){
     return;
   }
   if(!id || id.length < 12 || !firebaseOK() || !firebase.database){
-    $("mAttTitre").textContent = "Scanne le QR code";
-    $("mAttSub").textContent = "Ouvre le jeu sur la télé et scanne le code affiché sur l'écran d'accueil.";
+    $("mAttTitre").textContent = "Entre le code de la télé";
+    $("mAttSub").textContent = "Sur la télé, touche « Code » sous ton nom, puis tape-le ici.";
     return;
   }
   /* Ce téléphone ne garde que les commandes de son joueur */
@@ -147,13 +177,14 @@ function demarrerManette(){
   try{ history.replaceState(null, "", location.pathname+"?m="+id+"&j="+COTE+"#manette="+id+"&j="+COTE); }catch(e){}
   room = SalonRT(id, "tel_"+COTE); SALLE = id;
   brancherManette();
+  $("mCodeForm").hidden = true;
   $("mAttTitre").textContent = "Recherche de la télé…";
   $("mAttSub").textContent = "Garde le jeu ouvert sur la télé.";
   var t = setTimeout(function(){
-    if(!room.peers().length){ $("mAttTitre").textContent = "Télé introuvable"; $("mAttSub").textContent = "Vérifie que le jeu est ouvert sur la télé, puis scanne à nouveau son QR code."; }
+    if(!room.peers().length){ $("mAttTitre").textContent = "Télé introuvable"; $("mCodeForm").hidden = false; $("mAttSub").textContent = "Vérifie que le jeu est ouvert sur la télé, ou entre à nouveau son code."; }
   }, 6000);
-  room.onOpen = function(){ clearTimeout(t); $("mAttTitre").textContent = "Manette connectée"; $("mAttSub").textContent = "Regarde la télé."; };
-  room.onClose = function(){ mMontrer("m-attente"); M.ecran = null; $("mAttTitre").textContent = "Télé déconnectée"; $("mAttSub").textContent = "La manette se reconnectera dès que le jeu sera rouvert sur la télé."; };
+  room.onOpen = function(){ clearTimeout(t); $("mCodeForm").hidden = true; $("mAttTitre").textContent = "Manette connectée"; $("mAttSub").textContent = "Regarde la télé."; };
+  room.onClose = function(){ mMontrer("m-attente"); M.ecran = null; $("mCodeForm").hidden = false; $("mAttTitre").textContent = "Télé déconnectée"; $("mAttSub").textContent = "La manette se reconnectera dès que le jeu sera rouvert sur la télé."; };
 }
 
 /* ---------- Banque à gages : Firestore, rangée sous une clé tirée du code d'accès ---------- */
