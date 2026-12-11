@@ -378,7 +378,7 @@ function demarrer(id){ if(id==="pileface") pileFace(); else if(id==="paroles") p
 /* ---------- Visuel : 1 (néon), 2 (nuit dorée), ou 3 (velours & gui) ---------- */
 function visuelActuel(){ return document.documentElement.getAttribute("data-visuel")||"2"; }
 function appliquerVisuel(v){
-  v = (v==="1" || v==="3") ? v : "2";
+  v = v==="1" ? v : "2";
   document.documentElement.setAttribute("data-visuel", v);
   Array.prototype.forEach.call(document.querySelectorAll("#choixVisuel [data-vis]"), function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-vis")===v)); });
 }
@@ -391,12 +391,6 @@ function appliquerVisuel(v){
     b.style.setProperty("--o", (0.22+Math.random()*0.38).toFixed(2));
     b.style.animationDelay = (-Math.random()*22)+"s, "+(Math.random()*1.5)+"s"; b.style.animationDuration = (16+Math.random()*14)+"s, 3s";
     d.appendChild(b); }
-  /* cœurs qui tombent (visibles seulement avec le Visuel 3) */
-  var cz = $("decorCoeurs"), cc = ["#d9b46e","#f6e3b4","#b98d44","#d9b46e","#b3122f","#f6e3b4"];
-  for(var h=0;h<12;h++){ var c = document.createElement("i"); c.className = "coeur";
-    c.style.left = (Math.random()*100)+"%"; c.style.setProperty("--t", (8+Math.random()*16)+"px"); c.style.setProperty("--c", cc[h%cc.length]);
-    c.style.setProperty("--d", (11+Math.random()*12)+"s"); c.style.setProperty("--r", (-Math.random()*20)+"s"); c.style.setProperty("--x", ((Math.random()-0.5)*160)+"px"); c.style.setProperty("--o", (0.35+Math.random()*0.45).toFixed(2));
-    cz.appendChild(c); }
   appliquerVisuel(visuelActuel());
   Array.prototype.forEach.call(document.querySelectorAll("#choixVisuel [data-vis]"), function(b){
     b.onclick = function(){ var v = b.getAttribute("data-vis"); try{ localStorage.setItem("jdn-visuel", v); }catch(e){} appliquerVisuel(v); if(typeof diffuser==="function") diffuser(); };

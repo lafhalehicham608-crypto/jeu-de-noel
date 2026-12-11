@@ -2,6 +2,9 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"92", date:"11 décembre", titre:"Un site plus simple", img:"",
+    points:["Le visuel « Noir & or » est retiré : il reste Néon et Nuit dorée",
+            "Une seule roue des classes : la roue de la fortune"] },
   { v:"91", date:"9 décembre", titre:"Nouveau mini-jeu : Pile ou face", img:"",
     points:["Un joueur annonce Pile ou Face sur son téléphone, à tour de rôle",
             "Une vraie pièce de 1 € est lancée en 3D : bonne réponse, il gagne ; mauvaise, il perd",
