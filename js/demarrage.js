@@ -4,7 +4,7 @@
 if(estManette){ $("tv").hidden = true; $("manette").hidden = false; document.body.style.overflow = "hidden"; }
 else { montrer("accueil"); }
 
-var VERSION_SITE = "94";
+var VERSION_SITE = "95";
 /* Mise en mémoire du site (sw.js) : ouverture quasi instantanée et tient les petites coupures de wifi.
    Pas en local (sauf ?sw=1) pour ne pas garder d'anciens fichiers pendant les essais. */
 (function(){
@@ -112,7 +112,7 @@ function firebaseOK(){
   try{ if(!firebase.apps.length) firebase.initializeApp(cfg); return true; }catch(e){ return false; }
 }
 function demarrerTV(){
-  if(!firebaseOK() || !firebase.database){ $("qrBoxB").hidden = true; $("qrBoxV").hidden = true; $("etatManette").textContent = "Manette indisponible : vérifie la connexion internet de la télé."; return; }
+  if(!firebaseOK() || !firebase.database){ $("qrBoxB").hidden = true; $("qrBoxV").hidden = true; $("etatManette").hidden = false; $("etatManette").textContent = "Manette indisponible : vérifie la connexion internet de la télé."; return; }
   var id = null; try{ id = localStorage.getItem("jdn-salle"); }catch(e){}
   if(!id || !/^jdn[a-z0-9]{10,}$/.test(id)){ id = idAleatoire(); try{ localStorage.setItem("jdn-salle", id); }catch(e){} }
   room = SalonRT(id, "tv"); SALLE = id;

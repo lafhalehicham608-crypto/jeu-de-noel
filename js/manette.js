@@ -93,7 +93,7 @@ function cliquerPrincipal(){
 }
 function majEtatManette(){
   if(estManette) return;
-  if(!room){ $("etatManette").textContent = "Pas de manette ici : joue au clavier (Q / D et ← / →) ou à la souris"; return; }
+  if(!room){ $("etatManette").hidden = false; $("etatManette").textContent = "Pas de manette ici : joue au clavier (Q / D et ← / →) ou à la souris"; return; }
   var cotes = {};
   room.peers().forEach(function(p){ if(p.presence && p.presence.role==="manette") cotes[p.presence.cote] = true; });
   ["b","v"].forEach(function(c){
@@ -101,8 +101,7 @@ function majEtatManette(){
     box.classList.toggle("connecte", !!cotes[c]);
     $(c==="b"?"etatB":"etatV").textContent = cotes[c] ? "connecté" : "en attente";
   });
-  var n = (cotes.b?1:0) + (cotes.v?1:0);
-  $("etatManette").textContent = n===2 ? "Les deux manettes sont connectées" : n===1 ? "Une manette connectée sur deux" : "Manettes : en attente";
+  $("etatManette").hidden = true;
 }
 
 function brancherTV(){

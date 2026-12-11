@@ -2,6 +2,9 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"95", date:"11 décembre", titre:"Accueil épuré", img:"",
+    points:["Les phrases d'explication et l'état des manettes ne s'affichent plus sur l'accueil",
+            "Sous Lui et Elle, on voit toujours « en attente » ou « connecté »"] },
   { v:"94", date:"11 décembre", titre:"Connexion par code", img:"",
     points:["Plus de QR code : sur la télé, touche « Code » sous ton nom",
             "Tape ce code dans l'appli du téléphone pour le connecter (majuscules ou minuscules, espaces au choix)",
