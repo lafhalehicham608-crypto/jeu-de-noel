@@ -12,6 +12,7 @@ var CLASSES = [
   {id:"orgasme",     nom:"Orgasme",     emoji:"💦", c1:"#6fb6ff", c2:"#123f8a"},
   {id:"freeuse",     nom:"Free use",    emoji:"🔓", c1:"#ffd166", c2:"#8a5a00"},
   {id:"fantasme",    nom:"Fantasme",    emoji:"💭", c1:"#ff7fd6", c2:"#8c1670"},
+  {id:"provocation", nom:"Provocation", emoji:"😈", c1:"#b8e04a", c2:"#4a6410"},
   {id:"autres",      nom:"Autres",      emoji:"🎲", c1:"#a9a3c2", c2:"#3b3652"}
 ];
 var CLASSE = {}; CLASSES.forEach(function(c){ CLASSE[c.id] = c; });
