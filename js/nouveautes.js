@@ -2,6 +2,8 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"109", date:"12 décembre", titre:"Musique : Muet, volume à la main, Auto", img:"",
+    points:["Dans le bouton 🎶 des téléphones : Muet, un curseur pour régler le volume soi-même, et Auto pour que le volume suive de nouveau le jeu"] },
   { v:"108", date:"12 décembre", titre:"Désarmer et XS dans la playlist", img:"",
     points:["Aya Nakamura et Josman rejoignent la playlist de la soirée : 10 sons"] },
   { v:"104", date:"12 décembre", titre:"4 sons de plus dans la playlist", img:"",

@@ -122,7 +122,7 @@ function brancherTV(){
   room.on("dessin", function(m){ if(m.data && S.ecran==="dessin") dsAction(m.data); });
   room.on("mage", function(m){ if(m.data && S.ecran==="mages") actionMage(m.data.side, m.data.a); });
   room.on("libre", function(m){ if(m.data) libreGagne(m.data.g); });
-  room.on("fond", function(m){ if(m.data) fondAction(m.data.a); });
+  room.on("fond", function(m){ if(m.data) fondAction(m.data.a, m.data.v); });
   room.on("ok", function(){ if(S.ecran==="resultat"){ revelerGage(); return; } if(["accueil","joueurs","modes","intro","fin"].indexOf(S.ecran)>=0) cliquerPrincipal(); });
   room.on("nom", function(m){
     if(!m.data) return;
@@ -505,10 +505,21 @@ function rendreFondManette(f){
   $("mFond").classList.toggle("off", !!f.pause || !f.on);
   $("mFondTitre").textContent = f.titre ? "♪ "+f.titre : (f.bloque ? "Appuie sur la télé pour lancer la musique" : f.on ? "Musique de fond" : "Musique de fond (pas lancée)");
   var enPause = !!f.pause || !f.on; $("mFondPlay").textContent = enPause ? "Lecture" : "Pause"; $("mFondPlay").setAttribute("data-a", enPause ? "play" : "pause");
-  $("mFondVol").textContent = "Volume : "+(f.regl>0 ? "+" : "")+(f.regl||0)+" %"+(f.regl ? "" : " (réglage normal)");
+  $("mFondMuet").classList.toggle("actif", !!f.muet); $("mFondMuet").textContent = f.muet ? "🔇 Muet" : "🔈 Muet";
+  $("mFondAuto").classList.toggle("actif", f.mode!=="manuel");
+  if(!mFondGlisse) $("mFondCurseur").value = f.muet ? 0 : (f.vol||0);
+  $("mFondVol").textContent = f.muet ? "Son coupé" : f.mode==="manuel" ? "Manuel · "+f.vol+" %" : "Auto · "+f.vol+" % (le volume suit le jeu)";
 }
 $("mFond").onclick = function(){ $("mFondPanneau").hidden = !$("mFondPanneau").hidden; };
 $("mFondPlay").onclick = function(){ envoyer("fond", {a:$("mFondPlay").getAttribute("data-a")||"pause"}); };
 $("mFondSuiv").onclick = function(){ envoyer("fond", {a:"suivant"}); };
-$("mFondPlus").onclick = function(){ envoyer("fond", {a:"plus"}); };
-$("mFondMoins").onclick = function(){ envoyer("fond", {a:"moins"}); };
+$("mFondMuet").onclick = function(){ envoyer("fond", {a:"muet"}); };
+$("mFondAuto").onclick = function(){ envoyer("fond", {a:"auto"}); };
+/* le curseur : on règle soi-même (passe en manuel) ; envoi au plus toutes les 0,25 s pendant qu'on glisse */
+var mFondGlisse = false, mFondDernier = 0;
+$("mFondCurseur").addEventListener("input", function(e){
+  mFondGlisse = true; var now = Date.now();
+  $("mFondVol").textContent = "Manuel · "+e.target.value+" %";
+  if(now - mFondDernier > 250){ mFondDernier = now; envoyer("fond", {a:"vol", v:+e.target.value}); }
+});
+$("mFondCurseur").addEventListener("change", function(e){ envoyer("fond", {a:"vol", v:+e.target.value}); setTimeout(function(){ mFondGlisse = false; }, 600); });

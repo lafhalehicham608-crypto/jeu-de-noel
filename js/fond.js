@@ -6,7 +6,7 @@
    Par défaut : la playlist de la soirée (js/fond-liste.js) ; un lien de playlist YouTube enregistré dans la banque
    (Banque à gages › Musique de fond) la remplace. */
 "use strict";
-var FOND = {liste:"", lecteur:null, pret:false, pause:false, regl:0, vol:0, titre:"", bloque:false, demarre:false, t:null, erreurs:0};
+var FOND = {liste:"", lecteur:null, pret:false, pause:false, mode:"auto", manuel:50, muet:false, vol:0, titre:"", bloque:false, demarre:false, t:null, erreurs:0};
 var FOND_ECRANS_CALMES = ["accueil","joueurs","modes","intro","roulette","resultat","classe","fin","banque","persos","labo"];
 
 function fondListe(lien){
@@ -26,7 +26,8 @@ function fondCible(){
   if(FOND_ECRANS_CALMES.indexOf(e)>=0) return 50;
   return 35;
 }
-function fondVolumeVoulu(){ var c = fondCible(); return c<=10 ? c : Math.max(5, Math.min(100, c + FOND.regl)); }
+/* Muet : 0. Manuel : le volume choisi sur un téléphone. Auto : le volume suit le jeu. */
+function fondVolumeVoulu(){ if(FOND.muet) return 0; if(FOND.mode==="manuel") return FOND.manuel; return fondCible(); }
 
 function fondSons(){ return (typeof FOND_SONS!=="undefined" ? FOND_SONS : []).map(function(x){ return x[2]; }).filter(Boolean); }
 function fondActif(){ return !!FOND.liste || fondSons().length>0; }
@@ -77,7 +78,7 @@ function fondTitre(){
   var t = ""; try{ var d = FOND.lecteur.getVideoData(); t = d && d.title ? d.title : ""; }catch(e){}
   FOND.titre = t;
 }
-function fondAction(a){
+function fondAction(a, v){
   if(!fondActif()) return;
   if(!FOND.demarre){ fondDemarrer(); return; }
   var p = FOND.lecteur; if(!p || !FOND.pret) return;
@@ -85,14 +86,16 @@ function fondAction(a){
     if(a==="pause"){ FOND.pause = true; p.pauseVideo(); }
     else if(a==="play"){ FOND.pause = false; FOND.bloque = false; p.playVideo(); }
     else if(a==="suivant"){ FOND.pause = false; p.nextVideo(); }
-    else if(a==="plus") FOND.regl = Math.min(40, FOND.regl + 10);
-    else if(a==="moins") FOND.regl = Math.max(-40, FOND.regl - 10);
+    else if(a==="muet"){ FOND.muet = !FOND.muet; if(FOND.muet){ FOND.vol = 0; p.setVolume(0); } }
+    else if(a==="vol"){ var n = Math.round(+v); if(!isNaN(n)){ FOND.mode = "manuel"; FOND.manuel = Math.max(0, Math.min(100, n)); FOND.muet = false; } }
+    else if(a==="auto"){ FOND.mode = "auto"; FOND.muet = false; }
   }catch(e){}
   fondIndic(); diffuser();
 }
 function fondResume(){
   if(!fondActif()) return null;
-  return {on:FOND.demarre && FOND.pret, pause:FOND.pause, bloque:FOND.bloque, regl:FOND.regl, titre:FOND.titre};
+  return {on:FOND.demarre && FOND.pret, pause:FOND.pause, bloque:FOND.bloque, titre:FOND.titre,
+          mode:FOND.mode, muet:FOND.muet, vol:fondVolumeVoulu(), auto:fondCible()};
 }
 /* petit rappel sur la télé quand la musique attend un appui */
 function fondIndic(){
