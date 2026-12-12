@@ -9,5 +9,6 @@ var FOND_SONS = [
   ["Conjugal Visit", "Spice, Vybz Kartel", "3m0RX4n6aNo"],
   ["Caméléon", "Tiakola", "-03pKOZEJX8"],
   ["Sors de ma life", "Warren Saada, JEUDI", "XxSbQCTPlPM"],
-  ["Ensemble", "Wejdene, Koba LaD", "R5nnS2qHN9M"]
+  ["Ensemble", "Wejdene, Koba LaD", "R5nnS2qHN9M"],
+  ["Earned It", "The Weeknd", "UmLB8Smjcyk"]
 ];
