@@ -2,6 +2,8 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"106", date:"12 décembre", titre:"Pony dans la playlist", img:"",
+    points:["Ginuwine rejoint la playlist de la soirée : 10 sons"] },
   { v:"105", date:"12 décembre", titre:"Earned It dans la playlist", img:"",
     points:["The Weeknd rejoint la playlist de la soirée : 9 sons"] },
   { v:"104", date:"12 décembre", titre:"4 sons de plus dans la playlist", img:"",
