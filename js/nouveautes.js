@@ -2,6 +2,9 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"97", date:"12 décembre", titre:"Les paroles défilent avec la musique", img:"",
+    points:["Dans Connaissez-vous les paroles ?, la télé affiche les paroles en même temps que le son, ligne par ligne",
+            "Elles s'arrêtent juste avant la coupure : la suite reste à trouver"] },
   { v:"96", date:"12 décembre", titre:"Connaissez-vous les paroles ? refait", img:"",
     points:["Chacun son tour : la télé lance un son à un passage au hasard, le coupe, et le joueur écrit la suite sur son téléphone",
             "Réussi avec au plus un mot de travers ; les fautes d'orthographe et les accents ne comptent pas",

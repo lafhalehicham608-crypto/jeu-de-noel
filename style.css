@@ -1285,6 +1285,11 @@ button.lb-ligne:hover,button.lb-ligne:focus-visible{transform:none;border-color:
 .pa-rep-txt{margin:0;font-size:clamp(19px,2vw,36px);line-height:1.35;font-weight:600}
 .pa-rep-txt .ok,.m-pa-rep .ok{color:#5fe39a} .pa-rep-txt .ko,.m-pa-rep .ko{color:#ff6b7d;text-decoration:line-through;text-decoration-thickness:2px;opacity:.85}
 .pa-vide{color:var(--mute);font-style:italic}
+.pa-kara{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1vh,14px);width:min(90vw,1400px);text-align:center;min-height:clamp(90px,16vh,190px);justify-content:flex-end}
+.pa-kara p{margin:0;text-wrap:balance}
+.pa-kara-avant{font-size:clamp(18px,2vw,34px);color:var(--mute);font-weight:600}
+.pa-kara-ligne{font-size:clamp(30px,3.8vw,68px);font-weight:800;line-height:1.15;color:#fff3cf;text-shadow:0 0 30px rgba(242,200,107,.35);animation:paKara .35s ease-out both}
+@keyframes paKara{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .pa-qui{margin:0;font-size:clamp(22px,2.6vw,46px);font-weight:900;letter-spacing:.02em;color:var(--bleu)}
 #paroles[data-tour="v"] .pa-qui{color:var(--violet)}
 #paroles[data-phase="saisie"] .pa-qui{animation:paArrive .8s cubic-bezier(.2,1.2,.4,1) both}

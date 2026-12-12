@@ -63,7 +63,7 @@ function paCoupe(c){
   var debut = 0;
   for(var k=i-1;k>=0;k--){ if(L[k][0] + d <= arret - 18){ debut = Math.max(0, L[k][0] + d - 0.6); break; } }
   var apres = (L[fin+1] ? L[fin+1][0] : L[fin][0]+5) - L[i][0];
-  return {id:c.id, artiste:c.artiste, titre:c.titre, son:c.son, debut:debut, arret:arret, reponse:rep, suite:Math.max(4, Math.min(12, apres + 1.2))};
+  return {id:c.id, artiste:c.artiste, titre:c.titre, son:c.son, debut:debut, arret:arret, reponse:rep, suite:Math.max(4, Math.min(12, apres + 1.2)), lignes:L, dec:d, iCoupe:i};
 }
 function chansonsJouables(){ return PAROLES.filter(chansonOk); }
 function sauverChansons(liste){ return medias().doc("paroles").set({chansons:liste}); }
@@ -144,6 +144,7 @@ function paLire(c, de, jusqua, fin){
       if(S.jeu!==J || S.ecran!=="paroles"){ paArreter(true); return; }
       var t = 0, st = -1; try{ t = paLecteur.getCurrentTime(); st = paLecteur.getPlayerState(); }catch(e){}
       var joue = st===1; $("paroles").classList.toggle("joue", joue);
+      if(J.phase==="ecoute") paKaraoke(t);
       if(joue){ $("paPlay").hidden = true; clearTimeout(paBloqueT); }
       if(t >= jusqua - 0.04 && st!==3){ paArreter(false); fin(); }
     }, 40);
@@ -304,6 +305,19 @@ function paSuite(){
   paTour();
 }
 
+/* ---------- Les paroles qui défilent avec la musique (jusqu'à la coupure, jamais la réponse) ---------- */
+function paKaraoke(t){
+  var J = S.jeu, c = J && J.c, z = $("paKara"); if(!c || !c.lignes) return;
+  var L = c.lignes, d = c.dec||0, k = -1;
+  for(var i=0;i<c.iCoupe;i++){ if(L[i][0] + d <= t + 0.15) k = i; else break; }
+  if(z.getAttribute("data-k")===String(k)) return;
+  z.setAttribute("data-k", String(k)); z.innerHTML = "";
+  if(k<0){ z.hidden = true; return; }
+  z.hidden = false;
+  if(k>0 && ligneNette(L[k-1][1])) z.appendChild(el("p","pa-kara-avant", ligneNette(L[k-1][1])));
+  z.appendChild(el("p","pa-kara-ligne", ligneNette(L[k][1]) || "♪"));
+}
+
 /* ---------- Affichage télé ---------- */
 function rendreParoles(){
   var J = S.jeu; if(!J || J.id!=="paroles") return;
@@ -353,6 +367,7 @@ function rendreParoles(){
               saisie:qui+", écris la suite sur ton téléphone !", revele:"", erreur:""};
   $("paMsg").textContent = J.msg || aide[J.phase] || "";
   $("paBarreBox").hidden = J.phase!=="saisie";
+  if(J.phase!=="ecoute"){ var kz = $("paKara"); kz.hidden = true; kz.innerHTML = ""; kz.removeAttribute("data-k"); }
 }
 
 /* ---------- Banque › Paroles : on donne le titre et le lien, le site trouve les paroles tout seul ----------
