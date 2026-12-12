@@ -307,7 +307,29 @@ function brancherOrdres(){
     ORDRES = snap.docs.map(function(d){ var x = d.data()||{}; return {id:d.id, pour:x.pour==="elle" ? "elle" : "lui", texte:String(x.texte||"").slice(0,120), cree:+x.cree||0}; })
       .filter(function(o){ return o.texte; });
     if(S.ecran==="banque") rendreBanque();
+    importerOrdresPack();
   }, function(){});
+}
+/* une seule fois : déchiffre les premiers ordres (js/ordres-pack.js) et les range dans la banque privée */
+var ordresPackFait = false;
+function importerOrdresPack(){
+  if(ordresPackFait || typeof ORDRES_PACK==="undefined" || !CLE || !window.crypto || !crypto.subtle) return;
+  ordresPackFait = true;
+  var drapeau = medias().doc("ordres-import-1");
+  drapeau.get().then(function(d){
+    if(d.exists) return;
+    var b64 = function(x){ return Uint8Array.from(atob(x), function(ch){ return ch.charCodeAt(0); }); };
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode("ordres:"+CLE))
+      .then(function(h){ return crypto.subtle.importKey("raw", h, "AES-GCM", false, ["decrypt"]); })
+      .then(function(k){ return crypto.subtle.decrypt({name:"AES-GCM", iv:b64(ORDRES_PACK.iv)}, k, b64(ORDRES_PACK.ct)); })
+      .then(function(buf){
+        var x = JSON.parse(new TextDecoder().decode(buf));
+        return drapeau.set({kind:"drapeau", fait:Date.now()}).then(function(){
+          if(Array.isArray(x.lui)) ajouterOrdre("lui", x.lui.join("\n"));
+          if(Array.isArray(x.elle)) ajouterOrdre("elle", x.elle.join("\n"));
+        });
+      });
+  }).catch(function(){ ordresPackFait = false; });
 }
 /* un ordre par ligne : on peut coller toute une liste d'un coup (numéros et puces enlevés, doublons ignorés) */
 function ajouterOrdre(pour, texte){
