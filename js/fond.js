@@ -3,7 +3,8 @@
    Le volume suit le moment du jeu, en fondu de 2 s :
      accueil, menus, roulette, résultats, fin 50 % · mini-jeux 35 % · écran du gage 60 % · pendant le gage 80 %
      son des paroles ou d'un gage musical 10 %.
-   Le lien de la playlist est rangé dans la banque privée (Banque à gages › Musique de fond), pas dans le code. */
+   Par défaut : la playlist de la soirée (js/fond-liste.js) ; un lien de playlist YouTube enregistré dans la banque
+   (Banque à gages › Musique de fond) la remplace. */
 "use strict";
 var FOND = {liste:"", lecteur:null, pret:false, pause:false, regl:0, vol:0, titre:"", bloque:false, demarre:false, t:null, erreurs:0};
 var FOND_ECRANS_CALMES = ["accueil","joueurs","modes","intro","roulette","resultat","classe","fin","banque","persos","labo"];
@@ -27,17 +28,23 @@ function fondCible(){
 }
 function fondVolumeVoulu(){ var c = fondCible(); return c<=10 ? c : Math.max(5, Math.min(100, c + FOND.regl)); }
 
+function fondSons(){ return (typeof FOND_SONS!=="undefined" ? FOND_SONS : []).map(function(x){ return x[2]; }).filter(Boolean); }
+function fondActif(){ return !!FOND.liste || fondSons().length>0; }
+function fondMelange(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function fondDemarrer(){
-  if(FOND.demarre || !FOND.liste || typeof sonChargerApi!=="function") return;
+  if(FOND.demarre || !fondActif() || typeof sonChargerApi!=="function") return;
   FOND.demarre = true;
   sonChargerApi(function(){
     var z = $("fondLecteur"); z.innerHTML = ""; var d = document.createElement("div"); z.appendChild(d);
     FOND.vol = 0;
-    FOND.lecteur = new YT.Player(d, {width:200, height:113, playerVars:{listType:"playlist", list:FOND.liste, autoplay:1, controls:0, disablekb:1, playsinline:1, rel:0, loop:1},
+    var vars = {autoplay:1, controls:0, disablekb:1, playsinline:1, rel:0, loop:1}, sons = null;
+    if(FOND.liste){ vars.listType = "playlist"; vars.list = FOND.liste; }
+    else{ sons = fondMelange(fondSons()); vars.playlist = sons.join(","); }
+    FOND.lecteur = new YT.Player(d, {width:200, height:113, videoId:sons ? sons[0] : undefined, playerVars:vars,
       events:{
         onReady:function(ev){
           FOND.pret = true;
-          try{ ev.target.setLoop(true); ev.target.setShuffle(true); ev.target.setVolume(0); ev.target.unMute(); ev.target.playVideoAt(0); }catch(e){}
+          try{ ev.target.setLoop(true); if(!sons) ev.target.setShuffle(true); ev.target.setVolume(0); ev.target.unMute(); ev.target.playVideoAt(0); }catch(e){}
           setTimeout(fondVerifier, 4000);
         },
         onStateChange:function(ev){
@@ -71,7 +78,7 @@ function fondTitre(){
   FOND.titre = t;
 }
 function fondAction(a){
-  if(!FOND.liste) return;
+  if(!fondActif()) return;
   if(!FOND.demarre){ fondDemarrer(); return; }
   var p = FOND.lecteur; if(!p || !FOND.pret) return;
   try{
@@ -84,13 +91,13 @@ function fondAction(a){
   fondIndic(); diffuser();
 }
 function fondResume(){
-  if(!FOND.liste) return null;
+  if(!fondActif()) return null;
   return {on:FOND.demarre && FOND.pret, pause:FOND.pause, bloque:FOND.bloque, regl:FOND.regl, titre:FOND.titre};
 }
 /* petit rappel sur la télé quand la musique attend un appui */
 function fondIndic(){
   var z = $("fondIndic"); if(!z) return;
-  z.hidden = !(FOND.liste && FOND.bloque && !FOND.pause);
+  z.hidden = !(fondActif() && FOND.bloque && !FOND.pause);
 }
 /* lien rangé dans la banque privée */
 var unsubFond = null;
@@ -103,7 +110,7 @@ function brancherFond(){
     if(l===FOND.liste) return;
     FOND.liste = l;
     if(FOND.lecteur){ try{ FOND.lecteur.destroy(); }catch(e){} FOND.lecteur = null; FOND.pret = false; FOND.demarre = false; }
-    if(l && audio && audio.state==="running") fondDemarrer();
+    if(fondActif() && audio && audio.state==="running") fondDemarrer();
     fondIndic(); diffuser();
   }, function(){});
 }
@@ -112,7 +119,7 @@ $("bqFondOk").onclick = function(){
   if(v && !l){ msg.textContent = "Ce lien ne contient pas de playlist (il faut « list=… »)."; return; }
   if(!CLE){ msg.textContent = "Ouvre d'abord la banque avec le code d'accès."; return; }
   medias().doc("reglages").set({kind:"reglages", playlist:v}, {merge:true})
-    .then(function(){ msg.textContent = v ? "✓ Playlist enregistrée : elle démarre sur la télé." : "Musique de fond retirée."; })
+    .then(function(){ msg.textContent = v ? "✓ Playlist enregistrée : elle remplace la playlist de la soirée sur la télé." : "Lien retiré : retour à la playlist de la soirée."; })
     .catch(function(){ msg.textContent = "Pas enregistré, réessaie."; });
 };
 /* premier appui sur la télé : la musique peut démarrer */
