@@ -11,5 +11,5 @@ var FOND_SONS = [
   ["Sors de ma life", "Warren Saada, JEUDI", "XxSbQCTPlPM"],
   ["Ensemble", "Wejdene, Koba LaD", "R5nnS2qHN9M"],
   ["Earned It", "The Weeknd", "UmLB8Smjcyk"],
-  ["Pony", "Ginuwine", "RpdPEYDDrkA"]
+  ["Drunk in Love", "Beyoncé, JAY-Z", "YkJZkotDrN4"]
 ];
