@@ -1305,22 +1305,6 @@ button.lb-ligne:hover,button.lb-ligne:focus-visible{transform:none;border-color:
 .pa-lecteur{position:fixed;right:10px;bottom:10px;width:200px;height:113px;opacity:0;pointer-events:none;z-index:-1}
 .pa-lecteur iframe{width:200px;height:113px;border:0}
 
-/* ---------- Banque › Paroles (éditeur) ---------- */
-.ch-ligne{display:flex;gap:10px;flex-wrap:wrap}
-.ch-ligne input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.6em .8em}
-.ch-temps label{flex:1 1 200px;display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px}
-.ch-temps input{flex:1;max-width:110px;text-align:center}
-.ch-ecoute{align-items:center;flex-wrap:wrap;gap:8px}
-#chTemps{font-variant-numeric:tabular-nums;font-weight:700;color:var(--fg)}
-.ch-lecteur{width:min(100%,520px);aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
-.ch-lecteur iframe,.ch-lecteur > div{width:100%;height:100%;border:0}
-#chParoles{font:inherit;font-size:16px}
-.ch-liste{display:flex;flex-direction:column;gap:8px}
-.ch-artiste{margin:10px 0 2px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:#f2c86b}
-.ch-item{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:.7em 1em;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
-.ch-item.incomplet{border-style:dashed;opacity:.8}
-.ch-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
-.ch-item .row{flex:none}
 button.mini.danger{border-color:var(--danger);color:var(--danger)}
 
 /* ---------- Connaissez-vous les paroles ? (téléphone) ---------- */

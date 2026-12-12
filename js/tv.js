@@ -1,7 +1,7 @@
 /* Le Jeu de Noël · Écrans de la télé : accueil, joueurs, modes, intro de partie, roulette des mini-jeux */
 "use strict";
 /* ---------- Affichage TV ---------- */
-var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface","libre","resultat","classe","gage","fin","banque","chansons","persos","labo"];
+var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface","libre","resultat","classe","gage","fin","banque","persos","labo"];
 function montrer(id){
   gen++;
   if(id!=="gage" && typeof sonDetruire==="function" && S.gs){ sonDetruire(); S.gs = null; }

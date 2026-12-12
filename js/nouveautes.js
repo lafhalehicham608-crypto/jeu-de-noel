@@ -2,6 +2,9 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"98", date:"12 décembre", titre:"Banque › Paroles retirée", img:"",
+    points:["L'ancien ajout de chansons à la main est supprimé : le jeu des paroles utilise sa propre liste de sons",
+            "Les gages musicaux (champ « 🎵 Son ») restent comme avant"] },
   { v:"97", date:"12 décembre", titre:"Les paroles défilent avec la musique", img:"",
     points:["Dans Connaissez-vous les paroles ?, la télé affiche les paroles en même temps que le son, ligne par ligne",
             "Elles s'arrêtent juste avant la coupure : la suite reste à trouver"] },

@@ -2,31 +2,13 @@
    La télé lance un son à un passage au hasard et le coupe. Chacun son tour, comme des tirs au but :
    le joueur écrit la suite sur son téléphone ; réussi s'il y a au plus un mot de travers (fautes d'orthographe pardonnées).
    Si l'un réussit et l'autre rate dans la même série, la partie s'arrête ; sinon on continue.
-   Les sons viennent de PA_CATALOGUE (titres + vidéos audio officielles) et des chansons ajoutées dans la banque ;
+   Les sons viennent de PA_CATALOGUE (titres + vidéos audio officielles) ;
    les paroles sont trouvées pendant la partie (LRCLIB). Jamais de paroles dans le code : le dépôt est public. */
 "use strict";
 var PA_TEMPS = 45000, PA_SUITE = 9, PA_FAUTES = 1;
-var PAROLES = [], parolesEtat = "chargement", unsubParoles = null;
-var PA_TITRES = {};
-Object.keys(PA_CATALOGUE).forEach(function(a){ PA_TITRES[a] = PA_CATALOGUE[a].map(function(t){ return t[0]; }); });
 
-/* ---------- Données ---------- */
-function brancherParoles(){
-  if(!db || !CLE) return;
-  if(unsubParoles) unsubParoles();
-  parolesEtat = "chargement";
-  unsubParoles = medias().doc("paroles").onSnapshot(function(d){
-    var x = d.exists ? d.data()||{} : {};
-    PAROLES = (Array.isArray(x.chansons) ? x.chansons : []).map(function(c){
-      return {id:String(c.id||""), artiste:String(c.artiste||""), titre:String(c.titre||""), son:sonId(c.son), debut:+c.debut||0, arret:+c.arret||0, reponse:String(c.reponse||""),
-              lrc:String(c.lrc||""), lignes:lireLrc(c.lrc), decalage:+c.decalage||0, duree:+c.duree||0, lrcDuree:+c.lrcDuree||0};
-    }).filter(function(c){ return c.id; });
-    parolesEtat = "ok"; if(S.ecran==="chansons") rendreChansons();
-  }, function(){ parolesEtat = "erreur"; if(S.ecran==="chansons") rendreChansons(); });
-}
-/* une chanson est jouable avec ses paroles synchronisées (trouvées toutes seules), ou réglée à la main (ancienne façon) */
-function chansonOk(c){ return !!(c.son && (paCandidats(c).length || (c.reponse.trim() && c.arret > c.debut))); }
-/* paroles synchronisées (format LRC « [01:02.34] texte ») → [[secondes, texte]] */
+/* ---------- Paroles synchronisées ---------- */
+/* format LRC « [01:02.34] texte ») → [[secondes, texte]] */
 function lireLrc(lrc){
   var out = [];
   String(lrc||"").split(/\r?\n/).forEach(function(l){
@@ -65,22 +47,6 @@ function paCoupe(c){
   var apres = (L[fin+1] ? L[fin+1][0] : L[fin][0]+5) - L[i][0];
   return {id:c.id, artiste:c.artiste, titre:c.titre, son:c.son, debut:debut, arret:arret, reponse:rep, suite:Math.max(4, Math.min(12, apres + 1.2)), lignes:L, dec:d, iCoupe:i};
 }
-function chansonsJouables(){ return PAROLES.filter(chansonOk); }
-function sauverChansons(liste){ return medias().doc("paroles").set({chansons:liste}); }
-
-/* « 1:05.5 » ou « 65 » → secondes ; et l'inverse */
-function lireTemps(t){
-  t = String(t||"").trim().replace(",", "."); if(!t) return 0;
-  var p = t.split(":"), s = 0;
-  for(var i=0;i<p.length;i++){ var n = parseFloat(p[i]); if(isNaN(n)) return NaN; s = s*60 + n; }
-  return Math.round(s*10)/10;
-}
-function ecrireTemps(s){
-  s = Math.max(0, +s||0); var m = Math.floor(s/60), r = s - m*60;
-  var rs = (Math.round(r*10)/10).toFixed(r%1 ? 1 : 0);
-  return m+":"+(r<10 ? "0" : "")+rs;
-}
-
 /* ---------- Comparaison des paroles : mots dans l'ordre, fautes d'orthographe pardonnées ---------- */
 function motsParoles(t){
   return String(t||"").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[̀-ͯ]/g, "")
@@ -178,13 +144,12 @@ function paErreur(msg){
   plus_tard(function(){ if(S.jeu===J) paTour(); }, 3000);
 }
 
-/* ---------- Les sons : la liste + ceux ajoutés dans la banque ---------- */
+/* ---------- Les sons : la liste PA_CATALOGUE ---------- */
 function paPool(){
   var out = [], vus = {};
   Object.keys(PA_CATALOGUE).forEach(function(a){
     PA_CATALOGUE[a].forEach(function(t){ if(!vus[t[1]]){ vus[t[1]] = 1; out.push({id:"cat:"+t[1], artiste:a, titre:t[0], son:t[1]}); } });
   });
-  PAROLES.forEach(function(c){ if(c.son && !vus[c.son]){ vus[c.son] = 1; out.push(c); } });
   return out;
 }
 /* un son pas encore joué (la liste repart à zéro quand tout est passé) ; « sauf » : ids déjà ratés cette fois */
@@ -197,7 +162,7 @@ function paTirer(sauf){
   vues.push(c.id); try{ localStorage.setItem("jdn-paroles-vues", JSON.stringify(vues.slice(-300))); }catch(e){}
   return c;
 }
-/* paroles synchronisées d'un son : déjà connues (banque, ou trouvées plus tôt sur cette télé), sinon recherche */
+/* paroles synchronisées d'un son : déjà trouvées plus tôt sur cette télé, sinon recherche */
 var PA_LRC = {};
 function paPreparer(c, cb){
   if(c.lignes && c.lignes.length) return cb(c);
@@ -370,16 +335,7 @@ function rendreParoles(){
   if(J.phase!=="ecoute"){ var kz = $("paKara"); kz.hidden = true; kz.innerHTML = ""; kz.removeAttribute("data-k"); }
 }
 
-/* ---------- Banque › Paroles : on donne le titre et le lien, le site trouve les paroles tout seul ----------
-   Les paroles synchronisées viennent de LRCLIB (base ouverte) et sont rangées en privé avec la banque.
-   Elles ne sont jamais affichées ici : pas de spoil, la coupure est tirée au hasard pendant la partie. */
-var chSon = null, chSup = null, chOcc = false;
-function ouvrirChansons(){ montrer("chansons"); chViderForm(); $("chMsg").textContent = ""; rendreChansons(); }
-function chViderForm(){ $("chArtiste").value = $("chArtiste").value || "Aya Nakamura"; $("chTitre").value = ""; if(chSon) chSon.vider(); chRemplirTitres(); }
-function chRemplirTitres(){
-  var dl = $("chTitres"), a = $("chArtiste").value.trim(); dl.innerHTML = "";
-  (PA_TITRES[a] || []).forEach(function(t){ var o = document.createElement("option"); o.value = t; dl.appendChild(o); });
-}
+/* ---------- Recherche des paroles (LRCLIB) ---------- */
 /* durée d'une vidéo YouTube (secondes), avec un lecteur invisible */
 function dureeVideo(id, cb){
   var hote = el("div"); hote.style.cssText = "position:fixed;left:-9999px;top:0;width:200px;height:120px;opacity:0;pointer-events:none";
@@ -404,78 +360,6 @@ function chercherParoles(artiste, titre, duree){
     return liste[0];
   });
 }
-function chEcart(c){ return c.duree && c.lrcDuree ? Math.round(c.duree - c.lrcDuree) : 0; }
-function rendreChansons(){
-  if(!chSon){ chSon = champSon(""); $("chSonZone").appendChild(chSon.bloc); chSon.input.placeholder = "Lien YouTube de la chanson"; }
-  var L = $("chListe"); L.innerHTML = "";
-  var ok = chansonsJouables().length;
-  $("chTotal").textContent = parolesEtat==="ok" ? PAROLES.length+" chanson"+(PAROLES.length>1?"s":"")+" · "+ok+" prête"+(ok>1?"s":"")+" à jouer" : parolesEtat==="erreur" ? "Impossible de lire les chansons." : CLE ? "Chargement…" : "Ouvre d'abord la banque avec le code d'accès.";
-  var parArtiste = {};
-  PAROLES.forEach(function(c){ (parArtiste[c.artiste||"Sans artiste"] = parArtiste[c.artiste||"Sans artiste"] || []).push(c); });
-  Object.keys(parArtiste).sort().forEach(function(a){
-    L.appendChild(el("h3", "ch-artiste", a));
-    parArtiste[a].forEach(function(c){
-      var jouable = chansonOk(c), ec = chEcart(c);
-      var li = el("div","ch-item"+(jouable ? "" : " incomplet"));
-      var tx = el("div","ch-txt");
-      tx.appendChild(el("b", null, c.titre || "Sans titre"));
-      var info = !c.son ? "⚠ pas de lien YouTube" : c.lignes.length ? "🎵 paroles trouvées · "+paCandidats(c).length+" coupures possibles" : jouable ? "🎵 réglée à la main" : "⚠ paroles introuvables";
-      if(c.lignes.length && Math.abs(ec) > 3) info += " · ⚠ la vidéo dure "+Math.abs(ec)+" s de "+(ec>0 ? "plus" : "moins")+" que la chanson : prends plutôt la version « Audio » officielle";
-      tx.appendChild(el("span","sub", info));
-      li.appendChild(tx);
-      var row = el("div","row");
-      if(c.son && !c.lignes.length){ var br = el("button","mini","Rechercher"); br.onclick = function(){ chAjouter(c); }; row.appendChild(br); }
-      var bs = el("button","mini"+(chSup===c.id ? " danger" : ""), chSup===c.id ? "Confirmer ?" : "Supprimer");
-      bs.onclick = function(){
-        if(chSup===c.id){ chSup = null; sauverChansons(PAROLES.filter(function(x){ return x.id!==c.id; }).map(chPropre)).catch(function(){ $("chMsg").textContent = "La suppression a échoué."; }); return; }
-        chSup = c.id; rendreChansons(); setTimeout(function(){ if(chSup===c.id){ chSup = null; rendreChansons(); } }, 3000);
-      };
-      row.appendChild(bs); li.appendChild(row); L.appendChild(li);
-    });
-  });
-  if(!PAROLES.length && parolesEtat==="ok") L.appendChild(el("p","sub","Pas encore de chanson. Ajoute la première ci-dessus."));
-  $("chAjouter").disabled = chOcc;
-}
-/* ce qu'on range dans Firestore (sans les champs calculés) */
-function chPropre(c){ return {id:c.id, artiste:c.artiste, titre:c.titre, son:c.son, lrc:c.lrc||"", duree:c.duree||0, lrcDuree:c.lrcDuree||0, decalage:c.decalage||0, debut:c.debut||0, arret:c.arret||0, reponse:c.reponse||""}; }
-/* ajoute (ou complète) une chanson : durée de la vidéo, puis recherche des paroles */
-function chAjouter(base){
-  if(!CLE || !db){ $("chMsg").textContent = "Ouvre d'abord la banque avec le code d'accès."; return; }
-  if(chOcc) return;
-  var c = base ? chPropre(base) : {id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,5), artiste:$("chArtiste").value.trim().slice(0,60), titre:$("chTitre").value.trim().slice(0,80), son:chSon.lire()};
-  if(!c.titre){ $("chMsg").textContent = "Il manque le titre."; return; }
-  if(!c.son){ $("chMsg").textContent = "Colle le lien YouTube de la chanson."; return; }
-  chOcc = true; rendreChansons();
-  var msg = function(t){ $("chMsg").textContent = t; };
-  msg("Écoute de la vidéo…");
-  dureeVideo(c.son, function(duree, err){
-    if(err){ chOcc = false; rendreChansons(); msg("✗ "+err); return; }
-    c.duree = Math.round(duree||0);
-    msg("Recherche des paroles…");
-    chercherParoles(c.artiste, c.titre, c.duree).catch(function(){ return chercherParoles("", c.titre, c.duree); }).then(function(x){
-      if(!x && c.artiste) return chercherParoles("", c.titre+" "+c.artiste, c.duree);
-      return x;
-    }).then(function(x){
-      if(x){ c.lrc = x.syncedLyrics; c.lrcDuree = Math.round(x.duration||0); }
-      var liste = PAROLES.map(chPropre), i = liste.findIndex(function(y){ return y.id===c.id; });
-      if(i>=0) liste[i] = c; else liste.push(c);
-      return sauverChansons(liste).then(function(){
-        chOcc = false;
-        var ec = c.duree && c.lrcDuree ? Math.round(c.duree - c.lrcDuree) : 0;
-        if(!x) msg("⚠ Paroles introuvables pour « "+c.titre+" » : vérifie l'orthographe du titre et de l'artiste.");
-        else if(Math.abs(ec) > 3) msg("✓ Paroles trouvées, mais la vidéo dure "+Math.abs(ec)+" s de "+(ec>0 ? "plus" : "moins")+" que la chanson : les coupures risquent d'être décalées. Prends plutôt la version « Audio » officielle.");
-        else msg("✓ « "+c.titre+" » est prête à jouer");
-        if(!base){ $("chTitre").value = ""; chSon.vider(); }
-        rendreChansons();
-      });
-    }).catch(function(){ chOcc = false; rendreChansons(); msg("✗ La recherche a échoué (connexion ?). Réessaie."); });
-  });
-}
-$("chAjouter").onclick = function(){ chAjouter(null); };
-$("chRetour").onclick = function(){ ouvrirBanque(); };
-$("bqParoles").onclick = function(){ ouvrirChansons(); };
-$("chArtiste").oninput = chRemplirTitres;
-
 /* ---------- Téléphones ---------- */
 function paResume(){
   var J = S.jeu, c = J.c;
