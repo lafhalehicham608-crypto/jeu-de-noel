@@ -5,5 +5,9 @@ var FOND_SONS = [
   ["Cœur de pirate", "Tiakola", "_6FrdmzQxUY"],
   ["Intense", "Laylow", "3tfWj88qEJA"],
   ["Dans la peau", "Aya Nakamura", "O5YAfeBf4hc"],
-  ["Effrayée", "Aya Nakamura", "8N7Yyw7Nigw"]
+  ["Effrayée", "Aya Nakamura", "8N7Yyw7Nigw"],
+  ["Conjugal Visit", "Spice, Vybz Kartel", "3m0RX4n6aNo"],
+  ["Caméléon", "Tiakola", "-03pKOZEJX8"],
+  ["Sors de ma life", "Warren Saada, JEUDI", "XxSbQCTPlPM"],
+  ["Ensemble", "Wejdene, Koba LaD", "R5nnS2qHN9M"]
 ];
