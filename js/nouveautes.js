@@ -2,6 +2,9 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"100", date:"12 décembre", titre:"Ordres : coller toute une liste", img:"",
+    points:["Dans la banque, le champ des ordres du feu agressif accepte un ordre par ligne : colle toute la liste d'un coup",
+            "Les numéros et les puces sont enlevés, les doublons ignorés"] },
   { v:"99", date:"12 décembre", titre:"Feu vert · feu rouge agressif", img:"",
     points:["Nouveau gage-jeu : comme le classique, mais des ordres surgissent au hasard pendant 5 s, au vert comme au rouge",
             "À gauche en bleu pour lui, à droite en rouge pour elle",

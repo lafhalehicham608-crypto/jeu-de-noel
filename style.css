@@ -828,7 +828,8 @@ body.m-action #mInstaller{display:none}
 .go-txt{font-size:clamp(24px,2.8vw,52px);font-weight:900;line-height:1.1;text-wrap:balance}
 #gage.feu-dur .g-niv{opacity:0;pointer-events:none;transition:opacity .3s}
 .bq-ordre-ajout,.bq-ordre{display:flex;gap:8px;align-items:center}
-.bq-ordre-ajout input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.5em .7em}
+.bq-ordre-ajout{align-items:flex-end}
+.bq-ordre-ajout textarea{resize:vertical;flex:1;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.5em .7em}
 .bq-ordre .txt{flex:1;min-width:0}
 .bq-chrono.jeu{background:rgba(61,220,132,.12)}
 /* pendant les feux : texte plus compact pour laisser la place au feu et à la montre */

@@ -309,9 +309,16 @@ function brancherOrdres(){
     if(S.ecran==="banque") rendreBanque();
   }, function(){});
 }
+/* un ordre par ligne : on peut coller toute une liste d'un coup (numéros et puces enlevés, doublons ignorés) */
 function ajouterOrdre(pour, texte){
-  texte = String(texte||"").trim().slice(0,120); if(!texte || !CLE) return;
-  medias().add({kind:"ordre", pour:pour, texte:texte, cree:Date.now()}).catch(function(){ $("bqMsg").textContent = "L'ordre n'a pas été enregistré, réessaie."; });
+  if(!CLE) return;
+  var deja = {}; ORDRES.forEach(function(o){ if(o.pour===pour) deja[o.texte.toLowerCase()] = 1; });
+  var t0 = Date.now();
+  String(texte||"").split(/\n+/).map(function(l){ return l.replace(/^\s*(\d+[.)]|[-•*])\s*/, "").trim().slice(0,120); })
+    .filter(function(l){ if(!l || deja[l.toLowerCase()]) return false; deja[l.toLowerCase()] = 1; return true; })
+    .forEach(function(l, i){
+      medias().add({kind:"ordre", pour:pour, texte:l, cree:t0+i}).catch(function(){ $("bqMsg").textContent = "Un ordre n'a pas été enregistré, réessaie."; });
+    });
 }
 function blocOrdres(p){
   var items = ORDRES.filter(function(o){ return o.pour===p; }).sort(function(a,b){ return a.cree-b.cree; });
@@ -320,10 +327,10 @@ function blocOrdres(p){
   det.addEventListener("toggle", function(){ ouverts[key] = det.open; });
   det.appendChild(el("summary",null,"⛓️ Ordres du feu agressif pour "+nomPour(p)+" · "+items.length));
   var liste = el("ul");
-  var aj = el("li","bq-ordre-ajout"), inp = el("input"); inp.maxLength = 120; inp.placeholder = "Nouvel ordre pour "+nomPour(p)+"…"; inp.autocomplete = "off";
+  var aj = el("li","bq-ordre-ajout"), inp = el("textarea"); inp.rows = 2; inp.placeholder = "Un ordre par ligne pour "+nomPour(p)+" (tu peux coller toute une liste)"; inp.autocomplete = "off";
   var b = el("button","mini ok","Ajouter");
   var go = function(){ ajouterOrdre(p, inp.value); inp.value = ""; try{ inp.focus(); }catch(e){} };
-  b.onclick = go; inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); go(); } });
+  b.onclick = go; inp.addEventListener("keydown", function(e){ if(e.key==="Enter" && (e.ctrlKey||e.metaKey)){ e.preventDefault(); go(); } });
   aj.appendChild(inp); aj.appendChild(b); liste.appendChild(aj);
   items.forEach(function(o){
     var li = el("li","bq-ordre"); li.appendChild(el("span","txt",o.texte));
