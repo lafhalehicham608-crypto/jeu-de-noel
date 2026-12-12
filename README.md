@@ -126,7 +126,8 @@ js/jeux/dessin.js     Dessine-moi (et sa liste de mots)
 js/jeux/bombe.js      La Bombe
 js/jeux/curling.js    Curling de Noël
 js/jeux/pileface.js   Pile ou face (pièce de 1 € en SVG, lancer 3D, choix sur le téléphone)
-js/jeux/paroles.js    Connaissez-vous les paroles ? + éditeur Banque › Paroles (titre + lien YouTube ; paroles synchronisées cherchées sur lrclib.net et rangées en privé : medias/paroles ; coupure tirée au hasard ; jamais de paroles dans le code)
+js/jeux/paroles-catalogue.js  Liste des sons du jeu des paroles (titre + id de la vidéo audio officielle, par artiste ; aucune parole)
+js/jeux/paroles.js    Connaissez-vous les paroles ? : chacun son tour, son coupé à un passage au hasard, réussi si au plus 1 mot de travers (orthographe pardonnée), série comme des tirs au but. Paroles synchronisées cherchées sur lrclib.net pendant la partie (gardées sur la télé seulement) ; Banque › Paroles pour ajouter d'autres sons ; jamais de paroles dans le code
 sorciere-*.webp       ancienne sorcière illustrée (secours du Duel de mages si les images 3D ne chargent pas)
 img/                  images 3D rendues dans Blender : fond-salon (décor du Visuel 2), voiture-b / voiture-v (Duel de bolides), bombe (La Bombe),
                       mg-ciel / mg-ile / mage-lui-* / mage-elle-* (Duel de mages),

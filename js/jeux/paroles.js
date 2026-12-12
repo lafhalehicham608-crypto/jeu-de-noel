@@ -1,12 +1,14 @@
 /* Le Jeu de Noël · Mini-jeu : Connaissez-vous les paroles ?
-   La télé joue une chanson (YouTube) et la coupe au bon moment ; chacun écrit la suite sur son téléphone.
-   Un point par mot juste, dans l'ordre. Le plus de mots sur 2 chansons gagne.
-   Les chansons et leurs paroles sont rangées en privé dans Firestore : salons/<clé>/medias/paroles
-   ({chansons:[{id, artiste, titre, son, debut, arret, reponse}]}). Jamais de paroles dans le code : le dépôt est public. */
+   La télé lance un son à un passage au hasard et le coupe. Chacun son tour, comme des tirs au but :
+   le joueur écrit la suite sur son téléphone ; réussi s'il y a au plus un mot de travers (fautes d'orthographe pardonnées).
+   Si l'un réussit et l'autre rate dans la même série, la partie s'arrête ; sinon on continue.
+   Les sons viennent de PA_CATALOGUE (titres + vidéos audio officielles) et des chansons ajoutées dans la banque ;
+   les paroles sont trouvées pendant la partie (LRCLIB). Jamais de paroles dans le code : le dépôt est public. */
 "use strict";
-var PA_MANCHES = 2, PA_TEMPS = 45000, PA_SUITE = 9;
+var PA_TEMPS = 45000, PA_SUITE = 9, PA_FAUTES = 1;
 var PAROLES = [], parolesEtat = "chargement", unsubParoles = null;
-var PA_TITRES = {"Aya Nakamura":["Djadja","Pookie","Copines","Sucette","Doudou","Jolie nana","Comportement","Oula","Préféré","Hypé","Plus jamais","La dot","Love d'un voyou","Méchante","Baby","Fly","Gangster","Biff","Dégaine","SMS"]};
+var PA_TITRES = {};
+Object.keys(PA_CATALOGUE).forEach(function(a){ PA_TITRES[a] = PA_CATALOGUE[a].map(function(t){ return t[0]; }); });
 
 /* ---------- Données ---------- */
 function brancherParoles(){
@@ -64,8 +66,6 @@ function paCoupe(c){
   return {id:c.id, artiste:c.artiste, titre:c.titre, son:c.son, debut:debut, arret:arret, reponse:rep, suite:Math.max(4, Math.min(12, apres + 1.2))};
 }
 function chansonsJouables(){ return PAROLES.filter(chansonOk); }
-/* un jeu peut-il sortir au tirage ? (les paroles demandent au moins une chanson complète) */
-function jeuDispo(id){ return id!=="paroles" || chansonsJouables().length>0; }
 function sauverChansons(liste){ return medias().doc("paroles").set({chansons:liste}); }
 
 /* « 1:05.5 » ou « 65 » → secondes ; et l'inverse */
@@ -81,10 +81,15 @@ function ecrireTemps(s){
   return m+":"+(r<10 ? "0" : "")+rs;
 }
 
-/* ---------- Comparaison des paroles : mots dans l'ordre, petites fautes tolérées ---------- */
+/* ---------- Comparaison des paroles : mots dans l'ordre, fautes d'orthographe pardonnées ---------- */
 function motsParoles(t){
-  return String(t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
+  return String(t||"").toLowerCase().replace(/œ/g, "oe").replace(/æ/g, "ae").normalize("NFD").replace(/[̀-ͯ]/g, "")
     .replace(/[’'`´\-]/g, " ").replace(/[^a-z0-9\s]/g, "").split(/\s+/).filter(Boolean);
+}
+/* un mot « comme il se prononce » à peu près : lettres doublées, ph, qu, c/k, y, lettres muettes de fin */
+function phon(w){
+  return w.replace(/ph/g, "f").replace(/qu/g, "k").replace(/c(?=[eiy])/g, "s").replace(/c/g, "k").replace(/y/g, "i")
+    .replace(/eau|au/g, "o").replace(/ai|ei/g, "e").replace(/(.)\1+/g, "$1").replace(/(es|e|s|t|x|d|z)$/, "");
 }
 function ecart(a, b){
   if(Math.abs(a.length-b.length)>2) return 9;
@@ -95,19 +100,30 @@ function ecart(a, b){
 function motEgal(a, e){ if(a===e) return true;
   /* élisions : « j » vaut « je », « t » vaut « te » ou « tu »… */
   if((e.length===1 && a.length<=3 && a.charAt(0)===e) || (a.length===1 && e.length<=3 && e.charAt(0)===a)) return true;
-  var k = ecart(a, e); return (e.length>=4 && k<=1) || (e.length>=8 && k<=2); }
-/* renvoie {mots:[[mot tapé, juste]], pts, total} ; on ne regarde que les premiers mots tapés (pas de liste à rallonge) */
-function noterParoles(tape, attendu){
+  var pa = phon(a), pe = phon(e); if(pa===pe) return true;
+  var k = Math.min(ecart(a, e), ecart(pa, pe));
+  return (e.length>=4 && k<=1) || (e.length>=7 && k<=2); }
+/* distance en mots (un mot faux, oublié ou en trop = 1), sur le meilleur début de la réponse :
+   ce qui est écrit après la fin de la phrase attendue n'est pas compté.
+   Renvoie {mots:[[mot tapé, juste]], fautes, total, ok} */
+function paJuger(tape, attendu){
   var brut = String(tape||"").trim().split(/\s+/).filter(Boolean);
-  var A = motsParoles(tape), E = motsParoles(attendu), n = A.length, m = E.length;
-  var lim = Math.min(n, m+3), L = [];
-  for(var i=0;i<=lim;i++){ L[i] = []; for(var j=0;j<=m;j++) L[i][j] = 0; }
-  for(i=lim-1;i>=0;i--) for(j=m-1;j>=0;j--) L[i][j] = motEgal(A[i], E[j]) ? L[i+1][j+1]+1 : Math.max(L[i+1][j], L[i][j+1]);
-  var bons = {}; i = 0; j = 0;
-  while(i<lim && j<m){ if(motEgal(A[i], E[j])){ bons[i] = 1; i++; j++; } else if(L[i+1][j]>=L[i][j+1]) i++; else j++; }
-  /* les mots affichés : ceux tapés, avec leur ponctuation (même découpage quand c'est possible) */
-  var aff = brut.length===n ? brut : A;
-  return {mots:aff.slice(0, Math.max(lim, Math.min(aff.length, 40))).map(function(w, k){ return [w, !!bons[k]]; }), pts:L[0] ? L[0][0] : 0, total:m};
+  var A = motsParoles(tape), E = motsParoles(attendu), n = Math.min(A.length, E.length+12), m = E.length, i, j;
+  var d = [];
+  for(i=0;i<=n;i++){ d[i] = [i]; }
+  for(j=0;j<=m;j++) d[0][j] = j;
+  for(i=1;i<=n;i++) for(j=1;j<=m;j++) d[i][j] = Math.min(d[i-1][j]+1, d[i][j-1]+1, d[i-1][j-1]+(motEgal(A[i-1], E[j-1]) ? 0 : 1));
+  var k = 0; for(i=1;i<=n;i++) if(d[i][m] < d[k][m]) k = i;
+  var bons = {}; i = k; j = m;
+  while(i>0 && j>0){
+    if(motEgal(A[i-1], E[j-1]) && d[i][j]===d[i-1][j-1]){ bons[i-1] = 1; i--; j--; }
+    else if(d[i][j]===d[i-1][j-1]+1){ i--; j--; }
+    else if(d[i][j]===d[i-1][j]+1) i--;
+    else j--;
+  }
+  var fautes = d[k][m], aff = brut.length===A.length ? brut : A;
+  return {mots:aff.slice(0, Math.max(k, 1)).slice(0, 40).map(function(w, x){ return [w, !!bons[x]]; }).filter(function(){ return A.length>0; }),
+          fautes:fautes, total:m, ok:m>0 && fautes<=PA_FAUTES};
 }
 
 /* ---------- Le lecteur de la télé (caché : une vidéo « lyrics » montrerait la réponse) ---------- */
@@ -156,43 +172,93 @@ $("paPlay").onclick = function(){ try{ if(paLecteur) paLecteur.playVideo(); }cat
 function paErreur(msg){
   var J = S.jeu; if(!J || J.id!=="paroles") return;
   paArreter(true);
-  /* chanson illisible : on passe à la suivante sans la compter */
-  J.msg = "⚠ "+msg+" · chanson suivante…"; J.phase = "erreur"; rendreParoles(); diffuser();
-  J.liste.splice(J.n-1, 1); J.n--;
-  plus_tard(function(){ if(J.n < J.liste.length) paChanson(); else paFin(); }, 3500);
+  /* son illisible : on en prend un autre, sans changer de joueur */
+  J.msg = "⚠ "+msg+" · autre chanson…"; J.phase = "erreur"; rendreParoles(); diffuser();
+  plus_tard(function(){ if(S.jeu===J) paTour(); }, 3000);
 }
+
+/* ---------- Les sons : la liste + ceux ajoutés dans la banque ---------- */
+function paPool(){
+  var out = [], vus = {};
+  Object.keys(PA_CATALOGUE).forEach(function(a){
+    PA_CATALOGUE[a].forEach(function(t){ if(!vus[t[1]]){ vus[t[1]] = 1; out.push({id:"cat:"+t[1], artiste:a, titre:t[0], son:t[1]}); } });
+  });
+  PAROLES.forEach(function(c){ if(c.son && !vus[c.son]){ vus[c.son] = 1; out.push(c); } });
+  return out;
+}
+/* un son pas encore joué (la liste repart à zéro quand tout est passé) ; « sauf » : ids déjà ratés cette fois */
+function paTirer(sauf){
+  var pool = paPool().filter(function(c){ return sauf.indexOf(c.id)<0; }); if(!pool.length) return null;
+  var vues = []; try{ vues = JSON.parse(localStorage.getItem("jdn-paroles-vues") || "[]"); }catch(e){}
+  var neufs = pool.filter(function(c){ return vues.indexOf(c.id)<0; });
+  if(!neufs.length){ vues = []; neufs = pool; }
+  var c = neufs[rnd(neufs.length)];
+  vues.push(c.id); try{ localStorage.setItem("jdn-paroles-vues", JSON.stringify(vues.slice(-300))); }catch(e){}
+  return c;
+}
+/* paroles synchronisées d'un son : déjà connues (banque, ou trouvées plus tôt sur cette télé), sinon recherche */
+var PA_LRC = {};
+function paPreparer(c, cb){
+  if(c.lignes && c.lignes.length) return cb(c);
+  var cle = "jdn-lrc-"+c.son, x = PA_LRC[c.son];
+  if(!x){ try{ x = JSON.parse(localStorage.getItem(cle) || "null"); }catch(e){} }
+  function fini(x){
+    var p = {}; for(var k in c) p[k] = c[k];
+    p.lrc = x.lrc; p.lignes = lireLrc(x.lrc); p.duree = x.duree; p.lrcDuree = x.lrcDuree; p.decalage = 0;
+    cb(p);
+  }
+  if(x && x.lrc) return fini(x);
+  dureeVideo(c.son, function(duree, err){
+    if(err) return cb(null, err);
+    chercherParoles(c.artiste, c.titre, duree).catch(function(){ return null; }).then(function(r){
+      return r || chercherParoles("", c.titre+" "+c.artiste, duree).catch(function(){ return null; });
+    }).then(function(r){
+      /* une version trop différente de la vidéo couperait au mauvais endroit */
+      if(!r || (duree && r.duration && Math.abs(duree - r.duration) > 6)) return cb(null, "paroles introuvables");
+      var y = {lrc:r.syncedLyrics, duree:Math.round(duree||0), lrcDuree:Math.round(r.duration||0)};
+      PA_LRC[c.son] = y; try{ localStorage.setItem(cle, JSON.stringify(y)); }catch(e){}
+      fini(y);
+    });
+  });
+}
+function jeuDispo(id){ return id!=="paroles" || paPool().length>0; }
 
 /* ---------- Le jeu ---------- */
 function paroles(){
-  var dispo = chansonsJouables();
-  S.jeu = {id:"paroles", liste:[], n:0, score:{b:0, v:0}, temps:{b:0, v:0}, phase:"vide", msg:""};
+  var premier = Math.random()<0.5 ? "b" : "v";
+  S.jeu = {id:"paroles", premier:premier, tour:premier, serie:1, res:{b:null, v:null}, hist:{b:[], v:[]}, phase:"prepa", msg:"", c:null, rep:null, verdict:null};
   montrer("paroles");
-  if(!dispo.length){
-    S.jeu.msg = "Aucune chanson prête : ajoute-les dans Banque à gages › Paroles.";
-    rendreParoles(); diffuser();
-    plus_tard(function(){ if(S.labo) retourLabo(); else roulette("paroles"); }, 4000);
-    return;
-  }
-  /* les chansons pas encore jouées d'abord */
-  var vues = []; try{ vues = JSON.parse(localStorage.getItem("jdn-paroles-vues") || "[]"); }catch(e){}
-  var neuves = melange(dispo.filter(function(c){ return vues.indexOf(c.id)<0; })), vieilles = melange(dispo.filter(function(c){ return vues.indexOf(c.id)>=0; }));
-  S.jeu.liste = neuves.concat(vieilles).slice(0, PA_MANCHES).map(paCoupe);
-  if(!neuves.length) vues = [];
-  S.jeu.liste.forEach(function(c){ if(vues.indexOf(c.id)<0) vues.push(c.id); });
-  try{ localStorage.setItem("jdn-paroles-vues", JSON.stringify(vues.slice(-200))); }catch(e){}
-  paChanson();
+  paTour();
 }
-function paChanson(){
+/* le tour d'un joueur : on choisit un son, on trouve ses paroles, on le joue jusqu'à la coupure */
+function paTour(){
   var J = S.jeu; if(!J || J.id!=="paroles") return;
-  J.n++; J.c = J.liste[J.n-1]; J.rep = {b:null, v:null}; J.t = {b:0, v:0}; J.res = null; J.msg = "";
-  J.phase = "intro"; rendreParoles(); diffuser();
-  bip(660, 0.1, 0.05); plus_tard(function(){ bip(880, 0.14, 0.05); }, 140);
-  plus_tard(function(){
-    J.phase = "ecoute"; rendreParoles(); diffuser();
-    paLire(J.c, J.c.debut, J.c.arret, paCoupure);
-  }, 2400);
+  paArreter(false);
+  J.c = null; J.rep = null; J.verdict = null; J.msg = ""; J.phase = "prepa";
+  rendreParoles(); diffuser();
+  var rates = [];
+  (function essayer(){
+    var c = paTirer(rates);
+    if(!c){ paAbandon("Aucune chanson n'a pu être chargée (connexion ?)."); return; }
+    paPreparer(c, function(p){
+      if(S.jeu!==J) return;
+      if(!p || !paCandidats(p).length){ rates.push(c.id); if(rates.length<6) essayer(); else paAbandon("Aucune chanson n'a pu être chargée (connexion ?)."); return; }
+      J.c = paCoupe(p); J.phase = "intro"; rendreParoles(); diffuser();
+      bip(660, 0.1, 0.05); plus_tard(function(){ bip(880, 0.14, 0.05); }, 140);
+      plus_tard(function(){
+        if(S.jeu!==J) return;
+        J.phase = "ecoute"; rendreParoles(); diffuser();
+        paLire(J.c, J.c.debut, J.c.arret, paCoupure);
+      }, 3000);
+    });
+  })();
 }
-/* le son se coupe : à vous d'écrire la suite */
+function paAbandon(msg){
+  var J = S.jeu; paArreter(true);
+  J.msg = "⚠ "+msg; J.phase = "erreur"; rendreParoles(); diffuser();
+  plus_tard(function(){ if(S.labo) retourLabo(); else roulette("paroles"); }, 4000);
+}
+/* le son se coupe : au joueur d'écrire la suite */
 function paCoupure(){
   var J = S.jeu; if(!J || J.id!=="paroles" || J.phase!=="ecoute") return;
   J.phase = "saisie"; J.debutSaisie = Date.now(); J.msg = "";
@@ -200,61 +266,60 @@ function paCoupure(){
   rendreParoles(); diffuser();
   var barre = $("paBarre"); barre.style.transition = "none"; barre.style.width = "100%"; void barre.offsetWidth;
   barre.style.transition = "width "+(PA_TEMPS/1000)+"s linear"; barre.style.width = "0%";
-  var n = J.n;
-  plus_tard(function(){ if(S.jeu===J && J.phase==="saisie" && J.n===n) paRevele(); }, PA_TEMPS);
+  var c = J.c;
+  plus_tard(function(){ if(S.jeu===J && J.phase==="saisie" && J.c===c) paRevele(); }, PA_TEMPS + 1500);
 }
 function paRepondre(side, texte){
   var J = S.jeu;
-  if(!J || J.id!=="paroles" || J.phase!=="saisie" || (side!=="b" && side!=="v") || J.rep[side]!==null) return;
-  J.rep[side] = String(texte||"").slice(0, 400);
-  J.t[side] = Date.now() - J.debutSaisie;
+  if(!J || J.id!=="paroles" || J.phase!=="saisie" || side!==J.tour || J.rep!==null) return;
+  J.rep = String(texte||"").slice(0, 400);
   bip(990, 0.08, 0.05);
-  if(J.rep[autre(side)]!==null) paRevele(); else { rendreParoles(); diffuser(); }
+  paRevele();
 }
 function paRevele(){
   var J = S.jeu; J.phase = "revele"; $("paBarre").style.transition = "none";
-  J.res = {};
-  ["b","v"].forEach(function(s){
-    J.res[s] = noterParoles(J.rep[s]||"", J.c.reponse);
-    J.score[s] += J.res[s].pts;
-    J.temps[s] += J.rep[s]===null ? PA_TEMPS : J.t[s];
-  });
-  var pb = J.res.b.pts, pv = J.res.v.pts, tot = J.res.b.total;
-  J.msg = pb===tot && pv===tot ? "Parfait tous les deux !" : pb===pv ? "Égalité sur cette chanson" : S.noms[pb>pv ? "b" : "v"]+" connaît mieux les paroles !";
-  if(pb!==pv) bip(1320, 0.2, 0.07); else bip(700, 0.2, 0.06);
+  var s = J.tour, v = paJuger(J.rep||"", J.c.reponse);
+  J.verdict = v; J.res[s] = v.ok; J.hist[s].push(v.ok);
+  J.msg = v.ok ? (v.fautes ? "Réussi, à un mot près !" : "Parfait, mot pour mot !") : "Raté…";
+  if(v.ok){ bip(880, 0.12, 0.06); plus_tard(function(){ bip(1320, 0.2, 0.07); }, 130); } else bip(220, 0.35, 0.08);
   rendreParoles(); diffuser();
   /* la chanson reprend là où elle s'était arrêtée, pour entendre la bonne réponse */
   var suite = J.c.suite || PA_SUITE;
   paLire(J.c, J.c.arret, J.c.arret + suite, function(){});
-  plus_tard(function(){ if(J.n < J.liste.length) paChanson(); else paFin(); }, (Math.max(suite, 7)+1.5)*1000);
+  plus_tard(paSuite, (Math.max(suite, 7)+1.5)*1000);
 }
-function paFin(){
+/* après un tour : l'autre joue, ou fin de série (comme des tirs au but) */
+function paSuite(){
   var J = S.jeu; if(!J || J.id!=="paroles") return;
-  paArreter(true);
-  if(!J.liste.length){ J.msg = "Aucune chanson n'a pu être lue."; rendreParoles(); plus_tard(function(){ if(S.labo) retourLabo(); else roulette("paroles"); }, 3000); return; }
-  var b = J.score.b, v = J.score.v, perdant;
-  if(b!==v) perdant = b<v ? "b" : "v";
-  else if(J.temps.b!==J.temps.v) perdant = J.temps.b>J.temps.v ? "b" : "v";
-  else perdant = Math.random()<0.5 ? "b" : "v";
-  var g = autre(perdant), mots = function(n){ return n+" mot"+(n>1 ? "s" : ""); };
-  finManche(perdant, b===v ? "Égalité à "+mots(b)+" : "+S.noms[g]+" a répondu plus vite" : S.noms[g]+" gagne avec "+mots(J.score[g])+" contre "+J.score[perdant]);
+  var b = J.res.b, v = J.res.v;
+  if(b===null || v===null){ J.tour = autre(J.tour); paTour(); return; }
+  if(b!==v){
+    paArreter(true);
+    var perdant = b ? "v" : "b", g = autre(perdant);
+    finManche(perdant, S.noms[g]+" a trouvé les paroles, pas "+S.noms[perdant]+(J.serie>1 ? " (série "+J.serie+")" : ""));
+    return;
+  }
+  /* les deux ont réussi ou les deux ont raté : série suivante */
+  J.serie++; J.res = {b:null, v:null}; J.tour = J.premier;
+  paTour();
 }
 
 /* ---------- Affichage télé ---------- */
 function rendreParoles(){
   var J = S.jeu; if(!J || J.id!=="paroles") return;
-  var c = J.c, z = $("paroles");
+  var c = J.c, z = $("paroles"), qui = S.noms[J.tour] || "";
   z.setAttribute("data-phase", J.phase);
-  $("paNum").textContent = J.liste.length ? "Connaissez-vous les paroles ? · chanson "+Math.max(1, J.n)+" sur "+J.liste.length : "Connaissez-vous les paroles ?";
+  z.setAttribute("data-tour", J.tour);
+  $("paNum").textContent = "Connaissez-vous les paroles ? · série "+J.serie;
   $("paArtiste").textContent = c ? c.artiste : "";
-  $("paTitre").textContent = c ? c.titre : "";
+  $("paTitre").textContent = c ? c.titre : (J.phase==="prepa" ? "…" : "");
+  $("paQui").textContent = J.phase==="erreur" ? "" : "Au tour de "+qui;
   /* les trous : une case par mot à trouver, remplie à la fin */
-  var tr = $("paTrous"), cle = (c ? c.id : "")+"|"+J.n+"|"+J.phase;
+  var tr = $("paTrous"), cle = (c ? c.id+c.arret : "")+"|"+J.phase;
   if(tr.getAttribute("data-k")!==cle){
     tr.setAttribute("data-k", cle); tr.innerHTML = "";
     if(c && (J.phase==="saisie" || J.phase==="revele")){
-      var vrais = c.reponse.trim().split(/\s+/);
-      vrais.forEach(function(w, i){
+      c.reponse.trim().split(/\s+/).forEach(function(w, i){
         var t = el("span","pa-trou");
         t.style.setProperty("--l", Math.max(2, Math.min(12, motsParoles(w).join("").length || 2)));
         t.style.setProperty("--d", (i*0.06)+"s");
@@ -264,22 +329,28 @@ function rendreParoles(){
     }
   }
   tr.hidden = !(J.phase==="saisie" || J.phase==="revele");
-  /* les réponses de chacun */
+  /* la réponse du joueur et le verdict */
   var rp = $("paReps"); rp.innerHTML = ""; rp.hidden = J.phase!=="revele";
-  if(J.phase==="revele") ["b","v"].forEach(function(s){
-    var r = J.res[s], bloc = el("div","pa-rep "+s), tete = el("div","pa-rep-tete");
-    tete.appendChild(el("span","pa-rep-nom",S.noms[s])); tete.appendChild(el("span","pa-rep-pts", r.pts+" / "+r.total));
+  if(J.phase==="revele" && J.verdict){
+    var r = J.verdict, bloc = el("div","pa-rep "+J.tour+(r.ok ? " reussi" : " rate")), tete = el("div","pa-rep-tete");
+    tete.appendChild(el("span","pa-rep-nom",qui));
+    tete.appendChild(el("span","pa-rep-pts", r.ok ? "✓ Réussi" : "✗ Raté"));
     bloc.appendChild(tete);
     var p = el("p","pa-rep-txt");
-    if(!r.mots.length) p.appendChild(el("span","pa-vide", J.rep[s]===null ? "Pas de réponse" : "…"));
+    if(!r.mots.length) p.appendChild(el("span","pa-vide", J.rep ? "…" : "Pas de réponse"));
     r.mots.forEach(function(m){ p.appendChild(el("span", m[1] ? "ok" : "ko", m[0])); p.appendChild(document.createTextNode(" ")); });
-    bloc.appendChild(p); rp.appendChild(bloc);
-  });
+    bloc.appendChild(p);
+    bloc.appendChild(el("p","pa-rep-det", r.fautes===0 ? "Aucun mot de travers" : r.fautes+" mot"+(r.fautes>1?"s":"")+" de travers"+(r.ok ? " (1 permis)" : " · 1 seul permis")));
+    rp.appendChild(bloc);
+  }
+  /* les séries de chacun, comme aux tirs au but */
   ["b","v"].forEach(function(s){
-    var etat = J.phase==="saisie" ? (J.rep[s]!==null ? " · ✓ envoyé" : " · écrit…") : "";
-    $(s==="b"?"paB":"paV").textContent = (s==="b"?"← ":"")+S.noms[s]+" · "+J.score[s]+" mot"+(J.score[s]>1?"s":"")+etat+(s==="v"?" →":"");
+    var h = J.hist[s].map(function(x){ return x ? "✓" : "✗"; }).join(" ");
+    var etat = J.tour===s && J.phase!=="revele" && J.phase!=="erreur" ? " · à toi" : "";
+    $(s==="b"?"paB":"paV").textContent = (s==="b"?"← ":"")+S.noms[s]+(h ? " · "+h : "")+etat+(s==="v"?" →":"");
   });
-  var aide = {intro:"Préparez-vous… la musique va s'arrêter d'un coup.", ecoute:"Écoutez bien : la musique va se couper.", saisie:"À vos téléphones : écrivez la suite des paroles !", revele:"", erreur:"", vide:""};
+  var aide = {prepa:"On choisit une chanson…", intro:qui+", prépare-toi : la musique va s'arrêter d'un coup.", ecoute:qui+", écoute bien : la musique va se couper.",
+              saisie:qui+", écris la suite sur ton téléphone !", revele:"", erreur:""};
   $("paMsg").textContent = J.msg || aide[J.phase] || "";
   $("paBarreBox").hidden = J.phase!=="saisie";
 }
@@ -393,29 +464,34 @@ $("chArtiste").oninput = chRemplirTitres;
 /* ---------- Téléphones ---------- */
 function paResume(){
   var J = S.jeu, c = J.c;
-  return {n:J.n, total:J.liste.length, phase:J.phase, artiste:c ? c.artiste : "", titre:c ? c.titre : "", nmots:c ? motsParoles(c.reponse).length : 0,
-          rep:{b:J.rep ? J.rep.b!==null : false, v:J.rep ? J.rep.v!==null : false}, score:J.score, msg:J.msg||"",
+  return {serie:J.serie, phase:J.phase, tour:J.tour, artiste:c ? c.artiste : "", titre:c ? c.titre : "", nmots:c ? motsParoles(c.reponse).length : 0,
+          envoye:J.rep!==null, hist:J.hist, msg:J.msg||"",
           reste:J.phase==="saisie" ? Math.max(0, PA_TEMPS - (Date.now()-J.debutSaisie)) : 0,
-          res:J.phase==="revele" ? {b:J.res.b, v:J.res.v, attendu:c.reponse} : null};
+          res:J.phase==="revele" && J.verdict ? {v:J.verdict, attendu:c.reponse} : null};
 }
 var mPa = {fin:0, t:null};
 function rendreParolesManette(z, noms){
   mMontrer("m-paroles");
-  var moi = COTE, envoye = z.rep && z.rep[moi], box = $("mPaCorps");
-  $("mPaInfo").textContent = (z.total ? "Chanson "+Math.max(1, z.n)+" sur "+z.total+" · " : "")+(noms[moi]||"")+" · "+(z.score ? z.score[moi] : 0)+" mot"+((z.score && z.score[moi]>1) ? "s" : "");
-  var cle = z.n+"|"+z.phase+"|"+(envoye ? 1 : 0)+"|"+z.msg;
+  var moi = COTE, aMoi = z.tour===moi, box = $("mPaCorps");
+  var h = (z.hist && z.hist[moi] || []).map(function(x){ return x ? "✓" : "✗"; }).join(" ");
+  $("mPaInfo").textContent = "Série "+(z.serie||1)+" · "+(noms[moi]||"")+(h ? " · "+h : "");
+  var cle = z.serie+"|"+z.tour+"|"+z.phase+"|"+z.titre+"|"+(z.envoye ? 1 : 0)+"|"+z.msg;
   if(z.phase==="saisie") mPa.fin = Date.now() + (z.reste||0);
   if(box.getAttribute("data-k")===cle) return;
   box.setAttribute("data-k", cle); box.innerHTML = "";
   clearInterval(mPa.t);
+  var lui = noms[z.tour] || "l'autre";
+  if(z.phase!=="revele") box.appendChild(el("p","m-pa-tour"+(aMoi ? " moi" : ""), aMoi ? "🎤 C'est à toi !" : "Au tour de "+lui));
   var chanson = el("div","m-pa-chanson");
   chanson.appendChild(el("span","m-pa-artiste", z.artiste)); chanson.appendChild(el("b","m-pa-titre", z.titre));
   if(z.titre) box.appendChild(chanson);
-  if(z.phase==="intro" || z.phase==="ecoute"){
+  if(z.phase==="prepa"){
+    box.appendChild(el("p","m-pa-aide","On choisit une chanson…"));
+  } else if(z.phase==="intro" || z.phase==="ecoute"){
     box.appendChild(el("div","m-pa-eq")); for(var i=0;i<7;i++) box.lastChild.appendChild(el("i"));
-    box.appendChild(el("p","m-pa-aide", z.phase==="intro" ? "Prépare-toi…" : "🎧 Écoute bien, la musique va se couper."));
-  } else if(z.phase==="saisie" && !envoye){
-    box.appendChild(el("p","m-pa-aide","Écris la suite des paroles · "+z.nmots+" mot"+(z.nmots>1?"s":"")));
+    box.appendChild(el("p","m-pa-aide", aMoi ? "🎧 Écoute bien, la musique va se couper." : lui+" écoute… chut !"));
+  } else if(z.phase==="saisie" && aMoi && !z.envoye){
+    box.appendChild(el("p","m-pa-aide","Écris la suite · "+z.nmots+" mot"+(z.nmots>1?"s":"")+" · 1 mot de travers permis"));
     var ta = el("textarea","m-pa-txt"); ta.id = "mPaTxt"; ta.rows = 3; ta.maxLength = 400; ta.placeholder = "La suite…";
     ta.setAttribute("autocapitalize","off"); ta.setAttribute("autocomplete","off"); ta.setAttribute("spellcheck","false");
     box.appendChild(ta);
@@ -429,10 +505,10 @@ function rendreParolesManette(z, noms){
     tick(); mPa.t = setInterval(tick, 250);
     setTimeout(function(){ try{ ta.focus(); }catch(e){} }, 60);
   } else if(z.phase==="saisie"){
-    box.appendChild(el("p","m-pa-aide","✓ Réponse envoyée · on attend "+(noms[autre(moi)] || "l'autre")+"…"));
+    box.appendChild(el("p","m-pa-aide", aMoi ? "✓ Réponse envoyée…" : lui+" écrit la suite…"));
   } else if(z.phase==="revele" && z.res){
-    var r = z.res[moi];
-    box.appendChild(el("p","m-pa-score", r.pts+" / "+r.total+" mot"+(r.total>1?"s":"")));
+    var r = z.res.v;
+    box.appendChild(el("p","m-pa-score "+(r.ok ? "ok" : "ko"), (aMoi ? "" : lui+" : ")+(r.ok ? "✓ Réussi" : "✗ Raté")));
     var p = el("p","m-pa-rep");
     if(!r.mots.length) p.appendChild(el("span","pa-vide","Pas de réponse"));
     r.mots.forEach(function(m){ p.appendChild(el("span", m[1] ? "ok" : "ko", m[0])); p.appendChild(document.createTextNode(" ")); });

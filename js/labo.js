@@ -8,7 +8,7 @@ var LB_JEUX_INFO = {
   reflexe:"Taper dès que l'écran s'allume", carte:"La carte la plus basse perd", chrono:"Taper au plus près de la cible",
   course:"Course vue de dessus, 2 tours", uno:"Main privée sur le téléphone",
   duel:"Voitures, nitro et missiles", gp:"Course en 3D, écran partagé, 3 tours", rallye:"Mini-voitures dans le salon, 3 tours, tremplins et cadeaux", sumo:"Pousser l'autre à l'eau, 3 manches", dessin:"Dessiner au doigt, l'autre devine", bombe:"Épreuves éclair, la bombe passe", casino:"Rouge, noir ou vert, premier à 2 points", blackjack:"Contre le croupier, le meilleur marque, premier à 2", quiz:"Premier à 2 bonnes réponses", qui:"16 personnages, fiches sur les téléphones",
-  mages:"Plateformes, pourcentages, 3 vies", curling:"Pierres sur la glace, 2 manches, on balaie en frottant", paroles:"La musique se coupe, écris la suite des paroles", pileface:"Un joueur annonce, la pièce décide"
+  mages:"Plateformes, pourcentages, 3 vies", curling:"Pierres sur la glace, 2 manches, on balaie en frottant", paroles:"Chacun son tour, la musique se coupe : écris la suite, 1 mot de travers permis", pileface:"Un joueur annonce, la pièce décide"
 };
 /* Gages de test : textes neutres, chacun montre une option */
 var LB_GAGES = [

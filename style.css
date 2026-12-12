@@ -1285,6 +1285,15 @@ button.lb-ligne:hover,button.lb-ligne:focus-visible{transform:none;border-color:
 .pa-rep-txt{margin:0;font-size:clamp(19px,2vw,36px);line-height:1.35;font-weight:600}
 .pa-rep-txt .ok,.m-pa-rep .ok{color:#5fe39a} .pa-rep-txt .ko,.m-pa-rep .ko{color:#ff6b7d;text-decoration:line-through;text-decoration-thickness:2px;opacity:.85}
 .pa-vide{color:var(--mute);font-style:italic}
+.pa-qui{margin:0;font-size:clamp(22px,2.6vw,46px);font-weight:900;letter-spacing:.02em;color:var(--bleu)}
+#paroles[data-tour="v"] .pa-qui{color:var(--violet)}
+#paroles[data-phase="saisie"] .pa-qui{animation:paArrive .8s cubic-bezier(.2,1.2,.4,1) both}
+#paroles .pa-reps{grid-template-columns:1fr;width:min(80vw,1100px)}
+.pa-rep.reussi{border-color:#5fe39a;box-shadow:0 0 40px rgba(95,227,154,.25)} .pa-rep.rate{border-color:#ff6b7d;box-shadow:0 0 40px rgba(255,107,125,.22)}
+.pa-rep.reussi .pa-rep-pts{color:#5fe39a} .pa-rep.rate .pa-rep-pts{color:#ff6b7d}
+.pa-rep-det{margin:8px 0 0;font-size:clamp(14px,1.3vw,22px);color:var(--mute)}
+.m-pa-tour{margin:0;font-size:22px;font-weight:900;text-align:center} .m-pa-tour.moi{color:#f2c86b}
+.m-pa-score.ok{color:#5fe39a} .m-pa-score.ko{color:#ff6b7d}
 .pa-msg{font-size:clamp(17px,1.8vw,30px)!important;color:var(--fg)!important;min-height:1.3em}
 #paPlay{font-size:clamp(18px,1.8vw,30px)}
 #paroles .cotes span{font-size:clamp(17px,1.7vw,28px)}

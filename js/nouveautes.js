@@ -2,6 +2,11 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"96", date:"12 décembre", titre:"Connaissez-vous les paroles ? refait", img:"",
+    points:["Chacun son tour : la télé lance un son à un passage au hasard, le coupe, et le joueur écrit la suite sur son téléphone",
+            "Réussi avec au plus un mot de travers ; les fautes d'orthographe et les accents ne comptent pas",
+            "Comme des tirs au but : si l'un réussit et l'autre rate, la partie s'arrête, sinon on continue",
+            "Les sons : Tiakola, Aya Nakamura, Josman, Gims et Booba, les paroles se trouvent toutes seules"] },
   { v:"95", date:"11 décembre", titre:"Accueil épuré", img:"",
     points:["Les phrases d'explication et l'état des manettes ne s'affichent plus sur l'accueil",
             "Sous Lui et Elle, on voit toujours « en attente » ou « connecté »"] },
