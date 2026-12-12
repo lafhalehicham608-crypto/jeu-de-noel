@@ -1,0 +1,121 @@
+/* Le Jeu de Noël · Musique de fond : une playlist YouTube qui tourne toute la soirée sur la télé, en aléatoire.
+   Ambiance, et de quoi couvrir le bruit pour les voisins : elle ne s'arrête jamais toute seule (seulement Pause sur un téléphone).
+   Le volume suit le moment du jeu, en fondu de 2 s :
+     accueil, menus, roulette, résultats, fin 50 % · mini-jeux 35 % · écran du gage 60 % · pendant le gage 80 %
+     son des paroles ou d'un gage musical 10 %.
+   Le lien de la playlist est rangé dans la banque privée (Banque à gages › Musique de fond), pas dans le code. */
+"use strict";
+var FOND = {liste:"", lecteur:null, pret:false, pause:false, regl:0, vol:0, titre:"", bloque:false, demarre:false, t:null, erreurs:0};
+var FOND_ECRANS_CALMES = ["accueil","joueurs","modes","intro","roulette","resultat","classe","fin","banque","persos","labo"];
+
+function fondListe(lien){
+  var s = String(lien||"").trim(); if(!s) return "";
+  var m = s.match(/[?&]list=([A-Za-z0-9_-]{10,})/); if(m) return m[1];
+  return /^[A-Za-z0-9_-]{10,}$/.test(s) ? s : "";
+}
+/* le volume voulu selon ce qui se passe à l'écran */
+function fondCible(){
+  var e = S.ecran, J = S.jeu;
+  if(e==="paroles") return (J && J.id==="paroles" && (J.phase==="ecoute" || J.phase==="revele")) ? 10 : 35;
+  if(e==="gage"){
+    if(S.gs && (S.gs.etat==="joue" || S.gs.etat==="charge")) return 10;
+    if(S.fait===true && (!S.gt || (S.gt.lance && !S.gt.fini))) return 80;
+    return 60;
+  }
+  if(FOND_ECRANS_CALMES.indexOf(e)>=0) return 50;
+  return 35;
+}
+function fondVolumeVoulu(){ var c = fondCible(); return c<=10 ? c : Math.max(5, Math.min(100, c + FOND.regl)); }
+
+function fondDemarrer(){
+  if(FOND.demarre || !FOND.liste || typeof sonChargerApi!=="function") return;
+  FOND.demarre = true;
+  sonChargerApi(function(){
+    var z = $("fondLecteur"); z.innerHTML = ""; var d = document.createElement("div"); z.appendChild(d);
+    FOND.vol = 0;
+    FOND.lecteur = new YT.Player(d, {width:200, height:113, playerVars:{listType:"playlist", list:FOND.liste, autoplay:1, controls:0, disablekb:1, playsinline:1, rel:0, loop:1},
+      events:{
+        onReady:function(ev){
+          FOND.pret = true;
+          try{ ev.target.setLoop(true); ev.target.setShuffle(true); ev.target.setVolume(0); ev.target.unMute(); ev.target.playVideoAt(0); }catch(e){}
+          setTimeout(fondVerifier, 4000);
+        },
+        onStateChange:function(ev){
+          if(ev.data===1){ FOND.bloque = false; FOND.erreurs = 0; fondTitre(); fondIndic(); diffuser(); }
+          /* fin de la liste ou arrêt imprévu : on relance, sauf si quelqu'un a mis pause */
+          if(ev.data===0 && !FOND.pause){ try{ FOND.lecteur.nextVideo(); }catch(e){} }
+          if(ev.data===2 && !FOND.pause){ setTimeout(function(){ if(!FOND.pause && FOND.lecteur && FOND.lecteur.getPlayerState()===2) try{ FOND.lecteur.playVideo(); }catch(e){} }, 1500); }
+        },
+        /* un son illisible : on passe au suivant */
+        onError:function(){ if(++FOND.erreurs>15) return; setTimeout(function(){ try{ FOND.lecteur.nextVideo(); }catch(e){} }, 800); }
+      }});
+  });
+  clearInterval(FOND.t); FOND.t = setInterval(fondFondu, 100);
+}
+/* la télé refuse parfois le son tant qu'on n'a pas touché l'écran */
+function fondVerifier(){
+  if(!FOND.lecteur || FOND.pause) return;
+  var st = -1; try{ st = FOND.lecteur.getPlayerState(); }catch(e){}
+  FOND.bloque = st!==1 && st!==3;
+  fondIndic();
+}
+function fondFondu(){
+  var p = FOND.lecteur; if(!FOND.pret || !p || FOND.pause) return;
+  var but = fondVolumeVoulu(), pas = 2.5;   /* 2,5 points par 0,1 s : environ 2 s pour 50 points */
+  if(Math.abs(FOND.vol - but) < 0.5) return;
+  FOND.vol += Math.max(-pas, Math.min(pas, but - FOND.vol));
+  try{ p.setVolume(Math.round(FOND.vol)); }catch(e){}
+}
+function fondTitre(){
+  var t = ""; try{ var d = FOND.lecteur.getVideoData(); t = d && d.title ? d.title : ""; }catch(e){}
+  FOND.titre = t;
+}
+function fondAction(a){
+  if(!FOND.liste) return;
+  if(!FOND.demarre){ fondDemarrer(); return; }
+  var p = FOND.lecteur; if(!p || !FOND.pret) return;
+  try{
+    if(a==="pause"){ FOND.pause = true; p.pauseVideo(); }
+    else if(a==="play"){ FOND.pause = false; FOND.bloque = false; p.playVideo(); }
+    else if(a==="suivant"){ FOND.pause = false; p.nextVideo(); }
+    else if(a==="plus") FOND.regl = Math.min(40, FOND.regl + 10);
+    else if(a==="moins") FOND.regl = Math.max(-40, FOND.regl - 10);
+  }catch(e){}
+  fondIndic(); diffuser();
+}
+function fondResume(){
+  if(!FOND.liste) return null;
+  return {on:FOND.demarre && FOND.pret, pause:FOND.pause, bloque:FOND.bloque, regl:FOND.regl, titre:FOND.titre};
+}
+/* petit rappel sur la télé quand la musique attend un appui */
+function fondIndic(){
+  var z = $("fondIndic"); if(!z) return;
+  z.hidden = !(FOND.liste && FOND.bloque && !FOND.pause);
+}
+/* lien rangé dans la banque privée */
+var unsubFond = null;
+function brancherFond(){
+  if(!db || !CLE || estManette) return;
+  if(unsubFond) unsubFond();
+  unsubFond = medias().doc("reglages").onSnapshot(function(d){
+    var x = d.exists ? d.data()||{} : {}, l = fondListe(x.playlist);
+    var champ = $("bqFondLien"); if(champ && document.activeElement!==champ) champ.value = x.playlist||"";
+    if(l===FOND.liste) return;
+    FOND.liste = l;
+    if(FOND.lecteur){ try{ FOND.lecteur.destroy(); }catch(e){} FOND.lecteur = null; FOND.pret = false; FOND.demarre = false; }
+    if(l && audio && audio.state==="running") fondDemarrer();
+    fondIndic(); diffuser();
+  }, function(){});
+}
+$("bqFondOk").onclick = function(){
+  var v = $("bqFondLien").value.trim(), l = fondListe(v), msg = $("bqFondMsg");
+  if(v && !l){ msg.textContent = "Ce lien ne contient pas de playlist (il faut « list=… »)."; return; }
+  if(!CLE){ msg.textContent = "Ouvre d'abord la banque avec le code d'accès."; return; }
+  medias().doc("reglages").set({kind:"reglages", playlist:v}, {merge:true})
+    .then(function(){ msg.textContent = v ? "✓ Playlist enregistrée : elle démarre sur la télé." : "Musique de fond retirée."; })
+    .catch(function(){ msg.textContent = "Pas enregistré, réessaie."; });
+};
+/* premier appui sur la télé : la musique peut démarrer */
+function fondGeste(){ if(estManette) return; if(!FOND.demarre) fondDemarrer(); else if(FOND.bloque && !FOND.pause) fondAction("play"); }
+document.addEventListener("pointerdown", fondGeste);
+document.addEventListener("keydown", fondGeste);

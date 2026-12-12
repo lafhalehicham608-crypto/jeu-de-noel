@@ -1384,3 +1384,19 @@ html[data-visuel] .m-pf-btn::before,html[data-visuel] .m-pf-btn::after{content:n
 .m-code label{font-size:14px;color:var(--mute);text-align:center}
 .m-code input{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:20px;text-align:center;letter-spacing:.05em;padding:14px 10px;border-radius:14px}
 .m-code-err{margin:0;color:#ff8a9a;font-size:14px;text-align:center}
+
+/* ---------- Musique de fond ---------- */
+.fond-lecteur{position:fixed;left:10px;bottom:10px;width:200px;height:113px;opacity:0;pointer-events:none;z-index:-1}
+.fond-lecteur iframe{width:200px;height:113px;border:0}
+.fond-indic{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9;padding:.5em 1.2em;border-radius:999px;background:rgba(0,0,0,.7);border:1px solid var(--line);color:#f2c86b;font-size:clamp(13px,1.2vw,18px);animation:sonPulse 1.6s ease-in-out infinite}
+.bq-fond{margin:6px 0 10px;padding:.7em 1em;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+.bq-fond summary{cursor:pointer;font-weight:700}
+.bq-fond .row{flex-wrap:nowrap}
+.bq-fond input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:.5em .7em}
+#mFond{position:fixed;z-index:9;top:max(10px,env(safe-area-inset-top,0px));left:max(12px,env(safe-area-inset-left,0px));font-size:16px;padding:.35em .7em;border-color:var(--line);background:var(--bg)}
+#mFond.off{opacity:.5}
+#mFondPanneau{position:fixed;z-index:9;top:calc(max(10px,env(safe-area-inset-top,0px)) + 44px);left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));max-width:360px;padding:12px;border-radius:16px;background:var(--bg);border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#mFondPanneau p{margin:0 0 8px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mFondPanneau .row{gap:6px;flex-wrap:nowrap}
+#mFondPanneau .row button{flex:1;padding:.55em 0;font-size:14px}
+#mFondPanneau .sub{margin:8px 0 0}

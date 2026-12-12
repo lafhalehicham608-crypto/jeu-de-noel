@@ -4,7 +4,7 @@
 if(estManette){ $("tv").hidden = true; $("manette").hidden = false; document.body.style.overflow = "hidden"; }
 else { montrer("accueil"); }
 
-var VERSION_SITE = "101";
+var VERSION_SITE = "102";
 /* Mise en mémoire du site (sw.js) : ouverture quasi instantanée et tient les petites coupures de wifi.
    Pas en local (sauf ?sw=1) pour ne pas garder d'anciens fichiers pendant les essais. */
 (function(){

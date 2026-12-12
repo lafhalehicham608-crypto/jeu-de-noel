@@ -82,7 +82,7 @@ function etat(){
   var cu = (S.ecran==="curling" && U && U.id==="curling") ? cuResume() : null;
   var pa = (S.ecran==="paroles" && U && U.id==="paroles") ? paResume() : null;
   var pf = (S.ecran==="pileface" && U && U.id==="pileface") ? pfResume() : null;
-  return {attenteGage:S.ecran==="resultat" && !!S.attenteGage, blackjack:bjResume(), casino:csResume(), bombe:bm, curling:cu, paroles:pa, pileface:pf, dessin:ds, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, gs:(S.ecran==="gage" && S.gs) ? {etat:S.gs.etat, err:S.gs.err||""} : null, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null, gtexte:S.ecran==="gage" ? String(S.gtexte||"") : "", gniveau:S.ecran==="gage" ? S.gniveau||null : null};
+  return {fond:fondResume(), attenteGage:S.ecran==="resultat" && !!S.attenteGage, blackjack:bjResume(), casino:csResume(), bombe:bm, curling:cu, paroles:pa, pileface:pf, dessin:ds, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, gs:(S.ecran==="gage" && S.gs) ? {etat:S.gs.etat, err:S.gs.err||""} : null, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null, gtexte:S.ecran==="gage" ? String(S.gtexte||"") : "", gniveau:S.ecran==="gage" ? S.gniveau||null : null};
 }
 function diffuser(){
   if(room && !estManette){ room.emit("etat", etat()).catch(function(){}); }
@@ -122,6 +122,7 @@ function brancherTV(){
   room.on("dessin", function(m){ if(m.data && S.ecran==="dessin") dsAction(m.data); });
   room.on("mage", function(m){ if(m.data && S.ecran==="mages") actionMage(m.data.side, m.data.a); });
   room.on("libre", function(m){ if(m.data) libreGagne(m.data.g); });
+  room.on("fond", function(m){ if(m.data) fondAction(m.data.a); });
   room.on("ok", function(){ if(S.ecran==="resultat"){ revelerGage(); return; } if(["accueil","joueurs","modes","intro","fin"].indexOf(S.ecran)>=0) cliquerPrincipal(); });
   room.on("nom", function(m){
     if(!m.data) return;
@@ -240,6 +241,7 @@ function rendreManette(e){
     if(deja!==e.v){ try{ sessionStorage.setItem("jdn-maj", e.v); }catch(er){} location.replace(location.pathname+"?v="+e.v+(SALLE && COTE ? "&m="+SALLE+"&j="+COTE : "")+location.hash); return; }
   }
   var noms = e.noms||{b:"",v:""};
+  rendreFondManette(e.fond);
   $("mPadB").textContent = noms.b || "Bleu"; $("mPadV").textContent = noms.v || "Violet";
   neon(COTE);
   $("mCrB").textContent = noms.b || "Bleu"; $("mCrV").textContent = noms.v || "Violet";
@@ -495,3 +497,18 @@ $("btnRetourTV").onclick = function(){ location.href = location.pathname; };
   $("mInstFermer").onclick = function(){ bloc.hidden = true; try{ localStorage.setItem("jdn-install-ferme","1"); }catch(e){} };
   window.addEventListener("appinstalled", function(){ bloc.hidden = true; });
 })();
+
+/* ---------- Télécommande de la musique de fond (en haut à gauche des téléphones) ---------- */
+function rendreFondManette(f){
+  $("mFond").hidden = !f;
+  if(!f){ $("mFondPanneau").hidden = true; return; }
+  $("mFond").classList.toggle("off", !!f.pause || !f.on);
+  $("mFondTitre").textContent = f.titre ? "♪ "+f.titre : (f.bloque ? "Appuie sur la télé pour lancer la musique" : f.on ? "Musique de fond" : "Musique de fond (pas lancée)");
+  var enPause = !!f.pause || !f.on; $("mFondPlay").textContent = enPause ? "Lecture" : "Pause"; $("mFondPlay").setAttribute("data-a", enPause ? "play" : "pause");
+  $("mFondVol").textContent = "Volume : "+(f.regl>0 ? "+" : "")+(f.regl||0)+" %"+(f.regl ? "" : " (réglage normal)");
+}
+$("mFond").onclick = function(){ $("mFondPanneau").hidden = !$("mFondPanneau").hidden; };
+$("mFondPlay").onclick = function(){ envoyer("fond", {a:$("mFondPlay").getAttribute("data-a")||"pause"}); };
+$("mFondSuiv").onclick = function(){ envoyer("fond", {a:"suivant"}); };
+$("mFondPlus").onclick = function(){ envoyer("fond", {a:"plus"}); };
+$("mFondMoins").onclick = function(){ envoyer("fond", {a:"moins"}); };

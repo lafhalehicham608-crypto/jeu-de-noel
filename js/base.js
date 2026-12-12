@@ -105,7 +105,7 @@ function brancherDb(){
     rendreBanque();
   }, function(){ clearTimeout(t); banqueEtat = "erreur"; rendreBanque(); });
   chargerAvatars();
-  brancherPersos(); brancherOrdres();
+  brancherPersos(); brancherOrdres(); brancherFond();
 }
 function nomPour(p){ return p==="lui" ? "Lui" : "Elle"; }
 

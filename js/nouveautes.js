@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"102", date:"12 décembre", titre:"Musique de fond", img:"",
+    points:["Une playlist YouTube tourne en aléatoire sur la télé toute la soirée (lien dans Banque à gages › Musique de fond)",
+            "Le volume suit le jeu, en fondu : 50 % dans les menus, 35 % en mini-jeu, 60 % sur le gage, 80 % pendant le gage, 10 % quand un autre son passe",
+            "Elle ne s'arrête jamais toute seule ; bouton 🎶 en haut à gauche des téléphones : pause, suivant, volume"] },
   { v:"101", date:"12 décembre", titre:"Premiers ordres du feu agressif", img:"",
     points:["52 ordres validés (25 pour lui, 27 pour elle) s'ajoutent tout seuls dans la banque, une seule fois",
             "Ils sont chiffrés dans le site : illisibles sans le code d'accès"] },
