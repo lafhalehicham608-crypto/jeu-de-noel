@@ -16,7 +16,8 @@ var LB_GAGES = [
   {id:"minuteur", nom:"Avec minuteur", info:"Durée tirée entre 30 s et 1 min 30", g:{texte:"Gage test : masse les épaules de l'autre pendant X.", dmin:30, dmax:90}},
   {id:"roue", nom:"Avec roue du corps", info:"Partie du corps de l'autre", g:{texte:"Gage test : un bisou sur Z.", corps:"auto"}},
   {id:"complet", nom:"Minuteur + roue", info:"Roue, puis durée, puis minuteur", g:{texte:"Gage test : masse Z de l'autre pendant X.", dmin:15, dmax:60, corps:"auto"}},
-  {id:"feu", nom:"Feu vert · feu rouge", info:"Gage-jeu : vert tu fais, rouge tu t'arrêtes", g:{texte:"Gage test : fais des squats, au rouge tu te figes.", dmin:45, dmax:45, jeu:"feu"}},
+  {id:"feu", nom:"Feu vert · feu rouge classique", info:"Gage-jeu : vert tu fais, rouge tu t'arrêtes", g:{texte:"Gage test : fais des squats, au rouge tu te figes.", dmin:45, dmax:45, jeu:"feu"}},
+  {id:"feuDur", nom:"Feu vert · feu rouge agressif", info:"Pareil, avec les ordres de ta banque qui surgissent sur les côtés", g:{texte:"Gage test : fais des squats, au rouge tu te figes.", dmin:45, dmax:45, jeu:"feuDur"}},
   {id:"oblig", nom:"Gage obligatoire", info:"Pas de « Je bois », cadre doré", g:{texte:"Gage test obligatoire : fais 10 squats.", obligatoire:true}},
   {id:"classes", nom:"Roue des classes", info:"La roue tourne, puis un gage de la classe tombe", g:null},
   {id:"banque", nom:"Tiré de la banque", info:"Un vrai gage, selon le niveau choisi", g:null},
@@ -104,7 +105,7 @@ var LB_ONGLETS = [
   {id:"autres", nom:"🖥  Autres écrans",    aide:"Les écrans entre les manches, pour vérifier leur rendu."}
 ];
 var LB_ICONES_JEUX = {reflexe:"⚡", carte:"🃏", chrono:"⏱", course:"🏎", uno:"🎴", duel:"💥", gp:"🏁", rallye:"🚗", sumo:"⛸", dessin:"✏️", bombe:"💣", casino:"🎰", blackjack:"♠", quiz:"❓", qui:"🕵", mages:"🔮", paroles:"🎤", pileface:"🪙", curling:"🥌"};
-var LB_ICONES_GAGES = {simple:"✋", minuteur:"⏱", roue:"◎", complet:"⏱◎", feu:"🚦", oblig:"🔒", classes:"🎡", banque:"🎲", "bq-son":"🎵", "bq-oblig":"🔒"};
+var LB_ICONES_GAGES = {simple:"✋", minuteur:"⏱", roue:"◎", complet:"⏱◎", feu:"🚦", feuDur:"⛓️", oblig:"🔒", classes:"🎡", banque:"🎲", "bq-son":"🎵", "bq-oblig":"🔒"};
 
 function rendreLabo(){
   if(!LB_ONGLETS.some(function(o){ return o.id===LABO.onglet; })) LABO.onglet = "jeux";

@@ -105,7 +105,7 @@ function brancherDb(){
     rendreBanque();
   }, function(){ clearTimeout(t); banqueEtat = "erreur"; rendreBanque(); });
   chargerAvatars();
-  brancherPersos();
+  brancherPersos(); brancherOrdres();
 }
 function nomPour(p){ return p==="lui" ? "Lui" : "Elle"; }
 
@@ -193,6 +193,7 @@ function rendreBanque(){
       });
       det.appendChild(liste); bloc.appendChild(det);
     });
+    bloc.appendChild(blocOrdres(p));
     ul.appendChild(bloc);
   });
   var vide = "";
@@ -292,8 +293,47 @@ function remplirSelectCorps(sel, val){
 remplirSelectCorps($("bqCorps"), "");
 /* Gages-jeux : un mini-jeu se joue pendant le minuteur du gage */
 var JEUX_GAGE = {
-  feu: {nom:"Feu vert · feu rouge", icone:"🚦", regle:"Au vert tu fais ton gage, au rouge tu t'arrêtes net.", dmin:60, dmax:180}
+  feu: {nom:"Feu vert · feu rouge classique", icone:"🚦", regle:"Au vert tu fais ton gage, au rouge tu t'arrêtes net.", dmin:60, dmax:180},
+  feuDur: {nom:"Feu vert · feu rouge agressif", icone:"⛓️", regle:"Comme le classique, avec des ordres qui tombent : à gauche pour lui, à droite pour elle.", dmin:60, dmax:180}
 };
+function estFeu(j){ return j==="feu" || j==="feuDur"; }
+
+/* Ordres du feu agressif : rangés dans la banque privée (jamais dans le code), une liste pour lui, une pour elle */
+var ORDRES = [], unsubOrdres = null;
+function brancherOrdres(){
+  if(!db || !CLE) return;
+  if(unsubOrdres) unsubOrdres();
+  unsubOrdres = medias().where("kind","==","ordre").onSnapshot(function(snap){
+    ORDRES = snap.docs.map(function(d){ var x = d.data()||{}; return {id:d.id, pour:x.pour==="elle" ? "elle" : "lui", texte:String(x.texte||"").slice(0,120), cree:+x.cree||0}; })
+      .filter(function(o){ return o.texte; });
+    if(S.ecran==="banque") rendreBanque();
+  }, function(){});
+}
+function ajouterOrdre(pour, texte){
+  texte = String(texte||"").trim().slice(0,120); if(!texte || !CLE) return;
+  medias().add({kind:"ordre", pour:pour, texte:texte, cree:Date.now()}).catch(function(){ $("bqMsg").textContent = "L'ordre n'a pas été enregistré, réessaie."; });
+}
+function blocOrdres(p){
+  var items = ORDRES.filter(function(o){ return o.pour===p; }).sort(function(a,b){ return a.cree-b.cree; });
+  var key = p+"|ordres", det = el("details","bq-sec ordres");
+  if(ouverts[key]) det.open = true;
+  det.addEventListener("toggle", function(){ ouverts[key] = det.open; });
+  det.appendChild(el("summary",null,"⛓️ Ordres du feu agressif pour "+nomPour(p)+" · "+items.length));
+  var liste = el("ul");
+  var aj = el("li","bq-ordre-ajout"), inp = el("input"); inp.maxLength = 120; inp.placeholder = "Nouvel ordre pour "+nomPour(p)+"…"; inp.autocomplete = "off";
+  var b = el("button","mini ok","Ajouter");
+  var go = function(){ ajouterOrdre(p, inp.value); inp.value = ""; try{ inp.focus(); }catch(e){} };
+  b.onclick = go; inp.addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); go(); } });
+  aj.appendChild(inp); aj.appendChild(b); liste.appendChild(aj);
+  items.forEach(function(o){
+    var li = el("li","bq-ordre"); li.appendChild(el("span","txt",o.texte));
+    var x = el("button","mini danger","Supprimer");
+    x.onclick = function(){ medias().doc(o.id).delete().catch(function(){}); };
+    li.appendChild(x); liste.appendChild(li);
+  });
+  det.appendChild(liste);
+  return det;
+}
 function remplirSelectJeu(sel, val){
   sel.innerHTML = "";
   var o = document.createElement("option"); o.value = ""; o.textContent = "—"; sel.appendChild(o);

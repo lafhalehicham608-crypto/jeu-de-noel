@@ -222,7 +222,7 @@ function demarrerMinuteur(){
     if(g0!==gen || S.gt!==gt || gt.fini) return;
     var r = resteMinuteur(gt);
     if(r<=0){ finMinuteur(); return; }
-    if(S.gj==="feu" && !gt.pause) feuTick(gt, r);
+    if(estFeu(S.gj) && !gt.pause){ feuTick(gt, r); if(S.gj==="feuDur") ordresTick(gt, r); }
     majMontre($("gMontre"), fmtChrono(r), r/(gt.duree*1000), gt.pause ? "pause" : (r<=10000 ? "urgent" : ""), gt.pause ? "pause" : "");
     setTimeout(tick, 200);
   })();
@@ -306,13 +306,41 @@ function feuDuree(c){ return c==="vert" ? 4000 + Math.random()*9000 : 2500 + Mat
 function feuAfficher(c){
   var f = $("gFeu"); f.hidden = false; f.className = "feu "+c;
   $("gFeuTxt").textContent = c==="vert" ? "Feu vert · vas-y" : "Feu rouge · stop !";
+  $("gage").classList.toggle("feu-dur", S.gj==="feuDur");
   $("gage").classList.toggle("feu-vert", c==="vert"); $("gage").classList.toggle("feu-rouge", c==="rouge");
   if(c==="vert"){ bip(660, 0.12, 0.08); plus_tard(function(){ bip(990, 0.18, 0.08); }, 120); }
   else { bip(330, 0.35, 0.12); plus_tard(function(){ bip(247, 0.4, 0.12); }, 180); }
 }
+/* Feu agressif : un ordre surgit au hasard de chaque côté (gauche lui en bleu, droite elle en rouge), reste 5 s.
+   Tout est calé sur le temps restant, donc la pause fige aussi les ordres. */
+var ORDRE_DUREE = 5000;
+function ordreProchain(r){ return r - (2500 + Math.random()*9000); }
+function ordresTick(gt, r){
+  if(!gt.ord) gt.ord = {lui:{txt:"", fin:0, proch:r - (1500 + Math.random()*5000), der:""}, elle:{txt:"", fin:0, proch:r - (1500 + Math.random()*5000), der:""}};
+  ["lui","elle"].forEach(function(p){
+    var o = gt.ord[p];
+    if(o.txt && r <= o.fin){ o.txt = ""; o.proch = ordreProchain(r); ordreAfficher(p, ""); return; }
+    if(!o.txt && r <= o.proch){
+      var L = ORDRES.filter(function(x){ return x.pour===p; }); if(!L.length){ o.proch = -1; return; }
+      var c = L.filter(function(x){ return x.texte!==o.der; }); if(!c.length) c = L;
+      o.txt = c[rnd(c.length)].texte; o.der = o.txt; o.fin = r - ORDRE_DUREE;
+      ordreAfficher(p, o.txt);
+    }
+  });
+}
+function ordreAfficher(p, txt){
+  var z = $(p==="lui" ? "gOrdreL" : "gOrdreR"); if(!z) return;
+  if(!txt){ z.classList.remove("on"); return; }
+  z.innerHTML = ""; z.appendChild(el("span","go-qui", p==="lui" ? (S.noms.b||"Lui") : (S.noms.v||"Elle")));
+  z.appendChild(el("span","go-txt", txt));
+  z.classList.remove("on"); void z.offsetWidth; z.classList.add("on");
+  bip(p==="lui" ? 520 : 440, 0.16, 0.1); plus_tard(function(){ bip(p==="lui" ? 780 : 330, 0.22, 0.1); }, 110);
+}
 function feuEteindre(){
+  ["gOrdreL","gOrdreR"].forEach(function(id){ var z = $(id); if(z) z.classList.remove("on"); });
+  if(S.gt) S.gt.ord = null;
   var f = $("gFeu"); if(f) f.hidden = true;
-  var g = $("gage"); if(g){ g.classList.remove("feu-vert"); g.classList.remove("feu-rouge"); }
+  var g = $("gage"); if(g){ g.classList.remove("feu-vert"); g.classList.remove("feu-rouge"); g.classList.remove("feu-dur"); }
 }
 function mancheSuivante(){
   feuEteindre(); S.gj = null; S.gclasse = null;

@@ -817,6 +817,19 @@ body.m-action #mInstaller{display:none}
 #gage.feu-vert{box-shadow:inset 0 0 0 100vmax rgba(40,210,110,.10),inset 0 0 220px rgba(61,220,132,.45);transition:box-shadow .3s}
 #gage.feu-rouge{box-shadow:inset 0 0 0 100vmax rgba(230,30,30,.16),inset 0 0 220px rgba(255,59,59,.6);transition:box-shadow .3s}
 .m-gage .feu{font-size:22px;display:flex;justify-content:center}
+/* Feu agressif : les ordres qui surgissent sur les côtés */
+.g-ordre{position:fixed;top:50%;width:min(26vw,460px);display:flex;flex-direction:column;gap:.35em;padding:1em 1.2em;border-radius:22px;z-index:5;pointer-events:none;
+  opacity:0;transform:translateY(-50%) scale(.6);transition:opacity .25s,transform .25s;font-family:var(--text);text-align:center}
+.g-ordre.gauche{left:2.5vw;color:#cfe6ff;background:rgba(16,44,104,.92);border:2px solid #4da3ff;box-shadow:0 0 60px rgba(77,163,255,.55)}
+.g-ordre.droite{right:2.5vw;color:#ffe0e0;background:rgba(110,12,22,.92);border:2px solid #ff4b4b;box-shadow:0 0 60px rgba(255,75,75,.6)}
+.g-ordre.on{opacity:1;animation:goPop .45s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes goPop{0%{transform:translateY(-50%) scale(.4) rotate(-6deg)}60%{transform:translateY(-50%) scale(1.12) rotate(2deg)}100%{transform:translateY(-50%) scale(1) rotate(0)}}
+.go-qui{font-size:clamp(13px,1.1vw,20px);letter-spacing:.2em;text-transform:uppercase;font-weight:700;opacity:.85}
+.go-txt{font-size:clamp(24px,2.8vw,52px);font-weight:900;line-height:1.1;text-wrap:balance}
+#gage.feu-dur .g-niv{opacity:0;pointer-events:none;transition:opacity .3s}
+.bq-ordre-ajout,.bq-ordre{display:flex;gap:8px;align-items:center}
+.bq-ordre-ajout input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.5em .7em}
+.bq-ordre .txt{flex:1;min-width:0}
 .bq-chrono.jeu{background:rgba(61,220,132,.12)}
 /* pendant les feux : texte plus compact pour laisser la place au feu et à la montre */
 #gage.feu-vert .texte,#gage.feu-rouge .texte{font-size:clamp(22px,3.2vw,52px)!important}

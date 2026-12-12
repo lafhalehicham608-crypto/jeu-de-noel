@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"99", date:"12 décembre", titre:"Feu vert · feu rouge agressif", img:"",
+    points:["Nouveau gage-jeu : comme le classique, mais des ordres surgissent au hasard pendant 5 s, au vert comme au rouge",
+            "À gauche en bleu pour lui, à droite en rouge pour elle",
+            "Les ordres s'écrivent dans la banque à gages (section « ⛓️ Ordres » de chacun) et restent privés"] },
   { v:"98", date:"12 décembre", titre:"Banque › Paroles retirée", img:"",
     points:["L'ancien ajout de chansons à la main est supprimé : le jeu des paroles utilise sa propre liste de sons",
             "Les gages musicaux (champ « 🎵 Son ») restent comme avant"] },
