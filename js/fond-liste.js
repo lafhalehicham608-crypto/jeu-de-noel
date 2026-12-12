@@ -10,6 +10,6 @@ var FOND_SONS = [
   ["Caméléon", "Tiakola", "-03pKOZEJX8"],
   ["Sors de ma life", "Warren Saada, JEUDI", "XxSbQCTPlPM"],
   ["Ensemble", "Wejdene, Koba LaD", "R5nnS2qHN9M"],
-  ["Earned It", "The Weeknd", "UmLB8Smjcyk"],
-  ["Drunk in Love", "Beyoncé, JAY-Z", "YkJZkotDrN4"]
+  ["Désarmer", "Aya Nakamura", "tJyaHfj0nSE"],
+  ["XS", "Josman", "6t1xA5Bjfss"]
 ];

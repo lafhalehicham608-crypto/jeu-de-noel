@@ -2,10 +2,8 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
-  { v:"107", date:"12 décembre", titre:"Drunk in Love dans la playlist", img:"",
-    points:["Beyoncé et JAY-Z rejoignent la playlist de la soirée : 10 sons"] },
-  { v:"105", date:"12 décembre", titre:"Earned It dans la playlist", img:"",
-    points:["The Weeknd rejoint la playlist de la soirée : 9 sons"] },
+  { v:"108", date:"12 décembre", titre:"Désarmer et XS dans la playlist", img:"",
+    points:["Aya Nakamura et Josman rejoignent la playlist de la soirée : 10 sons"] },
   { v:"104", date:"12 décembre", titre:"4 sons de plus dans la playlist", img:"",
     points:["Conjugal Visit, Caméléon, Sors de ma life, Ensemble : 8 sons au total"] },
   { v:"103", date:"12 décembre", titre:"Playlist de la soirée", img:"",
