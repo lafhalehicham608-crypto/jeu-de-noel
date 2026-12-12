@@ -4,7 +4,7 @@
 if(estManette){ $("tv").hidden = true; $("manette").hidden = false; document.body.style.overflow = "hidden"; }
 else { montrer("accueil"); }
 
-var VERSION_SITE = "109";
+var VERSION_SITE = "110";
 /* Mise en mémoire du site (sw.js) : ouverture quasi instantanée et tient les petites coupures de wifi.
    Pas en local (sauf ?sw=1) pour ne pas garder d'anciens fichiers pendant les essais. */
 (function(){
@@ -301,3 +301,19 @@ else { demarrerTV(); demarrerBanque(); }
 function veille(){ try{ if(navigator.wakeLock) navigator.wakeLock.request("screen").catch(function(){}); }catch(e){} }
 document.addEventListener("click", veille, {once:true});
 document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="visible") veille(); });
+
+/* La télé se met à jour toute seule : toutes les 2 minutes elle regarde si une nouvelle version est en ligne,
+   et se recharge seulement quand on est à l'accueil ou dans les menus (jamais en pleine partie). */
+(function(){
+  if(typeof estManette!=="undefined" && estManette) return;
+  var nouvelle = null;
+  function verifier(){
+    fetch("js/demarrage.js?t="+Date.now(), {cache:"no-store"}).then(function(r){ return r.ok ? r.text() : ""; }).then(function(t){
+      var m = /VERSION_SITE = "(\d+)"/.exec(t||""); if(m && +m[1] > +VERSION_SITE) nouvelle = m[1];
+    }).catch(function(){});
+  }
+  setInterval(function(){
+    verifier();
+    if(nouvelle && typeof S!=="undefined" && ["accueil","modes","joueurs"].indexOf(S.ecran)>=0) location.reload();
+  }, 120000);
+})();

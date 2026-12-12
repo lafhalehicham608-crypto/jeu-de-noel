@@ -1399,7 +1399,7 @@ html[data-visuel] .m-pf-btn::before,html[data-visuel] .m-pf-btn::after{content:n
 #mFondPanneau p{margin:0 0 8px;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #mFondPanneau .row{gap:6px;flex-wrap:nowrap}
 #mFondPanneau .row button{flex:1;padding:.55em 0;font-size:14px}
-#mFondPanneau .sub{margin:8px 0 0}
+#mFondPanneau .sub{margin:8px 0 0;white-space:normal}
 #mFondPanneau .m-fond-vol{margin-top:8px;align-items:center}
 #mFondPanneau .m-fond-vol button{flex:0 0 auto;padding:.55em .8em}
 #mFondPanneau .m-fond-vol button.actif{background:#f2c86b;color:#1a1208;border-color:#f2c86b}

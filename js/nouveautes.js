@@ -2,6 +2,9 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"110", date:"12 décembre", titre:"Bouton 🎶 toujours visible, télé à jour toute seule", img:"",
+    points:["Le bouton 🎶 est toujours en haut à gauche des téléphones ; il dit si la télé doit être rechargée",
+            "La télé vérifie toutes les 2 minutes s'il y a une nouvelle version et se recharge à l'accueil ou dans les menus, jamais en pleine partie"] },
   { v:"109", date:"12 décembre", titre:"Musique : Muet, volume à la main, Auto", img:"",
     points:["Dans le bouton 🎶 des téléphones : Muet, un curseur pour régler le volume soi-même, et Auto pour que le volume suive de nouveau le jeu"] },
   { v:"108", date:"12 décembre", titre:"Désarmer et XS dans la playlist", img:"",

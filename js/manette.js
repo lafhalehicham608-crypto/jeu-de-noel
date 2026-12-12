@@ -500,8 +500,10 @@ $("btnRetourTV").onclick = function(){ location.href = location.pathname; };
 
 /* ---------- Télécommande de la musique de fond (en haut à gauche des téléphones) ---------- */
 function rendreFondManette(f){
-  $("mFond").hidden = !f;
-  if(!f){ $("mFondPanneau").hidden = true; return; }
+  /* le bouton est toujours là ; si la télé n'envoie rien sur la musique, elle a une ancienne version du site */
+  $("mFond").hidden = false;
+  ["mFondPlay","mFondSuiv","mFondMuet","mFondAuto","mFondCurseur"].forEach(function(id){ $(id).disabled = !f; });
+  if(!f){ $("mFond").classList.add("off"); $("mFondTitre").textContent = "La télé n'a pas la musique de fond"; $("mFondVol").textContent = "Recharge la page sur la télé pour avoir la dernière version du site."; return; }
   $("mFond").classList.toggle("off", !!f.pause || !f.on);
   $("mFondTitre").textContent = f.titre ? "♪ "+f.titre : (f.bloque ? "Appuie sur la télé pour lancer la musique" : f.on ? "Musique de fond" : "Musique de fond (pas lancée)");
   var enPause = !!f.pause || !f.on; $("mFondPlay").textContent = enPause ? "Lecture" : "Pause"; $("mFondPlay").setAttribute("data-a", enPause ? "play" : "pause");
