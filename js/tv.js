@@ -392,6 +392,16 @@ function appliquerVisuel(v){
     b.style.animationDelay = (-Math.random()*22)+"s, "+(Math.random()*1.5)+"s"; b.style.animationDuration = (16+Math.random()*14)+"s, 3s";
     d.appendChild(b); }
   appliquerVisuel(visuelActuel());
+  /* Modèle d'accueil : 1 = classique, 2 = personnages (façon écran de choix de jeu vidéo) */
+  function majAccueil(a){
+    a = a==="2" ? "2" : "1";
+    document.documentElement.setAttribute("data-accueil", a);
+    Array.prototype.forEach.call(document.querySelectorAll("#choixAccueil [data-acc]"), function(b){ b.setAttribute("aria-pressed", String(b.getAttribute("data-acc")===a)); });
+  }
+  majAccueil(document.documentElement.getAttribute("data-accueil"));
+  Array.prototype.forEach.call(document.querySelectorAll("#choixAccueil [data-acc]"), function(b){
+    b.onclick = function(){ var a = b.getAttribute("data-acc"); try{ localStorage.setItem("jdn-accueil", a); }catch(e){} majAccueil(a); };
+  });
   Array.prototype.forEach.call(document.querySelectorAll("#choixVisuel [data-vis]"), function(b){
     b.onclick = function(){ var v = b.getAttribute("data-vis"); try{ localStorage.setItem("jdn-visuel", v); }catch(e){} appliquerVisuel(v); if(typeof diffuser==="function") diffuser(); };
   });

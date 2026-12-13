@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"111", date:"13 décembre", titre:"Nouvel accueil et modèle Personnages", img:"",
+    points:["Accueil plus beau : Lui et Elle dans deux cartes sous JOUER, avec un témoin qui s'allume quand le téléphone est connecté",
+            "Nouveau modèle d'accueil « Personnages », façon écran de choix de jeu vidéo (Elle en tenue de Noël, Lui en silhouette mystère)",
+            "Choix du modèle sur l'écran des modes : 1 · Classique ou 2 · Personnages"] },
   { v:"110", date:"12 décembre", titre:"Bouton 🎶 toujours visible, télé à jour toute seule", img:"",
     points:["Le bouton 🎶 est toujours en haut à gauche des téléphones ; il dit si la télé doit être rechargée",
             "La télé vérifie toutes les 2 minutes s'il y a une nouvelle version et se recharge à l'accueil ou dans les menus, jamais en pleine partie"] },

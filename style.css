@@ -12,20 +12,15 @@ html,body{height:100%;margin:0}
 [hidden]{display:none!important}
 img{max-width:100%}
 *{box-sizing:border-box}
-.qr{background:#fff;padding:12px;border-radius:16px;line-height:0;box-shadow:0 0 30px rgba(255,255,255,.15)}
-.qr img,.qr canvas{display:block;width:clamp(110px,11vw,170px)!important;height:auto!important}
 .qr-joueur{--c:var(--bleu);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 12px 10px;border-radius:22px;border:2px solid var(--c);box-shadow:0 0 10px var(--c),0 0 28px color-mix(in srgb,var(--c) 40%,transparent)}
 .qr-joueur.v{--c:var(--violet)}
 .qr-nom{font-weight:800;color:var(--c);letter-spacing:.25em;text-transform:uppercase;font-size:clamp(12px,1.2vw,16px)}
 .qr-etat{font-size:clamp(11px,1vw,14px);color:var(--mute)}
 .qr-joueur.connecte .qr-etat{color:var(--c);font-weight:700}
-.accueil-bas .txt{align-items:center;text-align:center;max-width:260px}
 .pads.solo,.pads4.solo{grid-template-columns:1fr 1fr}
 .pads.solo{grid-template-columns:1fr}
 .m-choix-cote{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
 .m-choix-cote .b{border-color:var(--bleu);color:var(--bleu)} .m-choix-cote .v{border-color:var(--violet);color:var(--violet)}
-.accueil-bas{display:flex;align-items:center;gap:clamp(16px,3vw,40px);flex-wrap:wrap;justify-content:center}
-.accueil-bas .txt{display:flex;flex-direction:column;gap:10px;align-items:flex-start;text-align:left}
 .bq-cle{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:16px;padding:16px}
 .bq-cle .row{justify-content:flex-start}
 .bq-cle input{flex:1 1 220px;font:600 18px var(--text);color:var(--fg);background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:.6em .8em;outline:none}
@@ -1103,7 +1098,6 @@ html[data-visuel] #m-cadeau button.cdo::after,html[data-visuel] #m-cadeau button
 @media (prefers-reduced-motion:reduce){.cdo-boite,.cdo-couv,.cdo-halo,.cdo-sol,.cdo-etin i,.cdo-cta{animation:none!important}}
 
 /* ============ Nouveautés (patch notes) ============ */
-.acc-boutons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #btnNotes{position:relative;--np-or:var(--or,var(--orr,#e7c27d))}
 #btnNotes::before{content:"✦";margin-right:.45em;color:var(--np-or)}
 #btnNotes.non-vu{overflow:visible}
@@ -1248,10 +1242,6 @@ button.lb-ligne:hover,button.lb-ligne:focus-visible{transform:none;border-color:
 .lb-verrou input{font:inherit;font-size:18px;letter-spacing:.3em;text-align:center;width:8em;color:var(--fg);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.5em}
 
 /* Accueil télé : consignes et état des manettes lisibles depuis le canapé */
-#accueil .accueil-bas .txt{max-width:clamp(280px,30vw,520px);gap:clamp(10px,1.4vh,18px)}
-#accueil .accueil-bas .etat-manette{font-size:clamp(16px,1.6vw,26px);line-height:1.35;color:color-mix(in srgb,var(--fg,#fff) 82%,transparent);margin:0}
-#accueil #etatManette{font-size:clamp(17px,1.75vw,28px);font-weight:800;color:var(--fg,#fff)}
-#accueil .qr-etat{font-size:clamp(14px,1.35vw,22px);font-weight:600}
 
 /* ---------- Connaissez-vous les paroles ? (télé) ---------- */
 #paroles{gap:clamp(12px,2.2vh,26px);--or-pa:#f2c86b}
@@ -1376,10 +1366,34 @@ html[data-visuel] .m-pf-btn::before,html[data-visuel] .m-pf-btn::after{content:n
 .m-pf-res{margin:0;font-size:40px;font-weight:900} .m-pf-res.ok{color:#5fe39a} .m-pf-res.ko{color:#ff6b7d}
 @media (prefers-reduced-motion:reduce){.pf-piece,.m-pf-piece{animation:none!important}}
 
-/* ---------- Code de connexion (remplace le QR code) ---------- */
-.qr-joueur .code-btn{margin-top:2px}
+/* ---------- Accueil : cartes des joueurs + pied de page ---------- */
+#accueil{padding-bottom:clamp(70px,11vh,130px)}
+#accueil .etat-manette{margin:0;font-size:clamp(16px,1.5vw,24px);color:#ffb3bd}
+.acc-joueurs{display:flex;gap:clamp(18px,3vw,56px);justify-content:center;align-items:flex-start;flex-wrap:wrap;margin-top:clamp(6px,2vh,26px)}
+#accueil .qr-joueur{--c:var(--bleu);display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:clamp(12px,1.2vw,22px);row-gap:12px;
+  width:clamp(250px,21vw,400px);padding:clamp(14px,1.6vh,22px) clamp(16px,1.4vw,26px);border-radius:999px;
+  background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(14,6,12,.55);
+  border:1px solid color-mix(in srgb,var(--c) 45%,transparent);
+  box-shadow:0 12px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:border-color .4s,box-shadow .4s}
+#accueil .qr-joueur.v{--c:var(--violet)}
+#accueil .qr-joueur:has(.code-val:not([hidden])){border-radius:30px}
+#accueil .qr-joueur.connecte{border-color:var(--c);box-shadow:0 12px 34px rgba(0,0,0,.35),0 0 26px color-mix(in srgb,var(--c) 40%,transparent),inset 0 1px 0 rgba(255,255,255,.1)}
+.acc-led{width:clamp(12px,1vw,16px);aspect-ratio:1;border-radius:50%;border:2px solid color-mix(in srgb,var(--c) 70%,transparent);box-sizing:border-box}
+.qr-joueur.connecte .acc-led{background:var(--c);border-color:var(--c);box-shadow:0 0 12px var(--c);animation:accLed 2.4s ease-in-out infinite}
+@keyframes accLed{50%{box-shadow:0 0 4px var(--c)}}
+.acc-id{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+#accueil .qr-nom{color:var(--c);line-height:1.05;font-size:clamp(24px,2.3vw,40px)}
+html:not([data-visuel="2"]) #accueil .qr-nom{letter-spacing:.12em;font-size:clamp(18px,1.7vw,28px)}
+#accueil .qr-etat{font-size:clamp(14px,1.15vw,19px);font-weight:600;color:var(--mute)}
+#accueil .qr-joueur.connecte .qr-etat{color:var(--fg,#fff)}
+#accueil .code-btn{font-size:clamp(13px,1.05vw,17px);padding:.5em 1.1em;margin:0}
+#accueil .code-val{grid-column:1/-1;justify-self:center}
+.acc-pied{position:absolute;left:0;right:0;bottom:clamp(18px,3.5vh,42px);display:flex;gap:clamp(10px,1vw,18px);justify-content:center}
+.acc-pied button.petit{font-size:clamp(13px,1.05vw,17px);background:rgba(10,4,8,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+@media (prefers-reduced-motion:reduce){.qr-joueur.connecte .acc-led{animation:none}}
 .code-val{font-family:ui-monospace,Consolas,"Cascadia Mono",Menlo,monospace;font-weight:700;color:#fff;background:rgba(0,0,0,.45);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);
-  border-radius:12px;padding:.45em .7em;font-size:clamp(16px,1.7vw,30px);letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}
+  border-radius:12px;padding:.45em .7em;font-size:clamp(16px,1.6vw,28px);letter-spacing:.06em;white-space:nowrap;box-shadow:0 0 18px color-mix(in srgb,var(--c) 35%,transparent)}
 .m-code{display:flex;flex-direction:column;align-items:stretch;gap:10px;width:min(100%,360px);margin:6px auto}
 .m-code label{font-size:14px;color:var(--mute);text-align:center}
 .m-code input{font-family:ui-monospace,Consolas,Menlo,monospace;font-size:20px;text-align:center;letter-spacing:.05em;padding:14px 10px;border-radius:14px}
@@ -1404,3 +1418,37 @@ html[data-visuel] .m-pf-btn::before,html[data-visuel] .m-pf-btn::after{content:n
 #mFondPanneau .m-fond-vol button{flex:0 0 auto;padding:.55em .8em}
 #mFondPanneau .m-fond-vol button.actif{background:#f2c86b;color:#1a1208;border-color:#f2c86b}
 #mFondCurseur{flex:1;min-width:0;accent-color:#f2c86b;height:28px}
+
+/* ---------- Accueil, modèle 2 « Personnages » (écran de choix de personnage) ---------- */
+.acc-persos{display:none}
+html[data-accueil="2"] .acc-persos{display:block;position:absolute;inset:0;pointer-events:none;z-index:0}
+html[data-accueil="2"] #accueil > .eyebrow,html[data-accueil="2"] #accueil > .titre,html[data-accueil="2"] #btnJouer,html[data-accueil="2"] #etatManette{position:relative;z-index:1}
+html[data-accueil="2"] .acc-joueurs,html[data-accueil="2"] .acc-pied{z-index:2}
+.acc-perso{--c:var(--bleu);position:absolute;bottom:clamp(120px,19vh,220px);height:min(70vh,calc(100vh - 300px));width:24vw;display:flex;justify-content:center;align-items:flex-end}
+.acc-perso.b{left:6vw}
+.acc-perso.v{--c:var(--violet);right:6vw}
+.acc-perso img,.acc-perso svg{position:relative;z-index:1;height:100%;width:auto;max-width:100%;object-fit:contain;
+  filter:saturate(.55) brightness(.72) drop-shadow(0 0 0 transparent);transition:filter .8s,transform .8s;transform-origin:50% 100%}
+.acc-perso img{animation:accRespire 5s ease-in-out infinite}
+@keyframes accRespire{50%{transform:translateY(-.6%) scale(1.006)}}
+.acc-socle{position:absolute;bottom:-2.2%;left:50%;width:min(15vw,95%);height:5.5%;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 55%,transparent),color-mix(in srgb,var(--c) 18%,transparent) 55%,transparent);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent);opacity:.5;transition:opacity .8s}
+.acc-socle::after{content:"";position:absolute;left:50%;bottom:50%;width:60%;height:900%;transform:translateX(-50%);
+  background:linear-gradient(0deg,color-mix(in srgb,var(--c) 30%,transparent),transparent);filter:blur(10px);opacity:0;transition:opacity .8s}
+.acc-silhouette path{stroke:color-mix(in srgb,var(--bleu) 55%,transparent);stroke-width:2.5;paint-order:stroke}
+.acc-mystere{font-family:var(--display,serif);font-style:italic;font-weight:700;font-size:58px;fill:color-mix(in srgb,var(--bleu) 75%,#fff);opacity:.8}
+/* téléphone connecté : le personnage s'allume */
+#accueil:has(#qrBoxB.connecte) .acc-perso.b svg,
+#accueil:has(#qrBoxV.connecte) .acc-perso.v img{filter:saturate(1.05) brightness(1.04) drop-shadow(0 0 22px color-mix(in srgb,var(--c) 55%,transparent))}
+#accueil:has(#qrBoxB.connecte) .acc-perso.b .acc-socle,
+#accueil:has(#qrBoxV.connecte) .acc-perso.v .acc-socle{opacity:1}
+#accueil:has(#qrBoxB.connecte) .acc-perso.b .acc-socle::after,
+#accueil:has(#qrBoxV.connecte) .acc-perso.v .acc-socle::after{opacity:1}
+/* les cartes des joueurs passent sous leur personnage */
+html[data-accueil="2"] .acc-joueurs{position:absolute;left:0;right:0;bottom:clamp(64px,9.5vh,120px);margin:0;display:block;height:0}
+html[data-accueil="2"] #accueil .qr-joueur{position:absolute;bottom:0;transform:translateX(-50%)}
+html[data-accueil="2"] #qrBoxB{left:18vw}
+html[data-accueil="2"] #qrBoxV{left:82vw}
+html[data-accueil="2"] #accueil{padding-bottom:clamp(160px,22vh,260px)}
+@media (prefers-reduced-motion:reduce){.acc-perso img{animation:none}}

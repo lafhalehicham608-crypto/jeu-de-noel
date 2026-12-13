@@ -24,7 +24,7 @@ html[data-visuel="2"] body::after{
 #decor{display:none}
 html[data-visuel="2"] #decor{display:block;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 /* Salon rendu dans Blender (blender/scene_salon.py) : rideau de velours, boules et guirlandes. Le centre reste sombre pour le texte. */
-html[data-visuel="2"] #decor::before{content:"";position:absolute;inset:0;background:url("img/fond-salon.webp?v=110") center/cover no-repeat;
+html[data-visuel="2"] #decor::before{content:"";position:absolute;inset:0;background:url("img/fond-salon.webp?v=111") center/cover no-repeat;
   opacity:0;animation:dcApparait 1.6s ease-out .1s forwards;--o:1}
 html[data-visuel="2"] #decor::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 58% at 50% 50%,rgba(11,6,16,.62) 0%,rgba(11,6,16,.25) 60%,rgba(11,6,16,0) 100%)}
 #decor .bokeh{position:absolute;border-radius:50%;opacity:.0;mix-blend-mode:screen;animation:dcFlotte 22s ease-in-out infinite,dcApparait 3s ease-out forwards}
@@ -83,7 +83,6 @@ html[data-visuel="2"] #accueil{gap:clamp(16px,3.2vh,40px)}
 html[data-visuel="2"] #accueil .titre{margin-top:-.1em}
 html[data-visuel="2"] .qr-joueur{background:var(--verre);border:1px solid color-mix(in srgb,var(--c) 55%,transparent);border-radius:26px;padding:14px 14px 12px;
   box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 40px color-mix(in srgb,var(--c) 22%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-html[data-visuel="2"] .qr{border-radius:16px;box-shadow:0 0 0 4px color-mix(in srgb,var(--c,#fff) 40%,transparent),0 10px 30px rgba(0,0,0,.4)}
 html[data-visuel="2"] .qr-nom{font-family:var(--display);font-style:italic;font-weight:700;font-size:clamp(20px,2vw,30px);letter-spacing:.06em;text-transform:none}
 html[data-visuel="2"] .etat-manette{color:var(--mute)}
 
