@@ -6,7 +6,7 @@
    Par défaut : la playlist de la soirée (js/fond-liste.js) ; un lien de playlist YouTube enregistré dans la banque
    (Banque à gages › Musique de fond) la remplace. */
 "use strict";
-var FOND = {liste:"", lecteur:null, pret:false, pause:false, mode:"auto", manuel:50, muet:false, vol:0, titre:"", bloque:false, demarre:false, t:null, erreurs:0};
+var FOND = {liste:"", sp:"", lecteur:null, pret:false, pause:false, mode:"auto", manuel:50, muet:false, vol:0, titre:"", bloque:false, demarre:false, t:null, erreurs:0};
 var FOND_ECRANS_CALMES = ["accueil","joueurs","modes","intro","roulette","resultat","classe","fin","banque","persos","labo"];
 
 function fondListe(lien){
@@ -30,11 +30,23 @@ function fondCible(){
 function fondVolumeVoulu(){ if(FOND.muet) return 0; if(FOND.mode==="manuel") return FOND.manuel; return fondCible(); }
 
 function fondSons(){ return (typeof FOND_SONS!=="undefined" ? FOND_SONS : []).map(function(x){ return x[2]; }).filter(Boolean); }
-function fondActif(){ return !!FOND.liste || fondSons().length>0; }
+function fondSpotify(){ return !!FOND.sp && typeof spConnecte==="function" && spConnecte(); }
+function fondActif(){ return fondSpotify() || !!FOND.liste || fondSons().length>0; }
 function fondMelange(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
 function fondDemarrer(){
   if(FOND.demarre || !fondActif() || typeof sonChargerApi!=="function") return;
   FOND.demarre = true;
+  if(fondSpotify()){
+    FOND.vol = 0;
+    FOND.lecteur = spCreerLecteur(FOND.sp, {
+      onReady:function(){ FOND.pret = true; setTimeout(fondVerifier, 5000); },
+      onStateChange:function(ev){
+        if(ev.data===1){ FOND.bloque = false; FOND.erreurs = 0; fondTitre(); fondIndic(); diffuser(); }
+        if(ev.data===2 && !FOND.pause){ FOND.bloque = true; fondIndic(); }
+      }});
+    clearInterval(FOND.t); FOND.t = setInterval(fondFondu, 100);
+    return;
+  }
   sonChargerApi(function(){
     var z = $("fondLecteur"); z.innerHTML = ""; var d = document.createElement("div"); z.appendChild(d);
     FOND.vol = 0;
@@ -135,24 +147,50 @@ function brancherFond(){
   if(!db || !CLE || estManette) return;
   if(unsubFond) unsubFond();
   unsubFond = medias().doc("reglages").onSnapshot(function(d){
-    var x = d.exists ? d.data()||{} : {}, l = fondListe(x.playlist);
+    var x = d.exists ? d.data()||{} : {}, sp = spPlaylist(x.playlist), l = sp ? "" : fondListe(x.playlist);
     var champ = $("bqFondLien"); if(champ && document.activeElement!==champ) champ.value = x.playlist||"";
-    if(l===FOND.liste) return;
-    FOND.liste = l;
+    if(l===FOND.liste && sp===FOND.sp) return;
+    FOND.liste = l; FOND.sp = sp; majSpotify();
     if(FOND.lecteur){ try{ FOND.lecteur.destroy(); }catch(e){} FOND.lecteur = null; FOND.pret = false; FOND.demarre = false; }
     if(fondActif() && audio && audio.state==="running") fondDemarrer();
     fondIndic(); majBoutonSon(); diffuser();
   }, function(){});
 }
 $("bqFondOk").onclick = function(){
-  var v = $("bqFondLien").value.trim(), l = fondListe(v), msg = $("bqFondMsg");
-  if(v && !l){ msg.textContent = "Ce lien ne contient pas de playlist (il faut « list=… »)."; return; }
+  var v = $("bqFondLien").value.trim(), sp = spPlaylist(v), l = sp || fondListe(v), msg = $("bqFondMsg");
+  if(v && !l){ msg.textContent = "Ce lien n'est pas une playlist (Spotify : open.spotify.com/playlist/… · YouTube : « list=… »)."; return; }
   if(!CLE){ msg.textContent = "Ouvre d'abord la banque avec le code d'accès."; return; }
   medias().doc("reglages").set({kind:"reglages", playlist:v}, {merge:true})
-    .then(function(){ msg.textContent = v ? "✓ Playlist enregistrée : elle remplace la playlist de la soirée sur la télé." : "Lien retiré : retour à la playlist de la soirée."; })
+    .then(function(){ msg.textContent = !v ? "Lien retiré : retour à la playlist de la soirée." : sp && !spConnecte() ? "✓ Playlist Spotify enregistrée. Connecte Spotify sur la télé pour qu'elle joue." : "✓ Playlist enregistrée : elle remplace la playlist de la soirée sur la télé."; })
     .catch(function(){ msg.textContent = "Pas enregistré, réessaie."; });
 };
 /* premier appui sur la télé : la musique peut démarrer */
-function fondGeste(){ if(estManette) return; if(!FOND.demarre) fondDemarrer(); else if(FOND.bloque && !FOND.pause) fondAction("play"); }
+function fondGeste(){ if(estManette) return; if(typeof spActiver==="function") spActiver(); if(!FOND.demarre) fondDemarrer(); else if(FOND.bloque && !FOND.pause) fondAction("play"); }
 document.addEventListener("pointerdown", fondGeste);
 document.addEventListener("keydown", fondGeste);
+
+/* Spotify : bouton de connexion dans la banque, et retour après l'accord */
+function majSpotify(){
+  var b = $("bqSpBtn"), e = $("bqSpEtat"); if(!b || estManette) return;
+  var on = spConnecte();
+  b.textContent = on ? "Déconnecter Spotify" : "Connecter Spotify";
+  b.classList.toggle("plein", !on);
+  e.textContent = SP.erreur ? "⚠ "+SP.erreur
+    : on ? (FOND.sp ? "✓ Spotify connecté : ta playlist joue sur cette télé, sans pubs." : "✓ Spotify connecté. Colle maintenant le lien d'une de tes playlists Spotify ci-dessous.")
+    : "Spotify Premium : connecte-toi une fois sur cette télé, puis colle le lien d'une playlist Spotify.";
+}
+if(!estManette){
+  $("bqSpBtn").onclick = function(){
+    if(spConnecte()){ spDeconnecter(); if(FOND.lecteur && FOND.sp){ FOND.lecteur = null; FOND.pret = false; FOND.demarre = false; } majSpotify(); majBoutonSon(); return; }
+    spConnecter();
+  };
+  majSpotify();
+  if(spRetourEnCours) spRetourEnCours.then(function(ok){
+    majSpotify();
+    var z = $("fondIndic"); if(!z) return;
+    z.textContent = ok ? "✓ Spotify connecté" : "Spotify : connexion annulée"; z.hidden = false;
+    setTimeout(function(){ z.textContent = "🎶 Appuie sur la télé pour lancer la musique"; fondIndic(); }, 4000);
+    /* la playlist YouTube de secours tournait déjà : on la remplace par Spotify au prochain appui */
+    if(ok && FOND.sp && FOND.lecteur && !SP.player){ try{ FOND.lecteur.destroy(); }catch(e){} FOND.lecteur = null; FOND.pret = false; FOND.demarre = false; $("fondLecteur").innerHTML = ""; }
+  });
+}

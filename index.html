@@ -14,8 +14,8 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=114">
-<link rel="stylesheet" href="visuel-2.css?v=114">
+<link rel="stylesheet" href="style.css?v=115">
+<link rel="stylesheet" href="visuel-2.css?v=115">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}
 try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("jdn-accueil")==="2" ? "2" : "1");}catch(e){}</script>
 </head>
@@ -98,7 +98,7 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
         </svg>
         <span class="acc-socle"></span>
       </div>
-      <div class="acc-perso v"><img src="img/perso-elle.webp?v=114" alt="" loading="lazy" decoding="async"><span class="acc-socle"></span></div>
+      <div class="acc-perso v"><img src="img/perso-elle.webp?v=115" alt="" loading="lazy" decoding="async"><span class="acc-socle"></span></div>
     </div>
     <p class="eyebrow">Vodka games · gage ou verre</p>
     <h1 class="titre">Le Jeu de Noël</h1>
@@ -487,8 +487,10 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
       </div>
       <details class="bq-fond">
         <summary>🎶 Musique de fond</summary>
-        <p class="sub">Par défaut, la playlist de la soirée tourne en aléatoire. Pour la remplacer, colle le lien d'une playlist YouTube : elle tourne sur la télé toute la soirée, le volume suit le jeu (plus fort pendant les gages). Pause, suivant et volume se règlent sur les téléphones.</p>
-        <div class="row"><input id="bqFondLien" autocomplete="off" placeholder="https://www.youtube.com/playlist?list=…"><button class="plein petit" id="bqFondOk">Enregistrer</button></div>
+        <div class="row"><button class="petit plein" id="bqSpBtn">Connecter Spotify</button></div>
+        <p class="sub" id="bqSpEtat"></p>
+        <p class="sub">Par défaut, la playlist de la soirée tourne en aléatoire. Pour la remplacer, colle le lien d'une playlist Spotify (sans pubs) ou YouTube : elle tourne sur la télé toute la soirée, le volume suit le jeu (plus fort pendant les gages). Pause, suivant et volume se règlent sur les téléphones.</p>
+        <div class="row"><input id="bqFondLien" autocomplete="off" placeholder="https://open.spotify.com/playlist/…"><button class="plein petit" id="bqFondOk">Enregistrer</button></div>
         <p class="sub" id="bqFondMsg"></p>
       </details>
       <div class="bq-cle" id="bqCle" hidden>
@@ -793,39 +795,40 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=114"></script>
-<script src="js/classes.js?v=114"></script>
-<script src="js/son.js?v=114"></script>
-<script src="js/ordres-pack.js?v=114"></script>
-<script src="js/base.js?v=114"></script>
-<script src="js/tv.js?v=114"></script>
-<script src="js/fond-liste.js?v=114"></script>
-<script src="js/fond.js?v=114"></script>
-<script src="js/nouveautes.js?v=114"></script>
-<script src="js/jeux/quiz.js?v=114"></script>
-<script src="js/jeux/casino.js?v=114"></script>
-<script src="js/jeux/blackjack.js?v=114"></script>
-<script src="js/personnages.js?v=114"></script>
-<script src="js/jeux/qui-est-ce.js?v=114"></script>
-<script src="js/jeux/mages.js?v=114"></script>
-<script src="js/joystick.js?v=114"></script>
-<script src="js/jeux/classiques.js?v=114"></script>
-<script src="js/jeux/bolides.js?v=114"></script>
-<script src="js/jeux/grandprix.js?v=114"></script>
-<script src="js/jeux/rallye.js?v=114"></script>
-<script src="js/jeux/sumo.js?v=114"></script>
-<script src="js/jeux/dessin.js?v=114"></script>
-<script src="js/jeux/bombe.js?v=114"></script>
-<script src="js/jeux/curling.js?v=114"></script>
-<script src="js/jeux/paroles-catalogue.js?v=114"></script>
-<script src="js/jeux/paroles.js?v=114"></script>
-<script src="js/jeux/pileface.js?v=114"></script>
-<script src="js/jeux/av-pack.js?v=114"></script>
-<script src="js/jeux/av.js?v=114"></script>
-<script src="js/gage.js?v=114"></script>
-<script src="js/labo.js?v=114"></script>
-<script src="js/cpu.js?v=114"></script>
-<script src="js/manette.js?v=114"></script>
-<script src="js/demarrage.js?v=114"></script>
+<script src="config.js?v=115"></script>
+<script src="js/classes.js?v=115"></script>
+<script src="js/son.js?v=115"></script>
+<script src="js/ordres-pack.js?v=115"></script>
+<script src="js/base.js?v=115"></script>
+<script src="js/tv.js?v=115"></script>
+<script src="js/fond-liste.js?v=115"></script>
+<script src="js/spotify.js?v=115"></script>
+<script src="js/fond.js?v=115"></script>
+<script src="js/nouveautes.js?v=115"></script>
+<script src="js/jeux/quiz.js?v=115"></script>
+<script src="js/jeux/casino.js?v=115"></script>
+<script src="js/jeux/blackjack.js?v=115"></script>
+<script src="js/personnages.js?v=115"></script>
+<script src="js/jeux/qui-est-ce.js?v=115"></script>
+<script src="js/jeux/mages.js?v=115"></script>
+<script src="js/joystick.js?v=115"></script>
+<script src="js/jeux/classiques.js?v=115"></script>
+<script src="js/jeux/bolides.js?v=115"></script>
+<script src="js/jeux/grandprix.js?v=115"></script>
+<script src="js/jeux/rallye.js?v=115"></script>
+<script src="js/jeux/sumo.js?v=115"></script>
+<script src="js/jeux/dessin.js?v=115"></script>
+<script src="js/jeux/bombe.js?v=115"></script>
+<script src="js/jeux/curling.js?v=115"></script>
+<script src="js/jeux/paroles-catalogue.js?v=115"></script>
+<script src="js/jeux/paroles.js?v=115"></script>
+<script src="js/jeux/pileface.js?v=115"></script>
+<script src="js/jeux/av-pack.js?v=115"></script>
+<script src="js/jeux/av.js?v=115"></script>
+<script src="js/gage.js?v=115"></script>
+<script src="js/labo.js?v=115"></script>
+<script src="js/cpu.js?v=115"></script>
+<script src="js/manette.js?v=115"></script>
+<script src="js/demarrage.js?v=115"></script>
 </body>
 </html>

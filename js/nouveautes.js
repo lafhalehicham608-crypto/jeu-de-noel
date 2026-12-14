@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"115", date:"14 décembre", titre:"Musique de fond avec Spotify, sans pubs 🎶", img:"",
+    points:["Banque à gages › Musique de fond : bouton « Connecter Spotify » (une fois, sur la télé)",
+            "Colle le lien d'une playlist Spotify : elle tourne en aléatoire sur la télé",
+            "Volume qui suit le jeu, Muet, Pause et Suivant marchent comme avant"] },
   { v:"114", date:"14 décembre", titre:"Nouveau mini-jeu : Action ou vérité 🍾", img:"",
     points:["Une table, une bouteille qui tourne, et 3 personnages fictifs avec vous",
             "Celui qui reçoit choisit Action ou Vérité sur son téléphone, sinon il boit",
