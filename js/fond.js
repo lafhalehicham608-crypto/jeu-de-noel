@@ -90,7 +90,34 @@ function fondAction(a, v){
     else if(a==="vol"){ var n = Math.round(+v); if(!isNaN(n)){ FOND.mode = "manuel"; FOND.manuel = Math.max(0, Math.min(100, n)); FOND.muet = false; } }
     else if(a==="auto"){ FOND.mode = "auto"; FOND.muet = false; }
   }catch(e){}
-  fondIndic(); diffuser();
+  fondIndic(); majBoutonSon(); diffuser();
+}
+/* Muet depuis la télé : bouton 🔊 de l'accueil ou touche M (gardé si la télé se recharge) */
+try{ if(!estManette && localStorage.getItem("jdn-fond-muet")==="1") FOND.muet = true; }catch(e){}
+function fondBasculerMuet(){
+  if(!fondActif()) return;
+  FOND.muet = !FOND.muet;
+  if(FOND.muet && FOND.lecteur && FOND.pret){ FOND.vol = 0; try{ FOND.lecteur.setVolume(0); }catch(e){} }
+  majBoutonSon(); diffuser();
+}
+function majBoutonSon(){
+  if(estManette) return;
+  try{ localStorage.setItem("jdn-fond-muet", FOND.muet ? "1" : "0"); }catch(e){}
+  var b = $("btnSon"); if(!b) return;
+  b.hidden = !fondActif();
+  b.textContent = FOND.muet ? "🔇 Muet" : "🔊 Musique";
+  b.setAttribute("aria-pressed", String(FOND.muet));
+  b.classList.toggle("off", FOND.muet);
+}
+if(!estManette){
+  $("btnSon").onclick = fondBasculerMuet;
+  document.addEventListener("keydown", function(e){
+    if(e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.key!=="m" && e.key!=="M")) return;
+    var t = document.activeElement && document.activeElement.tagName;
+    if(t==="INPUT" || t==="TEXTAREA" || t==="SELECT") return;
+    fondBasculerMuet();
+  });
+  majBoutonSon();
 }
 function fondResume(){
   if(!fondActif()) return null;
@@ -114,7 +141,7 @@ function brancherFond(){
     FOND.liste = l;
     if(FOND.lecteur){ try{ FOND.lecteur.destroy(); }catch(e){} FOND.lecteur = null; FOND.pret = false; FOND.demarre = false; }
     if(fondActif() && audio && audio.state==="running") fondDemarrer();
-    fondIndic(); diffuser();
+    fondIndic(); majBoutonSon(); diffuser();
   }, function(){});
 }
 $("bqFondOk").onclick = function(){

@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"112", date:"14 décembre", titre:"Couper la musique depuis la télé", img:"",
+    points:["Bouton 🔊 Musique en bas de l'accueil : un appui pour couper, un autre pour remettre",
+            "Touche M du clavier ou de la télécommande, sur tous les écrans de la télé",
+            "La télé garde le choix, même si elle se recharge"] },
   { v:"111", date:"13 décembre", titre:"Nouvel accueil et modèle Personnages", img:"",
     points:["Accueil plus beau : Lui et Elle dans deux cartes sous JOUER, avec un témoin qui s'allume quand le téléphone est connecté",
             "Nouveau modèle d'accueil « Personnages », façon écran de choix de jeu vidéo (Elle en tenue de Noël, Lui en silhouette mystère)",

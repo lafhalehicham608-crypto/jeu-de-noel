@@ -14,8 +14,8 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=111">
-<link rel="stylesheet" href="visuel-2.css?v=111">
+<link rel="stylesheet" href="style.css?v=112">
+<link rel="stylesheet" href="visuel-2.css?v=112">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}
 try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("jdn-accueil")==="2" ? "2" : "1");}catch(e){}</script>
 </head>
@@ -98,7 +98,7 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
         </svg>
         <span class="acc-socle"></span>
       </div>
-      <div class="acc-perso v"><img src="img/perso-elle.webp?v=111" alt="" loading="lazy" decoding="async"><span class="acc-socle"></span></div>
+      <div class="acc-perso v"><img src="img/perso-elle.webp?v=112" alt="" loading="lazy" decoding="async"><span class="acc-socle"></span></div>
     </div>
     <p class="eyebrow">Vodka games · gage ou verre</p>
     <h1 class="titre">Le Jeu de Noël</h1>
@@ -108,7 +108,7 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
       <div class="qr-joueur b" id="qrBoxB"><i class="acc-led" aria-hidden="true"></i><span class="acc-id"><span class="qr-nom">Lui</span><span class="qr-etat" id="etatB">en attente</span></span><button class="petit code-btn" id="codeBtnB" aria-expanded="false">Code</button><span class="code-val" id="codeB" hidden></span></div>
       <div class="qr-joueur v" id="qrBoxV"><i class="acc-led" aria-hidden="true"></i><span class="acc-id"><span class="qr-nom">Elle</span><span class="qr-etat" id="etatV">en attente</span></span><button class="petit code-btn" id="codeBtnV" aria-expanded="false">Code</button><span class="code-val" id="codeV" hidden></span></div>
     </div>
-    <div class="acc-pied"><button class="petit" id="btnBanqueAccueil">Banque à gages</button><button class="petit" id="btnNotes">Nouveautés</button></div>
+    <div class="acc-pied"><button class="petit" id="btnSon" hidden aria-pressed="false">🔊 Musique</button><button class="petit" id="btnBanqueAccueil">Banque à gages</button><button class="petit" id="btnNotes">Nouveautés</button></div>
   </section>
 
   <section class="screen" id="joueurs" hidden>
@@ -760,37 +760,37 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=111"></script>
-<script src="js/classes.js?v=111"></script>
-<script src="js/son.js?v=111"></script>
-<script src="js/ordres-pack.js?v=111"></script>
-<script src="js/base.js?v=111"></script>
-<script src="js/tv.js?v=111"></script>
-<script src="js/fond-liste.js?v=111"></script>
-<script src="js/fond.js?v=111"></script>
-<script src="js/nouveautes.js?v=111"></script>
-<script src="js/jeux/quiz.js?v=111"></script>
-<script src="js/jeux/casino.js?v=111"></script>
-<script src="js/jeux/blackjack.js?v=111"></script>
-<script src="js/personnages.js?v=111"></script>
-<script src="js/jeux/qui-est-ce.js?v=111"></script>
-<script src="js/jeux/mages.js?v=111"></script>
-<script src="js/joystick.js?v=111"></script>
-<script src="js/jeux/classiques.js?v=111"></script>
-<script src="js/jeux/bolides.js?v=111"></script>
-<script src="js/jeux/grandprix.js?v=111"></script>
-<script src="js/jeux/rallye.js?v=111"></script>
-<script src="js/jeux/sumo.js?v=111"></script>
-<script src="js/jeux/dessin.js?v=111"></script>
-<script src="js/jeux/bombe.js?v=111"></script>
-<script src="js/jeux/curling.js?v=111"></script>
-<script src="js/jeux/paroles-catalogue.js?v=111"></script>
-<script src="js/jeux/paroles.js?v=111"></script>
-<script src="js/jeux/pileface.js?v=111"></script>
-<script src="js/gage.js?v=111"></script>
-<script src="js/labo.js?v=111"></script>
-<script src="js/cpu.js?v=111"></script>
-<script src="js/manette.js?v=111"></script>
-<script src="js/demarrage.js?v=111"></script>
+<script src="config.js?v=112"></script>
+<script src="js/classes.js?v=112"></script>
+<script src="js/son.js?v=112"></script>
+<script src="js/ordres-pack.js?v=112"></script>
+<script src="js/base.js?v=112"></script>
+<script src="js/tv.js?v=112"></script>
+<script src="js/fond-liste.js?v=112"></script>
+<script src="js/fond.js?v=112"></script>
+<script src="js/nouveautes.js?v=112"></script>
+<script src="js/jeux/quiz.js?v=112"></script>
+<script src="js/jeux/casino.js?v=112"></script>
+<script src="js/jeux/blackjack.js?v=112"></script>
+<script src="js/personnages.js?v=112"></script>
+<script src="js/jeux/qui-est-ce.js?v=112"></script>
+<script src="js/jeux/mages.js?v=112"></script>
+<script src="js/joystick.js?v=112"></script>
+<script src="js/jeux/classiques.js?v=112"></script>
+<script src="js/jeux/bolides.js?v=112"></script>
+<script src="js/jeux/grandprix.js?v=112"></script>
+<script src="js/jeux/rallye.js?v=112"></script>
+<script src="js/jeux/sumo.js?v=112"></script>
+<script src="js/jeux/dessin.js?v=112"></script>
+<script src="js/jeux/bombe.js?v=112"></script>
+<script src="js/jeux/curling.js?v=112"></script>
+<script src="js/jeux/paroles-catalogue.js?v=112"></script>
+<script src="js/jeux/paroles.js?v=112"></script>
+<script src="js/jeux/pileface.js?v=112"></script>
+<script src="js/gage.js?v=112"></script>
+<script src="js/labo.js?v=112"></script>
+<script src="js/cpu.js?v=112"></script>
+<script src="js/manette.js?v=112"></script>
+<script src="js/demarrage.js?v=112"></script>
 </body>
 </html>

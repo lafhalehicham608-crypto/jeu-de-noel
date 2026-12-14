@@ -1452,3 +1452,4 @@ html[data-accueil="2"] #qrBoxB{left:18vw}
 html[data-accueil="2"] #qrBoxV{left:82vw}
 html[data-accueil="2"] #accueil{padding-bottom:clamp(160px,22vh,260px)}
 @media (prefers-reduced-motion:reduce){.acc-perso img{animation:none}}
+#btnSon.off{opacity:.6}
