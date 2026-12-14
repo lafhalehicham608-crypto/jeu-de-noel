@@ -2,6 +2,12 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"114", date:"14 décembre", titre:"Nouveau mini-jeu : Action ou vérité 🍾", img:"",
+    points:["Une table, une bouteille qui tourne, et 3 personnages fictifs avec vous",
+            "Celui qui reçoit choisit Action ou Vérité sur son téléphone, sinon il boit",
+            "Les personnages donnent des gages, provoquent, et font leurs gages en animation",
+            "10 tours, des gages coquins et des provocations, chiffrés et privés",
+            "Nouveau code d'accès : chaque appareil le demande une fois"] },
   { v:"112", date:"14 décembre", titre:"Couper la musique depuis la télé", img:"",
     points:["Bouton 🔊 Musique en bas de l'accueil : un appui pour couper, un autre pour remettre",
             "Touche M du clavier ou de la télécommande, sur tous les écrans de la télé",

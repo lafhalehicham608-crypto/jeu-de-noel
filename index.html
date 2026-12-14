@@ -14,8 +14,8 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=113">
-<link rel="stylesheet" href="visuel-2.css?v=113">
+<link rel="stylesheet" href="style.css?v=114">
+<link rel="stylesheet" href="visuel-2.css?v=114">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}
 try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("jdn-accueil")==="2" ? "2" : "1");}catch(e){}</script>
 </head>
@@ -98,7 +98,7 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
         </svg>
         <span class="acc-socle"></span>
       </div>
-      <div class="acc-perso v"><img src="img/perso-elle.webp?v=113" alt="" loading="lazy" decoding="async"><span class="acc-socle"></span></div>
+      <div class="acc-perso v"><img src="img/perso-elle.webp?v=114" alt="" loading="lazy" decoding="async"><span class="acc-socle"></span></div>
     </div>
     <p class="eyebrow">Vodka games · gage ou verre</p>
     <h1 class="titre">Le Jeu de Noël</h1>
@@ -226,6 +226,35 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
     </div>
     <div class="row pf-boutons" id="pfBoutons"><button class="plein" id="pfPile">Pile · 1 €</button><button class="plein" id="pfFace">Face · l'arbre</button></div>
     <p class="sub" id="pfSub"></p>
+  </section>
+
+  <section class="screen" id="av" hidden>
+    <p class="eyebrow">Action ou vérité · <span id="avTour"></span></p>
+    <div class="av-jeu">
+      <div class="av-salle">
+        <div class="av-table">
+          <div class="av-bouteille" id="avBouteille"><svg viewBox="0 0 60 220" aria-hidden="true">
+            <defs><linearGradient id="avVerre" x1="0" x2="1"><stop offset="0" stop-color="#0b3b22"/><stop offset=".35" stop-color="#1f7a46"/><stop offset=".55" stop-color="#2f9a5c"/><stop offset="1" stop-color="#08301b"/></linearGradient>
+            <linearGradient id="avOr" x1="0" x2="1"><stop offset="0" stop-color="#8a6420"/><stop offset=".5" stop-color="#f3d37a"/><stop offset="1" stop-color="#7a5418"/></linearGradient></defs>
+            <path d="M22,2 h16 v8 h-16Z" fill="url(#avOr)"/>
+            <path d="M23,10 h14 v44 C37,70 52,78 52,98 V206 C52,214 46,218 30,218 C14,218 8,214 8,206 V98 C8,78 23,70 23,54Z" fill="url(#avVerre)"/>
+            <path d="M23,10 h14 v30 h-14Z" fill="url(#avOr)" opacity=".95"/>
+            <rect x="11" y="128" width="38" height="50" rx="3" fill="#f4ead2"/><rect x="11" y="128" width="38" height="50" rx="3" fill="none" stroke="#c9a24a" stroke-width="1.5"/>
+            <text x="30" y="150" text-anchor="middle" font-size="9" font-family="Playfair Display,Georgia,serif" font-style="italic" fill="#7a1e2c">Vérité</text>
+            <text x="30" y="166" text-anchor="middle" font-size="7" font-family="Sora,sans-serif" fill="#7a1e2c" letter-spacing="1">OU ACTION</text>
+            <path d="M14,100 C14,86 20,80 24,76 V206 C18,206 14,202 14,196Z" fill="#fff" opacity=".16"/>
+          </svg></div>
+        </div>
+        <div class="av-sieges" id="avSieges"></div>
+      </div>
+      <div class="av-panneau">
+        <p class="av-qui" id="avQui"></p>
+        <p class="av-type" id="avType"></p>
+        <p class="av-texte" id="avTexte"></p>
+        <p class="sub av-etat" id="avEtat"></p>
+        <div class="av-boutons" id="avBoutons"></div>
+      </div>
+    </div>
   </section>
 
   <section class="screen" id="carte" hidden>
@@ -464,7 +493,7 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
       </details>
       <div class="bq-cle" id="bqCle" hidden>
         <p class="sub">Entre le code d'accès : le même sur tous vos appareils (télé, téléphones), c'est lui qui relie vos gages.</p>
-        <div class="row"><input id="bqCleTxt" type="password" inputmode="numeric" autocomplete="off" placeholder="Code d'accès"><button class="plein" id="bqCleOk">Ouvrir la banque</button></div>
+        <div class="row"><input id="bqCleTxt" type="password" autocapitalize="off" autocomplete="off" placeholder="Code d'accès"><button class="plein" id="bqCleOk">Ouvrir la banque</button></div>
         <p class="bq-err" id="bqCleErr"></p>
       </div>
       <div><p class="sub" id="bqTotal"></p><div class="jauge"><i id="bqJauge"></i></div></div>
@@ -707,6 +736,10 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
     <p class="eyebrow" id="mPaInfo"></p>
     <div class="m-pa" id="mPaCorps"></div>
   </section>
+  <section class="screen" id="m-av" hidden>
+    <p class="eyebrow">Action ou vérité</p>
+    <div class="m-av" id="mAvCorps"></div>
+  </section>
   <section class="screen" id="m-pileface" hidden>
     <p class="eyebrow">Pile ou face</p>
     <div class="m-pf" id="mPfCorps"></div>
@@ -760,37 +793,39 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=113"></script>
-<script src="js/classes.js?v=113"></script>
-<script src="js/son.js?v=113"></script>
-<script src="js/ordres-pack.js?v=113"></script>
-<script src="js/base.js?v=113"></script>
-<script src="js/tv.js?v=113"></script>
-<script src="js/fond-liste.js?v=113"></script>
-<script src="js/fond.js?v=113"></script>
-<script src="js/nouveautes.js?v=113"></script>
-<script src="js/jeux/quiz.js?v=113"></script>
-<script src="js/jeux/casino.js?v=113"></script>
-<script src="js/jeux/blackjack.js?v=113"></script>
-<script src="js/personnages.js?v=113"></script>
-<script src="js/jeux/qui-est-ce.js?v=113"></script>
-<script src="js/jeux/mages.js?v=113"></script>
-<script src="js/joystick.js?v=113"></script>
-<script src="js/jeux/classiques.js?v=113"></script>
-<script src="js/jeux/bolides.js?v=113"></script>
-<script src="js/jeux/grandprix.js?v=113"></script>
-<script src="js/jeux/rallye.js?v=113"></script>
-<script src="js/jeux/sumo.js?v=113"></script>
-<script src="js/jeux/dessin.js?v=113"></script>
-<script src="js/jeux/bombe.js?v=113"></script>
-<script src="js/jeux/curling.js?v=113"></script>
-<script src="js/jeux/paroles-catalogue.js?v=113"></script>
-<script src="js/jeux/paroles.js?v=113"></script>
-<script src="js/jeux/pileface.js?v=113"></script>
-<script src="js/gage.js?v=113"></script>
-<script src="js/labo.js?v=113"></script>
-<script src="js/cpu.js?v=113"></script>
-<script src="js/manette.js?v=113"></script>
-<script src="js/demarrage.js?v=113"></script>
+<script src="config.js?v=114"></script>
+<script src="js/classes.js?v=114"></script>
+<script src="js/son.js?v=114"></script>
+<script src="js/ordres-pack.js?v=114"></script>
+<script src="js/base.js?v=114"></script>
+<script src="js/tv.js?v=114"></script>
+<script src="js/fond-liste.js?v=114"></script>
+<script src="js/fond.js?v=114"></script>
+<script src="js/nouveautes.js?v=114"></script>
+<script src="js/jeux/quiz.js?v=114"></script>
+<script src="js/jeux/casino.js?v=114"></script>
+<script src="js/jeux/blackjack.js?v=114"></script>
+<script src="js/personnages.js?v=114"></script>
+<script src="js/jeux/qui-est-ce.js?v=114"></script>
+<script src="js/jeux/mages.js?v=114"></script>
+<script src="js/joystick.js?v=114"></script>
+<script src="js/jeux/classiques.js?v=114"></script>
+<script src="js/jeux/bolides.js?v=114"></script>
+<script src="js/jeux/grandprix.js?v=114"></script>
+<script src="js/jeux/rallye.js?v=114"></script>
+<script src="js/jeux/sumo.js?v=114"></script>
+<script src="js/jeux/dessin.js?v=114"></script>
+<script src="js/jeux/bombe.js?v=114"></script>
+<script src="js/jeux/curling.js?v=114"></script>
+<script src="js/jeux/paroles-catalogue.js?v=114"></script>
+<script src="js/jeux/paroles.js?v=114"></script>
+<script src="js/jeux/pileface.js?v=114"></script>
+<script src="js/jeux/av-pack.js?v=114"></script>
+<script src="js/jeux/av.js?v=114"></script>
+<script src="js/gage.js?v=114"></script>
+<script src="js/labo.js?v=114"></script>
+<script src="js/cpu.js?v=114"></script>
+<script src="js/manette.js?v=114"></script>
+<script src="js/demarrage.js?v=114"></script>
 </body>
 </html>

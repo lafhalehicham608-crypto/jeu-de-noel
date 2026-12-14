@@ -1426,3 +1426,93 @@ html[data-accueil="2"] #qrBoxV{left:82vw}
 html[data-accueil="2"] #accueil{padding-bottom:clamp(160px,22vh,260px)}
 @media (prefers-reduced-motion:reduce){.acc-perso img{animation:none}}
 #btnSon.off{opacity:.6}
+
+/* ---------- Action ou vérité : la table, la bouteille, les personnages ---------- */
+#av{gap:clamp(6px,1.4vh,16px)}
+.av-jeu{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,60px);width:min(96vw,1800px)}
+.av-salle{position:relative;width:min(80vh,52vw);aspect-ratio:1}
+.av-table{position:absolute;left:50%;top:50%;width:60%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 50% 42%,#7a1e30 0%,#4d0f1d 58%,#2a0710 100%);
+  box-shadow:0 0 0 clamp(6px,1.1vh,14px) #5a3417,0 0 0 clamp(8px,1.4vh,18px) #c9a24a,0 30px 80px rgba(0,0,0,.7),inset 0 0 60px rgba(0,0,0,.55)}
+.av-table::before{content:"";position:absolute;inset:9%;border-radius:50%;border:1.5px dashed rgba(243,211,122,.28)}
+.av-table::after{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,190,110,.16),transparent);pointer-events:none;z-index:-1}
+.av-bouteille{position:absolute;left:50%;top:50%;width:17%;transform:translate(-50%,-50%);transform-origin:50% 50%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6))}
+.av-bouteille svg{display:block;width:100%;height:auto}
+.av-sieges{position:absolute;inset:0}
+.av-siege{position:absolute;width:22%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .35s,filter .35s}
+.av-fig{width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 35%,#2b2440,#120f1e);box-shadow:0 0 0 3px rgba(255,255,255,.12),0 10px 24px rgba(0,0,0,.6)}
+.av-fig img{width:100%;height:100%;object-fit:cover}
+.av-fig .av-svg{width:96%;height:auto;margin-top:12%}
+.av-initiale{font:800 clamp(30px,6vh,64px)/1 var(--text);color:#fff}
+.av-siege.reel.cb .av-fig{box-shadow:0 0 0 4px var(--bleu),0 0 26px color-mix(in srgb,var(--bleu) 50%,transparent)}
+.av-siege.reel.cv .av-fig{box-shadow:0 0 0 4px var(--violet),0 0 26px color-mix(in srgb,var(--violet) 50%,transparent)}
+.av-nom{font:800 clamp(15px,2.3vh,26px)/1.1 var(--text);color:#fff;text-shadow:0 2px 8px #000;white-space:nowrap}
+.av-siege.cb .av-nom{color:#8fd0ff} .av-siege.cv .av-nom{color:#dca4ff}
+.av-siege.donne .av-fig,.av-siege.reel.donne .av-fig{box-shadow:0 0 0 4px #f3d37a,0 0 34px rgba(243,211,122,.6)}
+.av-siege.donne .av-nom::after{content:" · donne";color:#f3d37a;font-weight:600;font-size:.75em}
+.av-siege.recoit{transform:translate(-50%,-50%) scale(1.14);z-index:2}
+.av-siege.recoit .av-fig,.av-siege.reel.recoit .av-fig{box-shadow:0 0 0 5px #ff4f86,0 0 44px rgba(255,79,134,.7)}
+.av-verre{position:absolute;right:-4%;bottom:26%;width:16%;aspect-ratio:3/5;border-radius:3px 3px 8px 8px;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,.08) 40%,rgba(255,196,90,.75) 41%,rgba(255,170,60,.9));box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
+.av-bulle{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:8px;width:max-content;max-width:min(26vw,380px);padding:10px 16px;border-radius:18px;
+  background:#fff;color:#2a1020;font:700 clamp(14px,2.1vh,24px)/1.25 var(--text);text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:5;animation:avBulle .35s cubic-bezier(.3,1.6,.5,1)}
+.av-bulle::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);border:9px solid transparent;border-top-color:#fff}
+@keyframes avBulle{from{transform:translateX(-50%) scale(.4);opacity:0}}
+/* visages : un seul état visible à la fois */
+.av-clin,.av-coeurs,.av-bisou,.av-rire{display:none}
+.av-joues{opacity:.28;transition:opacity .4s}
+.anim-clin .av-yeux,.anim-seduit .av-yeux{display:none} .anim-clin .av-clin,.anim-seduit .av-clin{display:inline}
+.anim-regard .av-yeux{display:none} .anim-regard .av-coeurs{display:inline}
+.anim-bisou .av-sourire,.anim-declare .av-sourire{display:none} .anim-bisou .av-bisou,.anim-declare .av-bisou{display:inline}
+.anim-rit .av-sourire,.anim-victoire .av-sourire,.anim-chante .av-sourire,.anim-danse .av-sourire{display:none}
+.anim-rit .av-rire,.anim-victoire .av-rire,.anim-chante .av-rire,.anim-danse .av-rire{display:inline}
+.anim-rougit .av-joues,.anim-bisou .av-joues,.anim-declare .av-joues,.anim-regard .av-joues{opacity:1}
+.anim-seduit .av-sourcils{transform:translateY(-2px)}
+.av-svg{transform-origin:50% 100%}
+.anim-danse .av-svg,.anim-defile .av-svg{animation:avDanse .45s ease-in-out infinite alternate}
+.anim-rit .av-svg{animation:avRit .18s ease-in-out infinite alternate}
+.anim-victoire .av-svg{animation:avSaut .5s cubic-bezier(.3,1.6,.5,1) infinite alternate}
+.anim-declare .av-svg{animation:avGenou 1.2s ease-in-out infinite alternate}
+.anim-rougit .av-svg{animation:avTimide 1.4s ease-in-out infinite alternate}
+.anim-chante .av-svg{animation:avDanse 1s ease-in-out infinite alternate}
+.anim-boit .av-verre{animation:avBoit 2.6s ease-in-out 1 forwards}
+@keyframes avDanse{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes avRit{from{transform:translateY(0)}to{transform:translateY(-4%)}}
+@keyframes avSaut{from{transform:translateY(0)}to{transform:translateY(-12%)}}
+@keyframes avGenou{from{transform:translateY(0) rotate(0)}to{transform:translateY(8%) rotate(-5deg)}}
+@keyframes avTimide{from{transform:scale(1)}to{transform:scale(.94) rotate(-4deg)}}
+@keyframes avBoit{0%{transform:none}30%{transform:translate(-160%,-160%) rotate(-30deg)}75%{transform:translate(-160%,-160%) rotate(-100deg)}100%{transform:none}}
+.av-fx{position:absolute;left:50%;top:10%;width:0;height:0;pointer-events:none}
+.av-fx span{position:absolute;font-size:clamp(20px,3.4vh,40px);opacity:0;animation:avFx 2.2s ease-out calc(var(--i)*.35s) infinite}
+@keyframes avFx{0%{transform:translate(-50%,0) scale(.5);opacity:0}20%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),-14vh) scale(1.2);opacity:0}}
+/* panneau de droite : le gage en grand */
+.av-panneau{display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(10px,2vh,24px);min-width:0;padding:clamp(20px,4vh,48px) clamp(18px,2.4vw,44px);border-radius:28px;background:linear-gradient(160deg,rgba(40,12,28,.78),rgba(14,8,22,.82));box-shadow:0 0 0 1px rgba(243,211,122,.25),0 30px 80px rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+.av-qui{margin:0;font:600 clamp(22px,3.4vh,40px)/1.2 var(--text);color:#e9e4f5}
+.av-qui b.cb{color:#8fd0ff} .av-qui b.cv{color:#dca4ff} .av-qui b.pnj{color:#f3d37a}
+.av-type{margin:0;padding:6px 18px;border-radius:999px;font:800 clamp(16px,2.4vh,28px)/1.2 var(--text);letter-spacing:.12em;text-transform:uppercase}
+.av-type:empty{display:none}
+.av-type.action{background:#ff4f86;color:#fff} .av-type.verite{background:#f3d37a;color:#3a2405} .av-type.provoc{background:#b8e04a;color:#22320a}
+.av-texte{margin:0;font:italic 800 clamp(30px,5.4vh,68px)/1.18 "Playfair Display",Georgia,serif;color:#fff;text-wrap:balance}
+.av-texte:empty{display:none}
+.av-texte.petit{font:700 clamp(20px,3vh,34px)/1.4 var(--text);font-style:normal}
+.av-etat{margin:0;font-size:clamp(16px,2.4vh,28px)}
+.av-etat:empty{display:none}
+.av-boutons{display:flex;gap:14px;flex-wrap:wrap}
+.av-boutons:empty{display:none}
+.av-btn{font-size:clamp(18px,2.6vh,30px);padding:.6em 1.4em}
+@media (prefers-reduced-motion:reduce){.av-fx span,.av-siege *{animation:none!important}}
+/* téléphone */
+.m-av{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%}
+.m-av-tour{margin:0;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.m-av-q{margin:0;font-size:26px;font-weight:800;text-align:center} .m-av-q.moi{color:#ff7aa5}
+.m-av-bouteille{font-size:64px;animation:pfAttente 1s linear infinite}
+.m-av-choix{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.m-av-btn{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 8px;border-radius:22px;border:0;font:800 22px var(--text);color:#fff}
+.m-av-btn.action{background:linear-gradient(160deg,#ff5e92,#b3174a)} .m-av-btn.verite{background:linear-gradient(160deg,#f7da88,#b8862a);color:#3a2405}
+.m-av-btn .m-av-ic{font-size:40px} .m-av-btn:disabled:not(.choisi){opacity:.35} .m-av-btn.choisi{outline:3px solid #fff}
+.m-av-type{margin:0;padding:4px 14px;border-radius:999px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:14px}
+.m-av-type.action{background:#ff4f86} .m-av-type.verite{background:#f3d37a;color:#3a2405} .m-av-type.provoc{background:#b8e04a;color:#22320a}
+.m-av-texte{margin:0;font:italic 800 24px/1.3 "Playfair Display",Georgia,serif;text-align:center}
+.m-av-bois{background:#3a2a14;color:#ffd38a}
+.av-siege.haut .av-bulle{bottom:auto;top:100%;margin:8px 0 0}
+.av-siege.haut .av-bulle::after{top:auto;bottom:100%;border-top-color:transparent;border-bottom-color:#fff}

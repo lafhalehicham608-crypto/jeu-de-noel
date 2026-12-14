@@ -4,7 +4,7 @@
 if(estManette){ $("tv").hidden = true; $("manette").hidden = false; document.body.style.overflow = "hidden"; }
 else { montrer("accueil"); }
 
-var VERSION_SITE = "113";
+var VERSION_SITE = "114";
 /* Mise en mémoire du site (sw.js) : ouverture quasi instantanée et tient les petites coupures de wifi.
    Pas en local (sauf ?sw=1) pour ne pas garder d'anciens fichiers pendant les essais. */
 (function(){
@@ -190,9 +190,9 @@ function demarrerManette(){
 /* ---------- Banque à gages : Firestore, rangée sous une clé tirée du code d'accès ---------- */
 /* Jeu privé : on entre avec le code d'accès. Les anciens liens privés (…#cle=…) ne donnent plus accès :
    ils servent seulement, une fois, à déménager l'ancienne banque vers la nouvelle (copie puis effacement). */
-var CLE_VERSION = "2";
+var CLE_VERSION = "3";
 /* empreinte de contrôle : permet de refuser un mauvais code sans écrire le code ici */
-var CLE_CONTROLE = "65fe368dc30895be14f4ab2dc0b27d482554a5c917c95de196426cead4d7ec52";
+var CLE_CONTROLE = "9711cc2160529f8dde111deb1d8b860c4d8a0c384a46d33df2d2ef2956e93f8c";
 function controleCle(hex){
   return crypto.subtle.digest("SHA-256", new TextEncoder().encode("verif:"+hex)).then(function(buf){
     return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0"+b.toString(16)).slice(-2); }).join("")===CLE_CONTROLE;
@@ -253,7 +253,7 @@ function afficherVerrou(){
   ov.appendChild(el("p","eyebrow","Jeu privé"));
   ov.appendChild(el("h2","titre","Le Jeu de Noël"));
   ov.appendChild(el("p","sub","Entre le code d'accès."));
-  var row = el("div","row"), inp = el("input"); inp.type = "password"; inp.id = "verrouTxt"; inp.placeholder = "Code d'accès"; inp.autocomplete = "off"; inp.inputMode = "numeric";
+  var row = el("div","row"), inp = el("input"); inp.type = "password"; inp.id = "verrouTxt"; inp.placeholder = "Code d'accès"; inp.autocomplete = "off"; inp.setAttribute("autocapitalize","off");
   inp.style.cssText = "font:600 22px var(--text);letter-spacing:.3em;text-align:center;color:var(--fg);background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:.6em .8em;min-width:min(80vw,280px)";
   var ok = el("button","plein","Entrer"), err = el("p","bq-err","");
   function go(){ entrerCode(inp.value, err); }

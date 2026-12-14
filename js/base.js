@@ -48,7 +48,8 @@ var JEUX = [
   {id:"mages",   type:"Combat", nom:"Duel de mages", ic:"🪄"},
   {id:"curling", type:"Adresse", nom:"Curling de Noël", ic:"🥌"},
   {id:"paroles", type:"Musique", nom:"Connaissez-vous les paroles ?", ic:"🎤"},
-  {id:"pileface", type:"Chance", nom:"Pile ou face", ic:"🪙"}
+  {id:"pileface", type:"Chance", nom:"Pile ou face", ic:"🪙"},
+  {id:"av", type:"Coquin", nom:"Action ou vérité", ic:"🍾"}
 ];
 var VALEURS = {11:"V",12:"D",13:"R",14:"A"};
 
@@ -106,6 +107,7 @@ function brancherDb(){
   }, function(){ clearTimeout(t); banqueEtat = "erreur"; rendreBanque(); });
   chargerAvatars();
   brancherPersos(); brancherOrdres(); brancherFond();
+  if(typeof avCharger==="function") avCharger();
 }
 function nomPour(p){ return p==="lui" ? "Lui" : "Elle"; }
 
