@@ -73,9 +73,6 @@ button.petit{font-size:clamp(13px,1.3vw,18px);padding:.55em 1.3em;border-color:v
 .joueur svg{width:60%;height:auto;color:var(--c);filter:drop-shadow(0 0 6px var(--c))}
 /* Avatars cartoon des joueurs */
 .av{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;transform-origin:50% 100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.65))}
-.av-zone{height:clamp(150px,30vh,300px);display:flex;justify-content:center;align-items:flex-end;position:relative}
-.av-zone::after{content:"";position:absolute;bottom:-6px;left:50%;width:60%;height:14px;transform:translateX(-50%);border-radius:50%;
-  background:radial-gradient(closest-side,color-mix(in srgb,var(--c,#fff) 55%,transparent),transparent);filter:blur(2px);z-index:-1}
 .av.repos{animation:avRepos 3.4s ease-in-out infinite}
 .av.hop{animation:avHop .7s cubic-bezier(.3,1.6,.5,1) 1,avRepos 3.4s ease-in-out .7s infinite}
 .av.saute{animation:avSaute .75s ease-in-out infinite}
@@ -88,12 +85,6 @@ button.petit{font-size:clamp(13px,1.3vw,18px);padding:.55em 1.3em;border-color:v
 @keyframes avTremble{0%,100%{transform:translateX(0)}25%{transform:translateX(-3%) rotate(-2deg)}75%{transform:translateX(3%) rotate(2deg)}}
 @keyframes avBoit{0%{transform:none}30%{transform:rotate(-12deg) translateX(-4%)}70%{transform:rotate(-12deg) translateX(-4%)}85%{transform:rotate(3deg)}100%{transform:none}}
 @keyframes avDanse{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(6deg) translateY(-5%)}}
-.joueur .av-zone{height:clamp(150px,28vh,280px)}
-.res-avatars{display:flex;gap:clamp(30px,10vw,180px);align-items:flex-end}
-.res-avatars .av-zone.b{--c:var(--bleu)} .res-avatars .av-zone.v{--c:var(--violet)}
-.res-avatars .av-zone.gagnant::after{background:radial-gradient(closest-side,var(--c),transparent);height:18px}
-#gage .av-zone{height:clamp(110px,24vh,240px)}
-#gage.b .av-zone{--c:var(--bleu)} #gage.v .av-zone{--c:var(--violet)}
 .hud-ava{width:28px;height:28px;border-radius:50%;overflow:hidden;border:2px solid currentColor;flex:none;background:var(--bg2);box-shadow:0 0 8px currentColor}
 .hud-ava img{width:100%;height:100%;object-fit:cover;display:block}
 .m-avatar{height:clamp(120px,26vh,220px);width:auto;animation:avRepos 3.4s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
@@ -277,16 +268,8 @@ thead td{font-weight:600}
 .pads-duel .bl-n span{font-size:22px;letter-spacing:.12em;color:#9fe9ff}
 .pads-duel .bl-n{box-shadow:inset 0 0 0 3px #5ad8ff,inset 0 0 40px rgba(90,216,255,.3)}
 .pads-duel .feu span{font-size:36px;letter-spacing:.1em}
-.tq-haut{text-align:center;align-self:start}
-.tq-role{margin:0;font-weight:800;font-size:20px}
-.tq-bas{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:end;padding-bottom:6px}
 .tq-joy{position:relative;width:100%;max-width:46vh;justify-self:start;aspect-ratio:1/1;border-radius:50%;border:3px solid var(--line);background:radial-gradient(circle,rgba(255,255,255,.07),rgba(255,255,255,.01) 70%);touch-action:none;display:flex;align-items:center;justify-content:center}
 .tq-bouton{width:34%;aspect-ratio:1/1;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.5),rgba(255,255,255,.12));border:2px solid rgba(255,255,255,.6);pointer-events:none;transition:transform .05s}
-.tq-pouvoirs{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%}
-.tq-btn{border-radius:18px;border:3px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:1px;font-family:var(--text);touch-action:none;min-height:13vh;justify-content:center}
-.tq-btn .tq-ic{font-size:30px} .tq-btn b{font-size:15px} .tq-btn small{font-size:11px;opacity:.65}
-.tq-btn.unique{border-color:#ff2b3d}
-.tq-btn:disabled{opacity:.3}
 /* Duel de mages */
 #mages{padding:0}
 #cvMages{width:100%;height:100%;display:block}
@@ -411,7 +394,6 @@ button.uc:disabled{filter:grayscale(.85) brightness(.55);transform:none;box-shad
 /* Roue du corps : style « salon de jeu » chic, ivoire / bordeaux / laiton, sans néon */
 .rc{--w:min(46vh,400px);position:relative;width:var(--w);height:var(--w);margin:1vh auto 2vh;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
 .rc svg{width:100%;height:100%;overflow:visible;display:block}
-.rc .rc-l{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:800}
 .rc .rc-gagne{animation:rcBrille .6s ease-in-out 3}
 @keyframes rcBrille{50%{filter:brightness(1.35)}}
 .rc.fini{transition:opacity .4s, transform .4s}
@@ -670,11 +652,6 @@ button.vp-pm{width:clamp(44px,4.4vw,60px);height:clamp(44px,4.4vw,60px);padding:
   .su-bas{grid-template-columns:auto 1fr auto;align-items:center;height:100%}
   .su-bas .tq-joy{width:min(72vh,36vw);max-width:none;grid-column:1}
   .su-charge{grid-column:3;width:min(66vh,30vw);min-height:0;aspect-ratio:1/1;border-radius:50%}
-  .tq-bas{grid-template-columns:auto 1fr min(34vw,260px);align-items:center;height:100%;padding:0}
-  .tq-bas .tq-joy{width:min(72vh,36vw);max-width:none;grid-column:1}
-  .tq-pouvoirs{grid-column:3;gap:6px}
-  .tq-btn{min-height:0;height:calc((100vh - 70px)/3);padding:4px;flex-direction:row;gap:8px}
-  .tq-btn .tq-ic{font-size:24px}
   /* Mages : joystick à gauche · 4 boutons ronds à droite */
   #m-mages{grid-template-rows:1fr;padding:38px max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
   #m-mages .mg-haut{position:absolute;left:50%;top:40px;transform:translateX(-50%);width:34vw}
@@ -839,12 +816,8 @@ body.m-action #mInstaller{display:none}
 .cl-zone svg{position:relative;width:100%;height:100%;overflow:visible;display:block}
 .cl-seg{stroke:rgba(0,0,0,.35);stroke-width:.6;transition:opacity .4s,filter .4s}
 .cl-seg.vide{opacity:.32;filter:saturate(.3)}
-.cl-sep{stroke:rgba(255,236,190,.75);stroke-width:1.2}
-.cl-emoji{font-size:14px}
-.cl-nom{font-family:var(--text,system-ui);font-weight:800;fill:#fff;letter-spacing:.06em;text-transform:uppercase;paint-order:stroke;stroke:rgba(0,0,0,.45);stroke-width:2.2px}
 .cl-amp{fill:rgba(255,240,210,.25);transition:fill .1s}
 .cl-amp.on{fill:#fff4d6}
-.cl-centre{font-size:17px}
 .cl-zone svg.pose .cl-seg:not(.gagne){opacity:.35;filter:saturate(.4) brightness(.7)}
 .cl-seg.gagne{filter:brightness(1.25) drop-shadow(0 0 10px #fff)}
 .cl-et.gagne{animation:clPulse .55s ease-in-out 4 alternate}
