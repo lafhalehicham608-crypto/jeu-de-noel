@@ -17,7 +17,7 @@ var CP_FICHES = {
      stats:[["Rizz",100],["Patience",64],["Mauvaise foi",95]], coup:"Le « c'est toi qui as triché »"}
 };
 var CP_MSG_ELLE = ["Impossible de choisir un autre personnage.", "Il n'y en a qu'une dans le cœur de Hicham."];
-var CP_PACK = {"iv":"dDlZ7vs1iQ2qg4B5","ct":"iffOPuqzEJOAWplpgek3SOKLwxOlSvteiaS39PZ3PW489AP9vuxip5+JtIPQaCbbZK+2cvjLe0kYEpj6lPbzhZa4ITSv4CQyziFgESD9BQ8GP/NeYSijQp3za0anCE8xZdVF3OnxIbnyO23+7D9eTrAEhBsB6GbgqdflFsC3F532GPHVKi9XPAuwjSA+WpgJ1QgOtiyhF4KbMQFmWE7R/Fdpi+dGjVw4fBVmR/rxf6yjIUhqvizZ0nNEDYSCuHMYxlNX+7v55/q3mHUWaeYedLYRBsSVvTVAsVIL9P/CvXnWoG7MxEzMiLITixgPnyXph7Ko9snxm5+BqMvB7p8LoBO6OcmPviZB6Z5g75TMxWKVf8KCZhXgwpMWPoEKuauuhucPMBcgE46j71XDfXUrck8y5f5IUgYkhF7t40igWvxIkxD9V6Gjc8skaAIJRw+apty13Nw37lFBtXocY7iwyqvISgX6Ux1+mjemxuzjf9OFuI09FeEZBJjoAD0h7NjbtHAMug=="};
+var CP_PACK = {"iv":"8PVQPCR97JaTKQca","ct":"00WCH9syK8gOVMbWvgLSsagJ4NJMDlOdJG6Xt+VG40+QJwv3SMhYYFEE/t89R1NP919Pjs1nGq9K0XTVHfAhpJwFgcPuH5h3r3cZAhkx6hs5WQwweVJFYG+/a8HVqOtjaM1PsheOdiLWv6XrXkeR/rSNhOeBRcmgCa9IQyuaS0ZV0h4vIH3U9Un3I9qgcmaPBlL1Mc1+Y8ZuqRUQzH4/vWyR3oYGUeN6i2BMucDbHIds3kSRQOZrFq2OQZnSI+0GfGnA/U/BUngngvE3j2+ZpUrnXQilxJuNrN+ve+fC/iAA8zmi1M1MJl2kELLrrU9DGhidb8pq8JPRlbkeKGCREHimJ+OIOiyU9Cz5LEN2GlQZbsJC7dPC11ERh9LIWQeY9w+cJ6yc7bLpyme9FzDgGyv0dBrHoNKjto9W0AOt7KlLSm+4q0L6wS96AN6SbiU5ytEfeiv29wAFEioTUJT1TU03ynY9mherfsB/dJga5Iw81SAll46h6r7PUUzPVcJh83IMRA=="};
 var CP_PACK_OUVERT = false;
 function cpT(s){ return String(s).replace(/\{FM\}/g, CP_FICHES.v.nom.toUpperCase()).replace(/\{F\}/g, CP_FICHES.v.nom); }
 function cpOuvrirPack(){
@@ -236,7 +236,10 @@ function cpEboyChoisi(){ return CP.lui ? cpEboys()[CP.lui-1] : null; }
 function cpConstruireFiches(){
   if(estManette || $("cpFiches")) return;
   var z = document.createElement("div"); z.id = "cpFiches"; z.className = "cp-fiches";
-  z.innerHTML = '<div class="cp-fiche b" id="cpFicheB"></div><div class="cp-vs" aria-hidden="true">VS</div><div class="cp-fiche v" id="cpFicheV"></div>';
+  z.innerHTML = '<span class="cp-zone b" aria-hidden="true"></span><span class="cp-zone v" aria-hidden="true"></span>'
+    + '<button type="button" class="cp-change b" id="cpChangeB" data-cp="b"></button>'
+    + '<div class="cp-fiche b" id="cpFicheB"></div><div class="cp-vs" aria-hidden="true">VS</div><div class="cp-fiche v" id="cpFicheV"></div>'
+    + '<button type="button" class="cp-change v" id="cpChangeV" data-cp="v"></button>';
   $("accueil").appendChild(z);
   cpRendreFiches();
 }
@@ -248,18 +251,24 @@ function cpFicheHtml(side){
   var desc = e ? "« "+e.phrase+" »" : f.desc, stats = e ? e.stats.slice(0,3) : f.stats;
   return cpT('<div class="cp-tete"><span class="cp-p">'+(side==="b" ? "P1" : "P2")+'</span>'
     + '<span class="cp-slot actif">'+mini+'</span>'
-    + '<button type="button" class="cp-slot cp-plus" data-cp="'+side+'" aria-label="Choisir un autre personnage"><span>+</span></button>'
-    + '<span class="cp-choisir">Changer de perso</span></div>'
+    + '<span class="cp-choisir">'+(side==="b" ? "Joueur 1" : "Joueuse 2")+'</span></div>'
     + '<p class="cp-nom">'+nom+(e && e.titre ? ' <small>'+e.titre+'</small>' : '')+'</p>'
     + '<p class="cp-sous">'+sous+'</p>'
     + '<p class="cp-desc">'+desc+'</p>'
     + '<div class="cp-stats">'+cpBarres(stats)+'</div>');
 }
+/* le gros « + » à côté de chaque personnage (petite blague en dessous) */
+var CP_CHANGE_NOTE = {b:"Attention : ça revient à choisir un autre mec pour {F}.", v:"Attention : ça revient à choisir une autre fille pour Hicham."};
+function cpChangeHtml(side){
+  return cpT('<span class="cp-change-plus" aria-hidden="true">+</span><span class="cp-change-titre">Changer de perso</span><span class="cp-change-note">'+CP_CHANGE_NOTE[side]+'</span>');
+}
 function cpRendreFiches(){
   if(!$("cpFiches")) return;
   $("cpFicheB").innerHTML = cpFicheHtml("b");
   $("cpFicheV").innerHTML = cpFicheHtml("v");
-  Array.prototype.forEach.call(document.querySelectorAll("#cpFiches .cp-plus"), function(b){
+  $("cpChangeB").innerHTML = cpChangeHtml("b");
+  $("cpChangeV").innerHTML = cpChangeHtml("v");
+  Array.prototype.forEach.call(document.querySelectorAll("#cpFiches .cp-change"), function(b){
     b.onclick = function(){ cpSon("ok"); if(b.getAttribute("data-cp")==="v") cpOuvrirElle(); else cpOuvrirLui(); };
   });
   /* le personnage de Lui sur l'accueil */
