@@ -84,12 +84,12 @@ var CP_HAUTS = ["#141418","#2b2b35","#6b6f7a","#8e7cc3","#c9b79c","#2f6b4f","#9b
 var CP_BAS = ["#1c2b4a","#121317","#3d4a5e","#a08b6a","#5b5e64","#2a2a2a","#556b2f"];
 var CP_CHAUSS = ["#f4f4f4","#121212","#c0392b","#e7c27d","#3a6ea5","#f4f4f4"];
 
-/* ---------- ✏️ TEMPORAIRE : modifier soi-même les e-boys (prénom, photo) ----------
-   Demandé le 15 décembre 2026, pour une période temporaire. Dans le menu des e-boys, l'aperçu a un
-   bouton « ✏️ Modifier ». Les modifs restent dans CE navigateur (localStorage "jdn-eboys-perso") :
-   rien n'est envoyé en ligne ni écrit dans le dépôt public.
-   Pour retirer : CP_EDIT_ON = false (les e-boys reviennent comme à l'origine), ou supprimer ce bloc. */
-var CP_EDIT_ON = true;
+/* ---------- E-boys personnalisés (prénom, photo, infos) ----------
+   L'outil « ✏️ Modifier » a été ouvert temporairement (v124 à v126), puis retiré à la demande (v127).
+   Les modifs déjà faites restent affichées : elles sont dans CE navigateur (localStorage "jdn-eboys-perso"),
+   jamais en ligne ni dans le dépôt public.
+   CP_EDIT_ON = true remet les boutons de modification (crayons, « ✏️ Modifier », badge). */
+var CP_EDIT_ON = false;
 function cpSlug(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9_.]/g,""); }
 function cpPersoLire(){ try{ return JSON.parse(localStorage.getItem("jdn-eboys-perso")||"{}")||{}; }catch(e){ return {}; } }
 function cpPersoEcrire(x){ try{ localStorage.setItem("jdn-eboys-perso", JSON.stringify(x)); return true; }catch(e){ return false; } }
@@ -97,7 +97,6 @@ function cpPersoEcrire(x){ try{ localStorage.setItem("jdn-eboys-perso", JSON.str
 var CP_ED_TEXTES = [["pseudo","Pseudo",24],["age","Âge",2],["ville","Ville",22],["ic","Emoji",4],["type","Type",26],["titre","Titre",26],
                     ["phrase","Sa phrase",120],["coup","Coup spécial",60],["statut","Statut",40]];
 function cpPersoAppliquer(liste){
-  if(!CP_EDIT_ON) return;
   var P = cpPersoLire();
   liste.forEach(function(e){
     e.orig = {nom:e.nom, pseudo:e.pseudo, rar:e.rar, stats:e.stats.map(function(x){ return x[1]; })};
@@ -398,7 +397,7 @@ function cpConstruireFiches(){
 function cpFicheHtml(side){
   var f = CP_FICHES[side], e = side==="b" ? cpEboyChoisi() : null;
   var mini = side==="v" ? '<img src="img/perso-elle.webp?v='+VERSION_SITE+'" alt="">'
-    : e ? cpDessin(e, true) : '<span class="cp-mini-q">?</span>';
+    : e ? cpDessin(e, true) : '<img class="cp-lui-mini" src="img/perso-lui.webp?v='+VERSION_SITE+'" alt="">';
   var nom = e ? e.nom : f.nom, sous = e ? e.age+" ans · "+e.ic+" "+e.type : (f.age ? f.age+" · " : "")+"Classe : "+f.classe;
   var desc = e ? "« "+e.phrase+" »" : f.desc, stats = e ? e.stats.slice(0,3) : f.stats;
   return cpT('<div class="cp-tete"><span class="cp-p">'+(side==="b" ? "P1" : "P2")+'</span>'
@@ -565,7 +564,7 @@ function cpRemplirGrille(){
   var g = $("cpGrille"); if(!g) return;
   var liste = cpEboys(), h = [];
   /* case 0 : l'original */
-  if(CP.filtre==="tous") h.push('<button type="button" class="cp-tuile mythique'+(CP.lui ? "" : " pris")+'" data-n="0"><span class="cp-num">#000</span><span class="cp-tuile-img"><span class="cp-mini-q">?</span></span><span class="cp-tuile-nom">'+CP_FICHES.b.nom+'</span></button>');
+  if(CP.filtre==="tous") h.push('<button type="button" class="cp-tuile mythique'+(CP.lui ? "" : " pris")+'" data-n="0"><span class="cp-num">#000</span><span class="cp-tuile-img"><img class="cp-lui-mini" src="img/perso-lui.webp?v='+VERSION_SITE+'" alt=""></span><span class="cp-tuile-nom">'+CP_FICHES.b.nom+'</span></button>');
   liste.forEach(function(e){
     if(CP.filtre!=="tous" && String(e.rar)!==CP.filtre) return;
     h.push('<button type="button" class="cp-tuile r'+e.rar+(CP.lui===e.n ? " pris" : "")+'" data-n="'+e.n+'"><span class="cp-num">#'+("00"+e.n).slice(-3)+'</span><span class="cp-tuile-img">'+cpDessin(e, true)+'</span><span class="cp-tuile-nom">'+e.nom+'</span>'
@@ -601,7 +600,7 @@ function cpApercu(n){
   if(n===0){
     var f = CP_FICHES.b;
     a.className = "cp-apercu mythique";
-    a.innerHTML = '<div class="cp-ap-img"><span class="cp-mini-q">?</span><span class="cp-rar">Mythique · l\'original</span></div>'
+    a.innerHTML = '<div class="cp-ap-img"><img class="cp-lui-mini" src="img/perso-lui.webp?v='+VERSION_SITE+'" alt=""><span class="cp-rar">Mythique · l\'original</span></div>'
       + '<p class="cp-ap-nom">'+f.nom+'</p><p class="cp-ap-sous">'+f.classe+'</p>'
       + '<p class="cp-ap-phrase">« '+f.desc+' »</p>'
       + '<div class="cp-stats">'+cpBarres(f.stats.concat([["Chances avec {F}",100]]))+'</div>'

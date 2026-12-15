@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"127", date:"16 décembre", titre:"Le Joueur 1 a enfin un visage", img:"",
+    points:["Sur l'accueil « Personnages », le Joueur 1 a maintenant sa propre image, en grand",
+            "Les boutons « + Changer de perso » sont montés dans les coins du haut",
+            "Les boutons de modification des e-boys sont retirés (les modifs faites restent)"] },
   { v:"126", date:"15 décembre", titre:"E-boys : un crayon sur chaque miniature", img:"",
     points:["Le petit ✏️ sur une miniature ouvre directement sa modification",
             "Ctrl+V marche partout pendant la modification : clic droit sur une image › « Copier l'image », puis Ctrl+V",
