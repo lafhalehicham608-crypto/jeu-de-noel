@@ -93,13 +93,21 @@ var CP_EDIT_ON = true;
 function cpSlug(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9_.]/g,""); }
 function cpPersoLire(){ try{ return JSON.parse(localStorage.getItem("jdn-eboys-perso")||"{}")||{}; }catch(e){ return {}; } }
 function cpPersoEcrire(x){ try{ localStorage.setItem("jdn-eboys-perso", JSON.stringify(x)); return true; }catch(e){ return false; } }
+/* champs texte modifiables d'un e-boy (le prénom, la photo et les stats sont traités à part) */
+var CP_ED_TEXTES = [["pseudo","Pseudo",24],["age","Âge",2],["ville","Ville",22],["ic","Emoji",4],["type","Type",26],["titre","Titre",26],
+                    ["phrase","Sa phrase",120],["coup","Coup spécial",60],["statut","Statut",40]];
 function cpPersoAppliquer(liste){
   if(!CP_EDIT_ON) return;
   var P = cpPersoLire();
   liste.forEach(function(e){
+    e.orig = {nom:e.nom, pseudo:e.pseudo, rar:e.rar, stats:e.stats.map(function(x){ return x[1]; })};
+    CP_ED_TEXTES.forEach(function(c){ e.orig[c[0]] = String(e[c[0]]); });
     var p = P[e.n]; if(!p) return;
     e.nomOrigine = e.nom;
     if(p.nom){ e.nom = p.nom; e.pseudo = "@"+(cpSlug(p.nom)||"eboy")+e.suf; }
+    CP_ED_TEXTES.forEach(function(c){ if(p[c[0]]!=null) e[c[0]] = c[0]==="age" ? (+p[c[0]]||e[c[0]]) : p[c[0]]; });
+    if(p.rar!=null) e.rar = p.rar;
+    if(p.stats) e.stats = e.stats.map(function(x, i){ return [x[0], p.stats[i]!=null ? p.stats[i] : x[1]]; });
     if(p.photo) e.photo = p.photo;
   });
 }
@@ -121,19 +129,31 @@ function cpPhotoReduire(fichier){
 }
 function cpEditer(n){
   var a = $("cpApercu"), e = cpEboys()[n-1]; if(!a || !e) return;
-  var photo = e.photo || "", orig = e.nomOrigine || e.nom;
+  var photo = e.photo || "", o = e.orig;
+  function ech(v){ return String(v==null ? "" : v).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+  function champ(id, lib, max, val, long){ return '<label class="cp-ed-champ'+(long ? " long" : "")+'">'+lib+(long ? '<textarea id="'+id+'" maxlength="'+max+'" rows="2">'+ech(val)+'</textarea>' : '<input id="'+id+'" maxlength="'+max+'" autocomplete="off" spellcheck="false" value="'+ech(val)+'">')+'</label>'; }
   CP.edition = n;
   a.className = "cp-apercu r"+e.rar+" cp-edition";
-  a.innerHTML = '<p class="cp-edit-tag">✏️ Modification temporaire · #'+("00"+n).slice(-3)+'</p>'
+  var h = '<p class="cp-edit-tag">✏️ Modification temporaire · #'+("00"+n).slice(-3)+'</p>'
     + '<div class="cp-ap-img" id="cpEdImg"></div>'
-    + '<label class="cp-ed-champ">Prénom<input id="cpEdNom" maxlength="20" autocomplete="off" spellcheck="false"></label>'
     + '<div class="cp-ed-ligne"><label class="cp-ed-btn plein" tabindex="0">📷 Choisir une photo<input type="file" accept="image/*" id="cpEdFichier" hidden></label>'
     + '<button type="button" class="cp-ed-btn" id="cpEdSansPhoto">Retirer la photo</button></div>'
     + '<p class="cp-ed-aide">Astuce : tu peux aussi copier une image et faire Ctrl+V ici.</p>'
-    + '<p class="cp-ed-msg" id="cpEdMsg"></p>'
-    + '<div class="cp-ed-ligne"><button type="button" class="plein cp-go" id="cpEdOk">Enregistrer</button><button type="button" class="cp-ed-btn" id="cpEdAnnuler">Annuler</button></div>'
-    + '<button type="button" class="cp-ed-lien" id="cpEdOrigine">Remettre comme à l\'origine ('+orig+')</button>';
-  $("cpEdNom").value = e.nom;
+    + '<div class="cp-ed-grille">'
+    + champ("cpEdNom", "Prénom", 20, e.nom)
+    + champ("cpEd_pseudo", "Pseudo", 24, e.pseudo);
+  CP_ED_TEXTES.slice(1).forEach(function(c){ h += champ("cpEd_"+c[0], c[1], c[2], e[c[0]], c[2]>50); });
+  h += '<label class="cp-ed-champ">Rareté<select id="cpEdRar">'+CP_RARETES.map(function(r, i){ return '<option value="'+i+'"'+(i===e.rar ? " selected" : "")+'>'+r[1]+'</option>'; }).join("")+'</select></label>'
+    + '</div><p class="cp-ed-sous">Stats (0 à 100)</p><div class="cp-ed-grille">';
+  e.stats.forEach(function(st, i){ h += '<label class="cp-ed-champ">'+cpT(st[0])+'<input id="cpEdSt'+i+'" type="number" min="0" max="100" value="'+st[1]+'"></label>'; });
+  h += '</div><p class="cp-ed-msg" id="cpEdMsg"></p>'
+    + '<div class="cp-ed-ligne cp-ed-fin"><button type="button" class="plein cp-go" id="cpEdOk">Enregistrer</button><button type="button" class="cp-ed-btn" id="cpEdAnnuler">Annuler</button></div>'
+    + '<button type="button" class="cp-ed-lien" id="cpEdOrigine">Tout remettre comme à l\'origine ('+o.nom+')</button>';
+  a.innerHTML = h;
+  /* le pseudo suit le prénom tant qu'on ne l'a pas touché soi-même */
+  var pseudoTouche = false;
+  $("cpEd_pseudo").oninput = function(){ pseudoTouche = true; };
+  $("cpEdNom").oninput = function(){ if(!pseudoTouche) $("cpEd_pseudo").value = "@"+(cpSlug(this.value)||"eboy")+e.suf; };
   function apercu(){
     $("cpEdImg").innerHTML = photo ? '<img class="cp-buste cp-photo" src="'+photo+'" alt="">' : cpDessin(Object.assign({}, e, {photo:""}), true);
     $("cpEdSansPhoto").disabled = !photo;
@@ -152,13 +172,24 @@ function cpEditer(n){
   $("cpEdSansPhoto").onclick = function(){ photo = ""; apercu(); $("cpEdMsg").textContent = ""; };
   $("cpEdAnnuler").onclick = function(){ cpEditFin(n); };
   $("cpEdOrigine").onclick = function(){ var P = cpPersoLire(); delete P[n]; cpPersoEcrire(P); cpSon("ok"); cpEditFin(n); };
+  function propre(v, max){ return String(v).replace(/[<>&"\\{}]/g, "").replace(/\s+/g, " ").trim().slice(0, max); }
   $("cpEdOk").onclick = function(){
-    var nom = $("cpEdNom").value.replace(/[<>&"\\{}]/g, "").replace(/\s+/g, " ").trim().slice(0, 20);
+    var nom = propre($("cpEdNom").value, 20);
     if(!nom){ $("cpEdMsg").textContent = "Il faut un prénom."; $("cpEdNom").focus(); return; }
-    var P = cpPersoLire(), x = {};
-    if(nom!==orig) x.nom = nom;
+    var x = {};
+    if(nom!==o.nom) x.nom = nom;
+    CP_ED_TEXTES.forEach(function(c){
+      var v = propre($("cpEd_"+c[0]).value, c[2]);
+      if(c[0]==="age"){ v = Math.max(1, Math.min(99, parseInt(v,10)||+o.age)); if(String(v)!==o.age) x.age = v; return; }
+      if(c[0]==="pseudo"){ if(v && v[0]!=="@") v = "@"+v; var auto = "@"+(cpSlug(nom)||"eboy")+e.suf; if(v && v!==auto) x.pseudo = v; return; }
+      if(v!==o[c[0]]) x[c[0]] = v;
+    });
+    var rar = +$("cpEdRar").value; if(rar!==o.rar) x.rar = rar;
+    var st = e.stats.map(function(_, i){ var v = parseInt($("cpEdSt"+i).value, 10); return isNaN(v) ? o.stats[i] : Math.max(0, Math.min(100, v)); });
+    if(st.some(function(v, i){ return v!==o.stats[i]; })) x.stats = st;
     if(photo) x.photo = photo;
-    if(x.nom || x.photo) P[n] = x; else delete P[n];
+    var P = cpPersoLire();
+    if(Object.keys(x).length) P[n] = x; else delete P[n];
     if(!cpPersoEcrire(P)){ $("cpEdMsg").textContent = "Plus de place dans le navigateur pour les photos : retire une photo d'un autre e-boy."; return; }
     cpSon("choisi"); cpEditFin(n);
   };
@@ -594,7 +625,7 @@ function cpTouches(e){
   if(!CP.ouvert) return;
   if(CP.edition){
     if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); cpEditFin(CP.edition); return; }
-    if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)){ e.stopPropagation(); if(e.key==="Enter"){ e.preventDefault(); $("cpEdOk").click(); } return; }
+    if(e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)){ e.stopPropagation(); if(e.key==="Enter" && e.target.tagName==="INPUT"){ e.preventDefault(); $("cpEdOk").click(); } return; }
     if(e.key==="Backspace" || /^Arrow/.test(e.key)) return;
   }
   if(e.key==="Escape" || e.key==="Backspace"){ e.preventDefault(); e.stopPropagation(); cpFermer(); return; }

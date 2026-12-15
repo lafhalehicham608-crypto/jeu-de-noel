@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"125", date:"15 décembre", titre:"E-boys : tout est modifiable (temporaire)", img:"",
+    points:["« ✏️ Modifier » permet maintenant de tout changer : prénom, pseudo, âge, ville, type, titre",
+            "Aussi sa phrase, son coup spécial, son statut, sa rareté et ses 4 stats",
+            "« Tout remettre comme à l'origine » efface les modifs d'un e-boy"] },
   { v:"124", date:"15 décembre", titre:"E-boys : prénom et photo modifiables (temporaire)", img:"",
     points:["Dans le menu « + » de Lui, choisis un e-boy puis « ✏️ Modifier » sur sa photo",
             "Change son prénom, ajoute une photo (bouton ou Ctrl+V), et enregistre",

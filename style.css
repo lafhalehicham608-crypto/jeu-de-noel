@@ -1877,3 +1877,17 @@ img.cp-photo{width:100%;height:100%;object-fit:cover;object-position:50% 20%;dis
 .cp-ap-img button.cp-ed-ouvrir:hover,.cp-ap-img button.cp-ed-ouvrir:focus-visible{background:#e7c27d;color:#1a1206;outline:none}
 .cp-apercu.cp-edition{overflow-y:auto}
 .cp-apercu.cp-edition .cp-ap-img{max-height:34vh;aspect-ratio:4/5;margin:0 auto;width:auto}
+/* ✏️ TEMPORAIRE : formulaire complet d'un e-boy */
+.cp-ed-grille{display:grid;grid-template-columns:1fr 1fr;gap:.2em .6em}
+.cp-ed-grille .cp-ed-champ{margin:.25em 0}
+.cp-ed-champ.long{grid-column:1/-1}
+.cp-ed-champ input,.cp-ed-champ select,.cp-ed-champ textarea{font:700 clamp(13px,.95vw,17px)/1.25 var(--text);padding:.4em .55em;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;width:100%;box-sizing:border-box;resize:vertical}
+.cp-ed-champ input#cpEdNom{font-size:clamp(17px,1.35vw,24px);font-weight:800}
+.cp-ed-champ select option{background:#151020;color:#fff}
+.cp-ed-champ textarea:focus,.cp-ed-champ select:focus{outline:2px solid var(--bleu);border-color:var(--bleu)}
+.cp-ed-sous{margin:.6em 0 0;font:800 clamp(11px,.8vw,14px)/1.2 var(--text);color:#e7c27d;text-transform:uppercase;letter-spacing:.06em}
+.cp-ed-fin{position:sticky;bottom:-1px;padding:.5em 0;background:linear-gradient(transparent,rgba(12,9,20,.96) 30%);z-index:2}
+.cp-apercu.cp-edition .cp-ap-img{max-height:24vh}
+.cp-stat.chance em{white-space:nowrap}
+.cp-ed-fin{align-items:stretch}
+.cp-ed-fin > *{margin:0}
