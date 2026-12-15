@@ -2,6 +2,11 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"118", date:"15 décembre", titre:"Choix des personnages, façon jeu vidéo 🎮", img:"",
+    points:["Accueil « Personnages » : une fiche P1 / P2 pour chacun, avec stats et « VS »",
+            "Le « + » à côté de chaque perso permet d'en choisir un autre… enfin, essayez",
+            "Côté Lui : un menu de 100 e-boys avec raretés, filtres et « Au hasard »",
+            "Les infos de la fiche d'Elle s'ouvrent avec le code d'accès"] },
   { v:"117", date:"15 décembre", titre:"Le lecteur de musique, partout", img:"",
     points:["Une pastille musique en bas à gauche de la télé (en haut à gauche sur les téléphones), sur tous les écrans",
             "Un appui : pochette, titre, artiste, Pause, Suivant, volume − / +, Muet et Auto",
