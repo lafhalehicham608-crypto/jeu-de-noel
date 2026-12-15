@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"124", date:"15 décembre", titre:"E-boys : prénom et photo modifiables (temporaire)", img:"",
+    points:["Dans le menu « + » de Lui, choisis un e-boy puis « ✏️ Modifier » sur sa photo",
+            "Change son prénom, ajoute une photo (bouton ou Ctrl+V), et enregistre",
+            "Les modifs restent sur l'appareil où tu les fais"] },
   { v:"123", date:"15 décembre", titre:"Musique de fond : Spotify uniquement", img:"",
     points:["Plus de YouTube en fond : c'est la playlist Spotify ou rien",
             "Pas de son ? Banque à gages › Musique de fond › « Connecter Spotify » sur la télé",

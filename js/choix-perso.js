@@ -84,6 +84,93 @@ var CP_HAUTS = ["#141418","#2b2b35","#6b6f7a","#8e7cc3","#c9b79c","#2f6b4f","#9b
 var CP_BAS = ["#1c2b4a","#121317","#3d4a5e","#a08b6a","#5b5e64","#2a2a2a","#556b2f"];
 var CP_CHAUSS = ["#f4f4f4","#121212","#c0392b","#e7c27d","#3a6ea5","#f4f4f4"];
 
+/* ---------- ✏️ TEMPORAIRE : modifier soi-même les e-boys (prénom, photo) ----------
+   Demandé le 15 décembre 2026, pour une période temporaire. Dans le menu des e-boys, l'aperçu a un
+   bouton « ✏️ Modifier ». Les modifs restent dans CE navigateur (localStorage "jdn-eboys-perso") :
+   rien n'est envoyé en ligne ni écrit dans le dépôt public.
+   Pour retirer : CP_EDIT_ON = false (les e-boys reviennent comme à l'origine), ou supprimer ce bloc. */
+var CP_EDIT_ON = true;
+function cpSlug(s){ return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9_.]/g,""); }
+function cpPersoLire(){ try{ return JSON.parse(localStorage.getItem("jdn-eboys-perso")||"{}")||{}; }catch(e){ return {}; } }
+function cpPersoEcrire(x){ try{ localStorage.setItem("jdn-eboys-perso", JSON.stringify(x)); return true; }catch(e){ return false; } }
+function cpPersoAppliquer(liste){
+  if(!CP_EDIT_ON) return;
+  var P = cpPersoLire();
+  liste.forEach(function(e){
+    var p = P[e.n]; if(!p) return;
+    e.nomOrigine = e.nom;
+    if(p.nom){ e.nom = p.nom; e.pseudo = "@"+(cpSlug(p.nom)||"eboy")+e.suf; }
+    if(p.photo) e.photo = p.photo;
+  });
+}
+/* photo choisie → petite image carrée (pour ne pas remplir la mémoire du navigateur) */
+function cpPhotoReduire(fichier){
+  return new Promise(function(ok, ko){
+    if(!fichier || !/^image\//.test(fichier.type)) return ko(new Error("pas une image"));
+    var url = URL.createObjectURL(fichier), im = new Image();
+    im.onload = function(){
+      var cote = 360, c = document.createElement("canvas"); c.width = cote; c.height = Math.round(cote*1.25);
+      var x = c.getContext("2d"), k = Math.max(c.width/im.width, c.height/im.height), w = im.width*k, h = im.height*k;
+      x.fillStyle = "#111"; x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(im, (c.width-w)/2, Math.min(0, (c.height-h)*0.25), w, h);
+      URL.revokeObjectURL(url); ok(c.toDataURL("image/jpeg", 0.8));
+    };
+    im.onerror = function(){ URL.revokeObjectURL(url); ko(new Error("image illisible")); };
+    im.src = url;
+  });
+}
+function cpEditer(n){
+  var a = $("cpApercu"), e = cpEboys()[n-1]; if(!a || !e) return;
+  var photo = e.photo || "", orig = e.nomOrigine || e.nom;
+  CP.edition = n;
+  a.className = "cp-apercu r"+e.rar+" cp-edition";
+  a.innerHTML = '<p class="cp-edit-tag">✏️ Modification temporaire · #'+("00"+n).slice(-3)+'</p>'
+    + '<div class="cp-ap-img" id="cpEdImg"></div>'
+    + '<label class="cp-ed-champ">Prénom<input id="cpEdNom" maxlength="20" autocomplete="off" spellcheck="false"></label>'
+    + '<div class="cp-ed-ligne"><label class="cp-ed-btn plein" tabindex="0">📷 Choisir une photo<input type="file" accept="image/*" id="cpEdFichier" hidden></label>'
+    + '<button type="button" class="cp-ed-btn" id="cpEdSansPhoto">Retirer la photo</button></div>'
+    + '<p class="cp-ed-aide">Astuce : tu peux aussi copier une image et faire Ctrl+V ici.</p>'
+    + '<p class="cp-ed-msg" id="cpEdMsg"></p>'
+    + '<div class="cp-ed-ligne"><button type="button" class="plein cp-go" id="cpEdOk">Enregistrer</button><button type="button" class="cp-ed-btn" id="cpEdAnnuler">Annuler</button></div>'
+    + '<button type="button" class="cp-ed-lien" id="cpEdOrigine">Remettre comme à l\'origine ('+orig+')</button>';
+  $("cpEdNom").value = e.nom;
+  function apercu(){
+    $("cpEdImg").innerHTML = photo ? '<img class="cp-buste cp-photo" src="'+photo+'" alt="">' : cpDessin(Object.assign({}, e, {photo:""}), true);
+    $("cpEdSansPhoto").disabled = !photo;
+  }
+  function charger(f){
+    $("cpEdMsg").textContent = "Chargement de la photo…";
+    cpPhotoReduire(f).then(function(d){ photo = d; apercu(); $("cpEdMsg").textContent = "Photo prête : appuie sur Enregistrer."; },
+                           function(){ $("cpEdMsg").textContent = "Cette image n'a pas pu être lue. Essaie une autre (JPG, PNG…)."; });
+  }
+  apercu();
+  $("cpEdFichier").onchange = function(){ if(this.files && this.files[0]) charger(this.files[0]); this.value = ""; };
+  a.onpaste = function(ev){
+    var it = Array.prototype.filter.call((ev.clipboardData||{}).items||[], function(x){ return x.type && x.type.indexOf("image/")===0; })[0];
+    if(it){ ev.preventDefault(); charger(it.getAsFile()); }
+  };
+  $("cpEdSansPhoto").onclick = function(){ photo = ""; apercu(); $("cpEdMsg").textContent = ""; };
+  $("cpEdAnnuler").onclick = function(){ cpEditFin(n); };
+  $("cpEdOrigine").onclick = function(){ var P = cpPersoLire(); delete P[n]; cpPersoEcrire(P); cpSon("ok"); cpEditFin(n); };
+  $("cpEdOk").onclick = function(){
+    var nom = $("cpEdNom").value.replace(/[<>&"\\{}]/g, "").replace(/\s+/g, " ").trim().slice(0, 20);
+    if(!nom){ $("cpEdMsg").textContent = "Il faut un prénom."; $("cpEdNom").focus(); return; }
+    var P = cpPersoLire(), x = {};
+    if(nom!==orig) x.nom = nom;
+    if(photo) x.photo = photo;
+    if(x.nom || x.photo) P[n] = x; else delete P[n];
+    if(!cpPersoEcrire(P)){ $("cpEdMsg").textContent = "Plus de place dans le navigateur pour les photos : retire une photo d'un autre e-boy."; return; }
+    cpSon("choisi"); cpEditFin(n);
+  };
+  setTimeout(function(){ try{ $("cpEdNom").focus(); $("cpEdNom").select(); }catch(x){} }, 30);
+}
+function cpEditFin(n){
+  CP.edition = 0; CP_EBOYS = null;
+  var a = $("cpApercu"); if(a) a.onpaste = null;
+  CP.curseur = n; cpRemplirGrille();
+  if(CP.lui===n) cpRendreFiches();
+}
+
 /* ---------- Les 100 e-boys ---------- */
 var CP_EBOYS = null;
 function cpEboys(){
@@ -96,7 +183,7 @@ function cpEboys(){
     var e = {
       n:i+1, nom:nom, rar:rar,
       titre:rar===3 ? CP_TITRES[[13,47,88].indexOf(i)] : "",
-      pseudo:"@"+nom.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"")+cpPick(r, CP_SUFFIXES),
+      suf:cpPick(r, CP_SUFFIXES),
       age:cpEntre(r, 19, 29), ville:cpPick(r, CP_VILLES), type:t[0], ic:t[1], phrase:cpPick(r, t[2]), coup:t[3],
       statut:cpPick(r, CP_STATUTS),
       stats:[["Rizz", rar===3 ? cpEntre(r,90,99) : cpEntre(r, 25+rar*15, 70+rar*10)], ["Drip", rar===3 ? cpEntre(r,92,99) : cpEntre(r, 20+rar*15, 72+rar*9)],
@@ -109,8 +196,10 @@ function cpEboys(){
       bouche:cpEntre(r, 0, 3), yeux:cpEntre(r, 0, 2), numero:cpEntre(r, 1, 99)
     };
     if(e.chapeau===1 && e.coif===7) e.coif = 0;
+    e.pseudo = "@"+cpSlug(nom)+e.suf;
     out.push(e);
   }
+  cpPersoAppliquer(out);
   CP_EBOYS = out;
   return out;
 }
@@ -123,6 +212,7 @@ function cpOmbre(c, k){ /* assombrit une couleur #rrggbb */
   return "#"+((1<<24) + (f(n>>16)<<16) + (f((n>>8)&255)<<8) + f(n&255)).toString(16).slice(1);
 }
 function cpDessin(e, buste){
+  if(e.photo) return '<img class="'+(buste ? "cp-buste cp-photo" : "acc-eboy acc-eboy-photo")+'" src="'+e.photo+'" alt="">';
   var id = "cp"+(++cpNumSvg), o = [], s = e.peau, h = e.cheveux, hc = e.cHaut, hc2 = e.cHaut2, sOmb = cpOmbre(s, .82);
   o.push('<svg class="'+(buste ? "cp-buste" : "acc-eboy")+'" viewBox="'+(buste ? "28 0 144 160" : "0 0 200 600")+'" preserveAspectRatio="'+(buste ? "xMidYMid slice" : "xMidYMax meet")+'" aria-hidden="true">');
   o.push('<defs><clipPath id="'+id+'"><path d="'+CP_SIL+'"/></clipPath>'
@@ -346,7 +436,7 @@ function cpSon(t){
 /* ---------- Côté Elle : il n'y en a qu'une ---------- */
 function cpFermer(){
   var z = $("cpEcran"); if(z) z.remove();
-  CP.ouvert = "";
+  CP.ouvert = ""; CP.edition = 0;
   document.removeEventListener("keydown", cpTouches, true);
 }
 function cpCouche(classe, html){
@@ -407,6 +497,7 @@ function cpOuvrirLui(){
     +       '<button type="button" data-f="tous">Tous</button><button type="button" data-f="3">Légendaires</button><button type="button" data-f="2">Épiques</button><button type="button" data-f="1">Rares</button><button type="button" data-f="0">Communs</button>'
     +       '<button type="button" class="cp-hasard" id="cpHasard">🎲 Au hasard</button>'
     +       '<span class="cp-compte">100 affichés · <b>900</b> encore dans ses demandes de messages</span>'
+    +       (CP_EDIT_ON ? '<span class="cp-edit-badge" title="Modification temporaire">✏️ Prénoms et photos modifiables</span>' : '')
     +     '</div>'
     +     '<div class="cp-grille" id="cpGrille"></div>'
     +   '</div>'
@@ -444,7 +535,7 @@ function cpViser(n, focus, sansSon){
   g.querySelectorAll(".cp-tuile").forEach(function(t){ t.classList.toggle("vise", +t.getAttribute("data-n")===n); });
   var t = g.querySelector('[data-n="'+n+'"]');
   if(t && focus){ if(document.activeElement!==t) t.focus({preventScroll:true}); t.scrollIntoView({block:"nearest"}); }
-  cpApercu(n);
+  if(!CP.edition) cpApercu(n);
 }
 function cpApercu(n){
   var a = $("cpApercu"); if(!a) return;
@@ -460,7 +551,8 @@ function cpApercu(n){
   } else {
     var e = cpEboys()[n-1], rar = CP_RARETES[e.rar];
     a.className = "cp-apercu r"+e.rar;
-    a.innerHTML = '<div class="cp-ap-img">'+cpDessin(e, true)+'<span class="cp-rar">'+rar[1]+'</span></div>'
+    a.innerHTML = '<div class="cp-ap-img">'+cpDessin(e, true)+'<span class="cp-rar">'+rar[1]+'</span>'
+      + (CP_EDIT_ON ? '<button type="button" class="cp-ed-ouvrir" id="cpEdit" title="Modifier le prénom et la photo">✏️ Modifier</button>' : '') + '</div>'
       + '<p class="cp-ap-nom">'+e.nom+(e.titre ? ' <small>'+e.titre+'</small>' : '')+'</p>'
       + '<p class="cp-ap-sous">'+e.pseudo+' · '+e.age+' ans · '+e.ville+'</p>'
       + '<p class="cp-ap-type">'+e.ic+' '+e.type+'</p>'
@@ -468,10 +560,12 @@ function cpApercu(n){
       + '<p class="cp-ap-coup"><span>Coup spécial</span> '+e.coup+'</p>'
       + '<div class="cp-stats">'+cpBarres(e.stats)+'</div>'
       + '<p class="cp-ap-statut">Statut : '+e.statut+'</p>'
-      + '<button type="button" class="plein cp-go" id="cpGo">Choisir '+e.nom+'</button>';
+      + '<button type="button" class="plein cp-go" id="cpGo">Choisir '+e.nom+'</button>'
+
   }
   a.innerHTML = cpT(a.innerHTML);
   $("cpGo").onclick = function(){ cpConfirmer(n); };
+  if($("cpEdit")) $("cpEdit").onclick = function(){ cpSon("ok"); cpEditer(n); };
 }
 function cpHasard(){
   var g = $("cpGrille"); if(!g) return;
@@ -498,6 +592,11 @@ function cpConfirmer(n){
 /* ---------- Clavier / télécommande ---------- */
 function cpTouches(e){
   if(!CP.ouvert) return;
+  if(CP.edition){
+    if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); cpEditFin(CP.edition); return; }
+    if(e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)){ e.stopPropagation(); if(e.key==="Enter"){ e.preventDefault(); $("cpEdOk").click(); } return; }
+    if(e.key==="Backspace" || /^Arrow/.test(e.key)) return;
+  }
   if(e.key==="Escape" || e.key==="Backspace"){ e.preventDefault(); e.stopPropagation(); cpFermer(); return; }
   if(CP.ouvert!=="lui") return;
   var g = $("cpGrille"); if(!g) return;

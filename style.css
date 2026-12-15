@@ -1851,3 +1851,29 @@ html[data-accueil="2"] .cp-fiche button.cp-qual-x{width:1.9em;height:1.9em;paddi
 /* pendant qu'un code de connexion est affiché (quelques secondes), les fiches se compactent */
 html[data-accueil="2"] #accueil:has(.code-val:not([hidden])) .cp-fiche button.cp-qual-btn{display:none}
 html[data-accueil="2"] #accueil:has(.code-val:not([hidden])) .cp-desc{-webkit-line-clamp:2;min-height:0}
+/* ✏️ TEMPORAIRE : modification des e-boys (prénom, photo) dans le menu de Lui */
+.cp-edit-badge{margin-left:auto;padding:.3em .8em;border-radius:999px;border:1px dashed #e7c27d;color:#e7c27d;font:700 clamp(11px,.8vw,14px)/1.2 var(--text);white-space:nowrap}
+.cp-apercu button.cp-ed-lien{background:none;border:0;box-shadow:none;padding:.35em 0;color:#e7c27d;font:700 clamp(12px,.85vw,15px)/1.2 var(--text);text-transform:none;letter-spacing:.02em;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.cp-apercu button.cp-ed-lien:hover,.cp-apercu button.cp-ed-lien:focus-visible{color:#fff;outline:none}
+.cp-apercu .cp-ed-ouvrir{margin-top:.2em}
+.cp-edit-tag{margin:0 0 .4em;font:800 clamp(12px,.85vw,15px)/1.2 var(--text);color:#e7c27d;letter-spacing:.06em;text-transform:uppercase}
+.cp-ed-champ{display:flex;flex-direction:column;gap:.3em;margin:.7em 0 .5em;font:700 clamp(12px,.85vw,15px)/1.2 var(--text);color:rgba(255,255,255,.7)}
+.cp-ed-champ input{font:800 clamp(18px,1.5vw,26px)/1.2 var(--text);padding:.4em .6em;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;width:100%;box-sizing:border-box}
+.cp-ed-champ input:focus{outline:2px solid var(--bleu);border-color:var(--bleu)}
+.cp-ed-ligne{display:flex;gap:.5em;flex-wrap:wrap;margin:.35em 0}
+.cp-ed-ligne > *{flex:1 1 auto}
+.cp-ed-btn{display:inline-flex;align-items:center;justify-content:center;padding:.55em .9em;border-radius:12px;font:700 clamp(12px,.85vw,15px)/1.2 var(--text);cursor:pointer;
+  border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:#fff;text-transform:none;letter-spacing:0}
+label.cp-ed-btn.plein{background:var(--bleu);border-color:var(--bleu);color:#061224}
+.cp-ed-btn:disabled{opacity:.4;cursor:default}
+.cp-ed-aide{margin:.2em 0;font-size:clamp(11px,.75vw,13px);color:rgba(255,255,255,.5)}
+.cp-ed-msg{min-height:1.2em;margin:.2em 0;font:700 clamp(12px,.85vw,15px)/1.3 var(--text);color:#e7c27d}
+img.cp-photo{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.cp-slot img.cp-photo{position:static;left:auto;top:auto;width:100%;height:100%;max-width:100%}
+.acc-perso img.acc-eboy-photo{height:auto;max-height:78%;width:auto;max-width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:22px;
+  border:2px solid color-mix(in srgb,var(--bleu) 70%,#fff);box-shadow:0 0 30px color-mix(in srgb,var(--bleu) 45%,transparent);margin-bottom:6%}
+.cp-ap-img button.cp-ed-ouvrir{position:absolute;top:.6em;right:.6em;z-index:3;padding:.45em .8em;border-radius:999px;border:1px solid #e7c27d;background:rgba(10,8,16,.8);color:#e7c27d;
+  font:800 clamp(12px,.85vw,15px)/1 var(--text);text-transform:none;letter-spacing:.02em;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.cp-ap-img button.cp-ed-ouvrir:hover,.cp-ap-img button.cp-ed-ouvrir:focus-visible{background:#e7c27d;color:#1a1206;outline:none}
+.cp-apercu.cp-edition{overflow-y:auto}
+.cp-apercu.cp-edition .cp-ap-img{max-height:34vh;aspect-ratio:4/5;margin:0 auto;width:auto}
