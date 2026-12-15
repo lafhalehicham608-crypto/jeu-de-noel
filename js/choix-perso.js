@@ -239,7 +239,8 @@ function cpConstruireFiches(){
   z.innerHTML = '<span class="cp-zone b" aria-hidden="true"></span><span class="cp-zone v" aria-hidden="true"></span>'
     + '<button type="button" class="cp-change b" id="cpChangeB" data-cp="b"></button>'
     + '<div class="cp-fiche b" id="cpFicheB"></div><div class="cp-vs" aria-hidden="true">VS</div><div class="cp-fiche v" id="cpFicheV"></div>'
-    + '<button type="button" class="cp-change v" id="cpChangeV" data-cp="v"></button>';
+    + '<button type="button" class="cp-change v" id="cpChangeV" data-cp="v"></button>'
+    + '<button type="button" class="cp-lock b" id="cpLockB" data-cp="b"></button><button type="button" class="cp-lock v" id="cpLockV" data-cp="v"></button>';
   $("accueil").appendChild(z);
   cpRendreFiches();
 }
@@ -262,8 +263,36 @@ var CP_CHANGE_NOTE = {b:"Attention : ça revient à choisir un autre mec pour {F
 function cpChangeHtml(side){
   return cpT('<span class="cp-change-plus" aria-hidden="true">+</span><span class="cp-change-titre">Changer de perso</span><span class="cp-change-note">'+CP_CHANGE_NOTE[side]+'</span>');
 }
+/* « Choisir » sous chaque perso : on verrouille ce perso, et son nom devient le prénom du joueur (plus besoin de le taper) */
+var CP_LOCK = {b:false, v:false};
+try{ var cpL = JSON.parse(localStorage.getItem("jdn-lock") || "{}"); CP_LOCK.b = !!cpL.b; CP_LOCK.v = !!cpL.v; }catch(e){}
+function cpNomPerso(side){ if(side==="b"){ var e = cpEboyChoisi(); return e ? e.nom : CP_FICHES.b.nom; } return CP_FICHES.v.nom; }
+function cpLockHtml(side){
+  return CP_LOCK[side]
+    ? '<span class="cp-lock-ok">✓</span><span class="cp-lock-txt"><b>'+cpNomPerso(side)+'</b><small>verrouillé</small></span>'
+    : '<span class="cp-lock-txt"><b>Choisir</b><small>'+cpNomPerso(side)+'</small></span>';
+}
+function cpVerrouiller(side){
+  CP_LOCK[side] = !CP_LOCK[side];
+  try{ localStorage.setItem("jdn-lock", JSON.stringify(CP_LOCK)); }catch(e){}
+  cpSon(CP_LOCK[side] ? "choisi" : "bouge");
+  cpRendreFiches();
+  if(CP_LOCK[side]){ var f = $(side==="b" ? "cpFicheB" : "cpFicheV"); if(f){ f.classList.remove("flash"); void f.offsetWidth; f.classList.add("flash"); } }
+}
+/* noms des persos verrouillés (seulement sur l'accueil « Personnages ») */
+function cpNomsVerrouilles(){
+  if(document.documentElement.getAttribute("data-accueil")!=="2" || (!CP_LOCK.b && !CP_LOCK.v)) return null;
+  return {b:CP_LOCK.b ? cpNomPerso("b").slice(0,16) : "", v:CP_LOCK.v ? cpNomPerso("v").slice(0,16) : ""};
+}
 function cpRendreFiches(){
   if(!$("cpFiches")) return;
+  ["b","v"].forEach(function(side){
+    var k = side==="b" ? "B" : "V", bt = $("cpLock"+k);
+    bt.innerHTML = cpLockHtml(side); bt.classList.toggle("on", CP_LOCK[side]);
+    bt.onclick = function(){ cpVerrouiller(side); };
+    $("cpFiche"+k).classList.toggle("lock", CP_LOCK[side]);
+    var col = document.querySelector(".acc-perso."+side); if(col) col.classList.toggle("lock", CP_LOCK[side]);
+  });
   $("cpFicheB").innerHTML = cpFicheHtml("b");
   $("cpFicheV").innerHTML = cpFicheHtml("v");
   $("cpChangeB").innerHTML = cpChangeHtml("b");
@@ -463,5 +492,20 @@ function cpTouches(e){
 }
 
 if(!estManette){ cpConstruireFiches(); cpOuvrirPack(); }
+/* JOUER : si les persos sont verrouillés, leurs noms remplacent la saisie des prénoms */
+if(!estManette && $("btnJouer")){
+  var cpJouer0 = $("btnJouer").onclick;
+  $("btnJouer").onclick = function(){
+    var n = cpNomsVerrouilles();
+    if(n){ if(n.b) $("nomB").value = n.b; if(n.v) $("nomV").value = n.v; }
+    if(n && n.b && n.v){
+      S.prets = {b:false, v:false};
+      majNoms(); montrer("modes");
+      if(typeof diffuser==="function") diffuser();
+      return;
+    }
+    return cpJouer0 ? cpJouer0.apply(this, arguments) : undefined;
+  };
+}
 /* le code peut être entré plus tard : on ouvre la fiche dès que la clé arrive */
 if(typeof appliquerCle==="function"){ var cpAppliquerCle0 = appliquerCle; appliquerCle = function(h){ var r = cpAppliquerCle0.apply(this, arguments); CP_PACK_OUVERT = false; cpOuvrirPack(); return r; }; }

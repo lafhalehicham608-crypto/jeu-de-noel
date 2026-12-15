@@ -1736,8 +1736,8 @@ html[data-visuel="2"] .cp-ecran button.cp-tuile,.cp-ecran button.cp-tuile{--r:#6
 html[data-accueil="2"] #accueil{--fw:clamp(230px,18vw,390px);--pw:clamp(104px,9vw,190px);
   display:grid;justify-content:stretch;align-content:stretch;
   grid-template-columns:var(--pw) minmax(0,1fr) var(--fw) auto var(--fw) minmax(0,1fr) var(--pw);
-  grid-template-rows:minmax(min-content,1fr) auto auto auto minmax(0,.5fr) auto auto;
-  grid-template-areas:". pb eye eye eye pv ." ". pb titre titre titre pv ." ". pb jouer jouer jouer pv ." ". pb etat etat etat pv ." ". pb . . . pv ." "plb pb fb vs fv pv plv" "qb qb pied pied pied qv qv";
+  grid-template-rows:minmax(min-content,1fr) auto auto auto minmax(0,.5fr) auto auto auto;
+  grid-template-areas:". pb eye eye eye pv ." ". pb titre titre titre pv ." ". pb jouer jouer jouer pv ." ". pb etat etat etat pv ." ". pb . . . pv ." "plb pb fb vs fv pv plv" ". lkb . . . lkv ." "qb qb pied pied pied qv qv";
   column-gap:clamp(8px,1.1vw,22px);align-items:center;justify-items:center;
   padding:clamp(16px,3.5vh,56px) clamp(16px,2vw,44px) calc(max(20px,env(safe-area-inset-bottom,0px)) + clamp(13px,1.15vw,18px)*3.1 + 16px)}
 html[data-accueil="2"] #accueil.screen{row-gap:clamp(6px,1.4vh,18px)}
@@ -1794,8 +1794,8 @@ html[data-accueil="2"] #accueil .code-val{max-width:100%;box-sizing:border-box;w
 /* écran plutôt haut que large (fenêtre étroite) : les persos passent sous le titre */
 @media (max-aspect-ratio:5/4){
   html[data-accueil="2"] #accueil{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr) auto;
-    grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto auto;
-    grid-template-areas:"eye eye eye eye" "titre titre titre titre" "jouer jouer jouer jouer" "etat etat etat etat" "pb pb pv pv" "plb fb fv plv" "qb qb qv qv" "pied pied pied pied"}
+    grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto auto auto;
+    grid-template-areas:"eye eye eye eye" "titre titre titre titre" "jouer jouer jouer jouer" "etat etat etat etat" "pb pb pv pv" "lkb lkb lkv lkv" "plb fb fv plv" "qb qb qv qv" "pied pied pied pied"}
   html[data-accueil="2"] .cp-zone,html[data-accueil="2"] .cp-vs,html[data-accueil="2"] .cp-fiche::before,.cp-change-note{display:none}
   html[data-accueil="2"] .acc-perso.b,html[data-accueil="2"] .acc-perso.v{justify-content:center}
 }
@@ -1803,3 +1803,31 @@ html[data-accueil="2"] #accueil .code-val{max-width:100%;box-sizing:border-box;w
   html[data-accueil="2"] #accueil{--pw:clamp(70px,7vw,96px)}
   .cp-change-note{display:none}
 }
+/* les fiches sont dans un conteneur qui laisse passer les clics : les boutons doivent les reprendre */
+html[data-accueil="2"] .cp-change,html[data-accueil="2"] .cp-lock,html[data-accueil="2"] .cp-fiche{pointer-events:auto}
+/* « Choisir » sous chaque perso : verrouille le perso, son nom devient le prénom du joueur */
+.cp-lock{display:none}
+html[data-accueil="2"] .cp-lock{--c:var(--bleu);position:relative;z-index:2;display:inline-flex;align-items:center;gap:.6em;margin:0;cursor:pointer;
+  padding:.5em 1.4em;border-radius:999px;font:inherit;font-size:clamp(13px,1.05vw,19px);letter-spacing:.04em;text-transform:none;white-space:nowrap;max-width:100%;box-sizing:border-box;
+  color:#1a1206;background:linear-gradient(180deg,#f3d38a,#c9a24a);border:0;box-shadow:0 6px 20px rgba(0,0,0,.4),0 0 0 2px rgba(243,211,122,.25);transition:transform .15s,box-shadow .15s}
+html[data-accueil="2"] .cp-lock.b{grid-area:lkb}
+html[data-accueil="2"] .cp-lock.v{--c:var(--violet);grid-area:lkv}
+html[data-accueil="2"] .cp-lock:hover,html[data-accueil="2"] .cp-lock:focus-visible{transform:scale(1.06);box-shadow:0 8px 26px rgba(0,0,0,.45),0 0 22px rgba(243,211,122,.55);outline:none}
+.cp-lock-txt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;text-align:left}
+.cp-lock-txt b{font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.cp-lock-txt small{font-size:.72em;font-weight:600;opacity:.75}
+html[data-accueil="2"] .cp-lock.on{color:#fff;background:color-mix(in srgb,var(--c) 30%,rgba(10,8,18,.85));box-shadow:0 0 0 2px var(--c),0 0 26px color-mix(in srgb,var(--c) 55%,transparent)}
+html[data-accueil="2"] .cp-lock.on .cp-lock-txt b{letter-spacing:.04em;text-transform:none;font-size:1.15em}
+.cp-lock-ok{display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--c);color:#0a0812;font-weight:900}
+/* perso verrouillé : il s'allume, sa fiche passe en or */
+html[data-accueil="2"] .acc-perso.lock img,html[data-accueil="2"] .acc-perso.lock svg{filter:saturate(1.05) brightness(1.04) drop-shadow(0 0 24px color-mix(in srgb,var(--c) 60%,transparent))}
+html[data-accueil="2"] .acc-perso.lock .acc-socle{opacity:1}
+html[data-accueil="2"] .acc-perso.lock .acc-socle::after{opacity:1}
+html[data-accueil="2"] .cp-fiche.lock{border-color:#e7c27d;box-shadow:0 0 0 1px #e7c27d,0 0 30px rgba(231,194,125,.35),0 14px 40px rgba(0,0,0,.45)}
+html[data-accueil="2"] .cp-fiche.lock .cp-choisir::after{content:" · verrouillé ✓";color:#e7c27d}
+html[data-accueil="2"] .cp-fiche.flash{animation:cpFlash .6s ease-out}
+@keyframes cpFlash{0%{filter:brightness(2.2)}100%{filter:none}}
+/* un peu plus compact pour que tout tienne même persos verrouillés + codes ouverts */
+html[data-accueil="2"] .cp-lock{padding:.38em 1.2em;font-size:clamp(12px,.95vw,18px)}
+html[data-accueil="2"] #accueil.screen > .titre{font-size:min(9.5vw,13.2vh)}
+html[data-accueil="2"] #accueil:has(.code-val:not([hidden])) .cp-lock-txt small{display:none}

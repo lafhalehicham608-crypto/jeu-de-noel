@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"121", date:"15 décembre", titre:"« Choisir » son perso : plus besoin de taper son prénom", img:"",
+    points:["Un bouton « Choisir » sous chaque personnage : il se verrouille, s'allume et sa fiche passe en or",
+            "Les deux persos choisis : JOUER lance directement la partie avec leurs noms",
+            "Les boutons « + Changer de perso » marchent de nouveau"] },
   { v:"120", date:"15 décembre", titre:"Accueil « Personnages » : chaque fiche à côté de son perso", img:"",
     points:["La fiche de chacun est collée à son personnage, reliée par une bande à sa couleur",
             "Un gros « + » sur le côté pour changer de perso… avec un petit avertissement",
