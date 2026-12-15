@@ -138,7 +138,7 @@ function cpEditer(n){
     + '<div class="cp-ap-img" id="cpEdImg"></div>'
     + '<div class="cp-ed-ligne"><label class="cp-ed-btn plein" tabindex="0">📷 Choisir une photo<input type="file" accept="image/*" id="cpEdFichier" hidden></label>'
     + '<button type="button" class="cp-ed-btn" id="cpEdSansPhoto">Retirer la photo</button></div>'
-    + '<p class="cp-ed-aide">Astuce : tu peux aussi copier une image et faire Ctrl+V ici.</p>'
+    + '<p class="cp-ed-aide">Ou : clic droit sur une image › « Copier l\'image », puis Ctrl+V (marche aussi avec un lien d\'image).</p>'
     + '<div class="cp-ed-grille">'
     + champ("cpEdNom", "Prénom", 20, e.nom)
     + champ("cpEd_pseudo", "Pseudo", 24, e.pseudo);
@@ -165,9 +165,29 @@ function cpEditer(n){
   }
   apercu();
   $("cpEdFichier").onchange = function(){ if(this.files && this.files[0]) charger(this.files[0]); this.value = ""; };
-  a.onpaste = function(ev){
-    var it = Array.prototype.filter.call((ev.clipboardData||{}).items||[], function(x){ return x.type && x.type.indexOf("image/")===0; })[0];
-    if(it){ ev.preventDefault(); charger(it.getAsFile()); }
+  /* Ctrl+V n'importe où pendant la modification : une image copiée, ou un lien d'image */
+  CP.coller = function(ev){
+    var cd = ev.clipboardData; if(!cd) return;
+    var it = Array.prototype.filter.call(cd.items||[], function(x){ return x.kind==="file" && x.type && x.type.indexOf("image/")===0; })[0];
+    var f = it ? it.getAsFile() : (cd.files && cd.files[0] && /^image\//.test(cd.files[0].type) ? cd.files[0] : null);
+    if(f){ ev.preventDefault(); charger(f); return; }
+    var html = cd.getData("text/html")||"", txt = (cd.getData("text/plain")||"").trim();
+    var m = html.match(/<img[^>]+src=["']([^"']+)["']/i), url = m ? m[1].replace(/&amp;/g,"&") : "";
+    if(!url && /^(https?:\/\/\S+|data:image\/\S+)$/i.test(txt) && (/^data:image/i.test(txt) || /\.(jpe?g|png|webp|gif|avif)(\?|#|$)/i.test(txt) || !(ev.target && /^(INPUT|TEXTAREA)$/.test(ev.target.tagName)))) url = txt;
+    if(!url) return;   /* du texte normal : il se colle dans le champ comme d'habitude */
+    ev.preventDefault();
+    if(/^data:image/i.test(url)){ photo = url; apercu(); $("cpEdMsg").textContent = "Photo prête : appuie sur Enregistrer."; return; }
+    /* lien d'une image sur internet : on essaie de la réduire, sinon on garde le lien tel quel */
+    $("cpEdMsg").textContent = "Chargement de la photo…";
+    fetch(url, {mode:"cors"}).then(function(r){ if(!r.ok) throw 0; return r.blob(); })
+      .then(function(b){ return cpPhotoReduire(new File([b], "photo", {type:b.type||"image/jpeg"})); })
+      .then(function(d){ photo = d; apercu(); $("cpEdMsg").textContent = "Photo prête : appuie sur Enregistrer."; })
+      .catch(function(){
+        var im = new Image();
+        im.onload = function(){ photo = url.replace(/"/g, "%22").replace(/</g, "%3C"); apercu(); $("cpEdMsg").textContent = "Photo prête (lien internet) : appuie sur Enregistrer."; };
+        im.onerror = function(){ $("cpEdMsg").textContent = "Ce lien n'est pas une image. Fais clic droit sur l'image › « Copier l'image », puis Ctrl+V."; };
+        im.src = url;
+      });
   };
   $("cpEdSansPhoto").onclick = function(){ photo = ""; apercu(); $("cpEdMsg").textContent = ""; };
   $("cpEdAnnuler").onclick = function(){ cpEditFin(n); };
@@ -197,7 +217,7 @@ function cpEditer(n){
 }
 function cpEditFin(n){
   CP.edition = 0; CP_EBOYS = null;
-  var a = $("cpApercu"); if(a) a.onpaste = null;
+  CP.coller = null;
   CP.curseur = n; cpRemplirGrille();
   if(CP.lui===n) cpRendreFiches();
 }
@@ -465,9 +485,10 @@ function cpSon(t){
 }
 
 /* ---------- Côté Elle : il n'y en a qu'une ---------- */
+document.addEventListener("paste", function(ev){ if(CP.edition && CP.coller) CP.coller(ev); });
 function cpFermer(){
   var z = $("cpEcran"); if(z) z.remove();
-  CP.ouvert = ""; CP.edition = 0;
+  CP.ouvert = ""; CP.edition = 0; CP.coller = null;
   document.removeEventListener("keydown", cpTouches, true);
 }
 function cpCouche(classe, html){
@@ -547,14 +568,21 @@ function cpRemplirGrille(){
   if(CP.filtre==="tous") h.push('<button type="button" class="cp-tuile mythique'+(CP.lui ? "" : " pris")+'" data-n="0"><span class="cp-num">#000</span><span class="cp-tuile-img"><span class="cp-mini-q">?</span></span><span class="cp-tuile-nom">'+CP_FICHES.b.nom+'</span></button>');
   liste.forEach(function(e){
     if(CP.filtre!=="tous" && String(e.rar)!==CP.filtre) return;
-    h.push('<button type="button" class="cp-tuile r'+e.rar+(CP.lui===e.n ? " pris" : "")+'" data-n="'+e.n+'"><span class="cp-num">#'+("00"+e.n).slice(-3)+'</span><span class="cp-tuile-img">'+cpDessin(e, true)+'</span><span class="cp-tuile-nom">'+e.nom+'</span></button>');
+    h.push('<button type="button" class="cp-tuile r'+e.rar+(CP.lui===e.n ? " pris" : "")+'" data-n="'+e.n+'"><span class="cp-num">#'+("00"+e.n).slice(-3)+'</span><span class="cp-tuile-img">'+cpDessin(e, true)+'</span><span class="cp-tuile-nom">'+e.nom+'</span>'
+      + (CP_EDIT_ON ? '<span class="cp-tuile-ed" title="Modifier '+e.nom+'" aria-hidden="true">✏️</span>' : '') + '</button>');
   });
   g.innerHTML = h.join("");
   document.querySelectorAll("#cpFiltres [data-f]").forEach(function(b){ b.classList.toggle("actif", b.getAttribute("data-f")===CP.filtre); });
   g.querySelectorAll(".cp-tuile").forEach(function(t){
     t.onmouseenter = function(){ cpViser(+t.getAttribute("data-n"), false); };
     t.onfocus = function(){ cpViser(+t.getAttribute("data-n"), false); };
-    t.onclick = function(){ var n = +t.getAttribute("data-n"); if(CP.curseur===n) cpConfirmer(n); else cpViser(n, true); };
+    t.onclick = function(ev){
+      var n = +t.getAttribute("data-n");
+      /* ✏️ TEMPORAIRE : le crayon de la miniature ouvre directement la modification */
+      if(ev.target.closest(".cp-tuile-ed")){ ev.stopPropagation(); CP.edition = 0; cpViser(n, false, true); cpSon("ok"); cpEditer(n); return; }
+      if(CP.edition){ CP.edition = 0; CP.coller = null; cpViser(n, true); return; }
+      if(CP.curseur===n) cpConfirmer(n); else cpViser(n, true);
+    };
   });
   var dedans = g.querySelector('[data-n="'+CP.curseur+'"]') || g.querySelector(".cp-tuile");
   if(dedans) cpViser(+dedans.getAttribute("data-n"), true, true);
