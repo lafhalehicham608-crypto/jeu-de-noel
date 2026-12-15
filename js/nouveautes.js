@@ -2,6 +2,11 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"128", date:"16 décembre", titre:"Partie contre le CPU : plus de blocage", img:"",
+    points:["Le cadeau du gage s'ouvre à chaque fois sur le téléphone, même deux gages de suite",
+            "Quand le CPU perd, ton téléphone choisit pour lui : la partie ne reste plus bloquée",
+            "Le même mini-jeu ne tombe plus deux fois de suite",
+            "Sur le téléphone, la pastille musique ne cache plus « Arrêter le jeu »"] },
   { v:"127", date:"16 décembre", titre:"Le Joueur 1 a enfin un visage", img:"",
     points:["Sur l'accueil « Personnages », le Joueur 1 a maintenant sa propre image, en grand",
             "Les boutons « + Changer de perso » sont montés dans les coins du haut",

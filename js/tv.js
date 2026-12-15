@@ -271,6 +271,8 @@ function ampoules(fn){ Array.prototype.forEach.call($("roueSvg").querySelectorAl
 /* Tirage du mini-jeu : "shuffle" (les noms défilent puis se figent) ou "roue" (l'ancienne roue) */
 var TIRAGE_JEU = "shuffle";
 function roulette(exclure){
+  /* jamais deux fois de suite le même mini-jeu */
+  if(!exclure && S.dernierJeu) exclure = S.dernierJeu;
   if(TIRAGE_JEU==="shuffle"){ shuffleJeu(exclure); return; }
   $("roulette").classList.remove("mode-shuffle"); $("shuffle").hidden = true;
   montrer("roulette");
@@ -374,7 +376,7 @@ function fige(choix){
   }
   plus_tard(function(){ demarrer(JEUX[choix].id); }, 2100);
 }
-function demarrer(id){ if(id==="av") actionVerite(); else if(id==="pileface") pileFace(); else if(id==="paroles") paroles(); else if(id==="curling") curling(); else if(id==="blackjack") blackjack(); else if(id==="casino") casino(); else if(id==="reflexe") reflexe(); else if(id==="chrono") chrono(); else if(id==="course") course(); else if(id==="uno") uno(); else if(id==="duel") duel(); else if(id==="gp") grandprix(); else if(id==="rallye") rallye(); else if(id==="sumo") sumo(); else if(id==="dessin") dessin(); else if(id==="bombe") bombe(); else if(id==="quiz") quiz(); else if(id==="qui") qui(); else if(id==="mages") mages(); else carteHaute(); }
+function demarrer(id){ S.dernierJeu = id; if(id==="av") actionVerite(); else if(id==="pileface") pileFace(); else if(id==="paroles") paroles(); else if(id==="curling") curling(); else if(id==="blackjack") blackjack(); else if(id==="casino") casino(); else if(id==="reflexe") reflexe(); else if(id==="chrono") chrono(); else if(id==="course") course(); else if(id==="uno") uno(); else if(id==="duel") duel(); else if(id==="gp") grandprix(); else if(id==="rallye") rallye(); else if(id==="sumo") sumo(); else if(id==="dessin") dessin(); else if(id==="bombe") bombe(); else if(id==="quiz") quiz(); else if(id==="qui") qui(); else if(id==="mages") mages(); else carteHaute(); }
 
 /* ---------- Visuel : 1 (néon), 2 (nuit dorée), ou 3 (velours & gui) ---------- */
 function visuelActuel(){ return document.documentElement.getAttribute("data-visuel")||"2"; }

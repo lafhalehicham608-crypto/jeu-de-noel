@@ -83,7 +83,7 @@ function etat(){
   var pa = (S.ecran==="paroles" && U && U.id==="paroles") ? paResume() : null;
   var pf = (S.ecran==="pileface" && U && U.id==="pileface") ? pfResume() : null;
   var av = (S.ecran==="av" && U && U.id==="av") ? avResume() : null;
-  return {fond:fondResume(), attenteGage:S.ecran==="resultat" && !!S.attenteGage, blackjack:bjResume(), casino:csResume(), bombe:bm, curling:cu, paroles:pa, pileface:pf, av:av, dessin:ds, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, gs:(S.ecran==="gage" && S.gs) ? {etat:S.gs.etat, err:S.gs.err||""} : null, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null, gtexte:S.ecran==="gage" ? String(S.gtexte||"") : "", gniveau:S.ecran==="gage" ? S.gniveau||null : null};
+  return {fond:fondResume(), attenteGage:S.ecran==="resultat" && !!S.attenteGage, blackjack:bjResume(), casino:csResume(), bombe:bm, curling:cu, paroles:pa, pileface:pf, av:av, dessin:ds, mages:mg, v:VERSION_SITE, ecran:S.ecran, phase:S.jeu?S.jeu.phase:null, perdant:S.perdant, cpu:S.cpu||null, visuel:visuelActuel(), noms:S.noms, prets:S.prets||{b:false,v:false}, fait:S.fait, manche:S.manche, uno:u, quiz:qz, qui:qq, gt:gt, gc:gc, gs:(S.ecran==="gage" && S.gs) ? {etat:S.gs.etat, err:S.gs.err||""} : null, oblig:S.ecran==="gage" && !!S.oblig, gclasse:(S.ecran==="gage"||S.ecran==="classe") ? S.gclasse||null : null, gtexte:S.ecran==="gage" ? String(S.gtexte||"") : "", gniveau:S.ecran==="gage" ? S.gniveau||null : null};
 }
 function diffuser(){
   if(room && !estManette){ room.emit("etat", etat()).catch(function(){}); }
@@ -108,7 +108,8 @@ function majEtatManette(){
 function brancherTV(){
   room.presence({role:"tv"}).catch(function(){});
   room.on("tap", function(m){ if(m.data) appui(m.data.side); });
-  room.on("choix", function(m){ if(m.data && (!m.data.side || m.data.side===S.perdant)) choisir(m.data.c); });
+  /* contre le CPU, le téléphone du joueur décide aussi pour le gage du CPU (sinon la partie reste bloquée) */
+  room.on("choix", function(m){ if(m.data && (!m.data.side || m.data.side===S.perdant || (S.cpu && S.perdant===S.cpu))) choisir(m.data.c); });
   room.on("uno", function(m){ if(m.data && S.ecran==="uno") unoAction(m.data); });
   room.on("quitter", function(){ if(S.ecran!=="accueil") quitter(); });
   room.on("passer", function(){ passerJeu(); });
@@ -316,7 +317,8 @@ function rendreManette(e){
     mMontrer("m-gage");
     $("mGageQui").textContent = "Gage pour "+(noms[e.perdant]||"")+(CLASSE[e.gclasse] ? "  ·  "+CLASSE[e.gclasse].emoji+" "+CLASSE[e.gclasse].nom : "");
     var box = $("mGageBtns"); box.className = "m-gage "+e.perdant;
-    var gt = e.gt, gc = e.gc, moi = e.perdant===COTE, qui = noms[e.perdant]||"L'autre";
+    var pourCpu = !!e.cpu && e.perdant===e.cpu && COTE!==e.cpu;
+    var gt = e.gt, gc = e.gc, moi = e.perdant===COTE || pourCpu, qui = noms[e.perdant]||"L'autre";
     mCarteGage(e, gt, gc);
     if(gt && gt.lance && !gt.fini){ mChrono.fin = Date.now() + (gt.reste||0); mChrono.pause = !!gt.pause; mChrono.reste = gt.reste||0; mChrono.total = (gt.duree||1)*1000; }
     var cle = e.perdant+"|"+e.fait+"|"+e.manche+"|"+(e.oblig?1:0)+"|"+(gt ? [gt.duree, gt.tirage, gt.pause, gt.fini, gt.lance, gt.feu].join(",") : "")+"|"+(gc ? [gc.res, gc.tourne, gc.vu].join(",") : "")+"|"+(e.gs ? e.gs.etat : "");
@@ -370,6 +372,8 @@ function rendreManette(e){
     var ce = CLASSE[e.gclasse];
     $("mOkTitre").textContent = ce ? "Classe du gage : "+ce.emoji+" "+ce.nom : "La roue des gages tourne…";
   } else if(e.ecran==="resultat" && (e.attenteGage || mCdo.jusque > Date.now() || (mCdo.attendait && !mCdo.ouvert))){
+    /* nouveau gage (même perdant que le précédent) : on oublie le cadeau déjà ouvert */
+    if(e.attenteGage && !mCdo.attendait && mCdo.jusque <= Date.now()){ mCdo.cle = ""; mCdo.ouvert = false; }
     /* le cadeau 3D : il flotte, on le touche, il s'ouvre ici et la télé révèle le gage */
     if(!e.attenteGage && !mCdo.ouvert) mOuvrirCadeau(false);
     mMontrer("m-cadeau"); mPreparerCadeau(e.perdant, noms[e.perdant]||"");
@@ -385,6 +389,7 @@ function rendreManette(e){
   $("mQuitter").hidden = e.ecran==="accueil";
   $("mPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface","av"].indexOf(e.ecran)<0;
   mCdo.attendait = e.ecran==="resultat" && !!e.attenteGage;
+  if(e.ecran!=="resultat" && mCdo.jusque <= Date.now()){ mCdo.cle = ""; mCdo.ouvert = false; }
   M.ecran = e.ecran;
 }
 function brancherManette(){
