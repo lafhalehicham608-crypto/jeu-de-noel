@@ -104,3 +104,12 @@ function spCreerLecteur(playlist, ev){
 }
 /* l'appui sur la télé autorise le son (règle des navigateurs) */
 function spActiver(){ if(SP.player && SP.player.activateElement) try{ SP.player.activateElement(); }catch(e){} }
+/* Playlist de la soirée sur Spotify : on la retrouve par son nom dans la bibliothèque du compte
+   (pas d'identifiant dans ce dépôt public). Utilisée si aucun lien Spotify n'est enregistré dans la banque. */
+var SP_NOM_SOIREE = "le jeu de noël";
+function spTrouverSoiree(){
+  return spApi("/me/playlists?limit=50").then(function(r){ return r.ok ? r.json() : {items:[]}; }).then(function(j){
+    var p = (j.items||[]).filter(function(x){ return x && x.name && x.name.toLowerCase().indexOf(SP_NOM_SOIREE)===0; })[0];
+    return p ? p.id : "";
+  }).catch(function(){ return ""; });
+}

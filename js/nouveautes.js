@@ -2,6 +2,9 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"116", date:"15 décembre", titre:"La playlist de la soirée sur Spotify", img:"",
+    points:["Les 10 sons de la soirée sont dans une playlist Spotify « Le Jeu de Noël · la soirée »",
+            "Spotify connecté : la télé la joue toute seule, sans rien coller dans la banque"] },
   { v:"115", date:"14 décembre", titre:"Musique de fond avec Spotify, sans pubs 🎶", img:"",
     points:["Banque à gages › Musique de fond : bouton « Connecter Spotify » (une fois, sur la télé)",
             "Colle le lien d'une playlist Spotify : elle tourne en aléatoire sur la télé",

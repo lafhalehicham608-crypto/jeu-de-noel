@@ -6,7 +6,7 @@
    Par défaut : la playlist de la soirée (js/fond-liste.js) ; un lien de playlist YouTube enregistré dans la banque
    (Banque à gages › Musique de fond) la remplace. */
 "use strict";
-var FOND = {liste:"", sp:"", lecteur:null, pret:false, pause:false, mode:"auto", manuel:50, muet:false, vol:0, titre:"", bloque:false, demarre:false, t:null, erreurs:0};
+var FOND = {liste:"", sp:"", spBanque:"", spSoiree:"", lecteur:null, pret:false, pause:false, mode:"auto", manuel:50, muet:false, vol:0, titre:"", bloque:false, demarre:false, t:null, erreurs:0};
 var FOND_ECRANS_CALMES = ["accueil","joueurs","modes","intro","roulette","resultat","classe","fin","banque","persos","labo"];
 
 function fondListe(lien){
@@ -149,8 +149,9 @@ function brancherFond(){
   unsubFond = medias().doc("reglages").onSnapshot(function(d){
     var x = d.exists ? d.data()||{} : {}, sp = spPlaylist(x.playlist), l = sp ? "" : fondListe(x.playlist);
     var champ = $("bqFondLien"); if(champ && document.activeElement!==champ) champ.value = x.playlist||"";
-    if(l===FOND.liste && sp===FOND.sp) return;
-    FOND.liste = l; FOND.sp = sp; majSpotify();
+    FOND.spBanque = sp;
+    if(l===FOND.liste && (sp || FOND.spSoiree)===FOND.sp) return;
+    FOND.liste = l; FOND.sp = sp || FOND.spSoiree; majSpotify();
     if(FOND.lecteur){ try{ FOND.lecteur.destroy(); }catch(e){} FOND.lecteur = null; FOND.pret = false; FOND.demarre = false; }
     if(fondActif() && audio && audio.state==="running") fondDemarrer();
     fondIndic(); majBoutonSon(); diffuser();
@@ -194,3 +195,17 @@ if(!estManette){
     if(ok && FOND.sp && FOND.lecteur && !SP.player){ try{ FOND.lecteur.destroy(); }catch(e){} FOND.lecteur = null; FOND.pret = false; FOND.demarre = false; $("fondLecteur").innerHTML = ""; }
   });
 }
+/* Spotify connecté sans lien dans la banque : on prend la playlist « Le Jeu de Noël… » du compte */
+function fondChercherSoiree(){
+  if(estManette || typeof spConnecte!=="function" || !spConnecte()) return;
+  spTrouverSoiree().then(function(id){
+    if(!id) return;
+    FOND.spSoiree = id;
+    if(FOND.spBanque || FOND.sp===id) return;
+    FOND.sp = id;
+    /* la playlist YouTube de secours tournait : Spotify la remplace tout de suite si le son est déjà autorisé */
+    if(FOND.lecteur && !SP.player){ try{ FOND.lecteur.destroy(); }catch(e){} FOND.lecteur = null; FOND.pret = false; FOND.demarre = false; $("fondLecteur").innerHTML = ""; if(audio && audio.state==="running") fondDemarrer(); }
+    majSpotify(); majBoutonSon(); diffuser();
+  });
+}
+if(!estManette){ if(spRetourEnCours) spRetourEnCours.then(fondChercherSoiree); else fondChercherSoiree(); }
