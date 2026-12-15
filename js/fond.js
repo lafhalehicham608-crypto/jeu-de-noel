@@ -1,19 +1,15 @@
-/* Le Jeu de Noël · Musique de fond : une playlist YouTube qui tourne toute la soirée sur la télé, en aléatoire.
+/* Le Jeu de Noël · Musique de fond : une playlist Spotify qui tourne toute la soirée sur la télé, en aléatoire.
    Ambiance, et de quoi couvrir le bruit pour les voisins : elle ne s'arrête jamais toute seule (seulement Pause sur un téléphone).
    Le volume suit le moment du jeu, en fondu de 2 s :
      accueil, menus, roulette, résultats, fin 50 % · mini-jeux 35 % · écran du gage 60 % · pendant le gage 80 %
      son des paroles ou d'un gage musical 10 %.
-   Par défaut : la playlist de la soirée (js/fond-liste.js) ; un lien de playlist YouTube enregistré dans la banque
-   (Banque à gages › Musique de fond) la remplace. */
+   Spotify seulement : la playlist « Le Jeu de Noël… » du compte connecté sur la télé,
+   ou un lien de playlist Spotify enregistré dans la banque (Banque à gages › Musique de fond).
+   Spotify pas connecté sur la télé : pas de musique de fond. */
 "use strict";
-var FOND = {liste:"", sp:"", spBanque:"", spSoiree:"", lecteur:null, pret:false, pause:false, mode:"auto", manuel:50, muet:false, vol:0, titre:"", bloque:false, demarre:false, t:null, erreurs:0};
+var FOND = {sp:"", spBanque:"", spSoiree:"", lecteur:null, pret:false, pause:false, mode:"auto", manuel:50, muet:false, vol:0, titre:"", bloque:false, demarre:false, t:null, erreurs:0};
 var FOND_ECRANS_CALMES = ["accueil","joueurs","modes","intro","roulette","resultat","classe","fin","banque","persos","labo"];
 
-function fondListe(lien){
-  var s = String(lien||"").trim(); if(!s) return "";
-  var m = s.match(/[?&]list=([A-Za-z0-9_-]{10,})/); if(m) return m[1];
-  return /^[A-Za-z0-9_-]{10,}$/.test(s) ? s : "";
-}
 /* le volume voulu selon ce qui se passe à l'écran */
 function fondCible(){
   var e = S.ecran, J = S.jeu;
@@ -29,14 +25,12 @@ function fondCible(){
 /* Muet : 0. Manuel : le volume choisi sur un téléphone. Auto : le volume suit le jeu. */
 function fondVolumeVoulu(){ if(FOND.muet) return 0; if(FOND.mode==="manuel") return FOND.manuel; return fondCible(); }
 
-function fondSons(){ return (typeof FOND_SONS!=="undefined" ? FOND_SONS : []).map(function(x){ return x[2]; }).filter(Boolean); }
 function fondSpotify(){ return !!FOND.sp && typeof spConnecte==="function" && spConnecte(); }
-function fondActif(){ return fondSpotify() || !!FOND.liste || fondSons().length>0; }
-function fondMelange(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function fondActif(){ return fondSpotify(); }
 function fondDemarrer(){
-  if(FOND.demarre || !fondActif() || typeof sonChargerApi!=="function") return;
+  if(FOND.demarre || !fondSpotify()) return;
   FOND.demarre = true;
-  if(fondSpotify()){
+  {
     FOND.vol = 0;
     FOND.lecteur = spCreerLecteur(FOND.sp, {
       onReady:function(){ FOND.pret = true; setTimeout(fondVerifier, 5000); },
@@ -45,32 +39,7 @@ function fondDemarrer(){
         if(ev.data===2 && !FOND.pause){ FOND.bloque = true; fondIndic(); }
       }});
     clearInterval(FOND.t); FOND.t = setInterval(fondFondu, 100);
-    return;
   }
-  sonChargerApi(function(){
-    var z = $("fondLecteur"); z.innerHTML = ""; var d = document.createElement("div"); z.appendChild(d);
-    FOND.vol = 0;
-    var vars = {autoplay:1, controls:0, disablekb:1, playsinline:1, rel:0, loop:1}, sons = null;
-    if(FOND.liste){ vars.listType = "playlist"; vars.list = FOND.liste; }
-    else{ sons = fondMelange(fondSons()); vars.playlist = sons.join(","); }
-    FOND.lecteur = new YT.Player(d, {width:200, height:113, videoId:sons ? sons[0] : undefined, playerVars:vars,
-      events:{
-        onReady:function(ev){
-          FOND.pret = true;
-          try{ ev.target.setLoop(true); if(!sons) ev.target.setShuffle(true); ev.target.setVolume(0); ev.target.unMute(); ev.target.playVideoAt(0); }catch(e){}
-          setTimeout(fondVerifier, 4000);
-        },
-        onStateChange:function(ev){
-          if(ev.data===1){ FOND.bloque = false; FOND.erreurs = 0; fondTitre(); fondIndic(); diffuser(); }
-          /* fin de la liste ou arrêt imprévu : on relance, sauf si quelqu'un a mis pause */
-          if(ev.data===0 && !FOND.pause){ try{ FOND.lecteur.nextVideo(); }catch(e){} }
-          if(ev.data===2 && !FOND.pause){ setTimeout(function(){ if(!FOND.pause && FOND.lecteur && FOND.lecteur.getPlayerState()===2) try{ FOND.lecteur.playVideo(); }catch(e){} }, 1500); }
-        },
-        /* un son illisible : on passe au suivant */
-        onError:function(){ if(++FOND.erreurs>15) return; setTimeout(function(){ try{ FOND.lecteur.nextVideo(); }catch(e){} }, 800); }
-      }});
-  });
-  clearInterval(FOND.t); FOND.t = setInterval(fondFondu, 100);
 }
 /* la télé refuse parfois le son tant qu'on n'a pas touché l'écran */
 function fondVerifier(){
@@ -90,13 +59,7 @@ function fondTitre(){
   var d = null; try{ d = FOND.lecteur.getVideoData(); }catch(e){}
   d = d || {};
   FOND.titre = d.title || "";
-  if(fondSpotify()){ FOND.nom = d.nom || FOND.titre; FOND.artiste = d.artiste || ""; FOND.image = d.image || ""; return; }
-  /* YouTube : « Artiste - Titre (Clip officiel) » → titre et artiste séparés, pochette = image de la vidéo */
-  var t = FOND.titre.replace(/\s*[\(\[][^\)\]]*(clip|video|vidéo|audio|lyric|officiel|official|visuali[sz]er)[^\)\]]*[\)\]]/ig, "").trim();
-  var i = t.indexOf(" - ");
-  if(i>0){ FOND.artiste = t.slice(0,i).trim(); FOND.nom = t.slice(i+3).trim(); }
-  else { FOND.nom = t; FOND.artiste = (d.author||"").replace(/\s*-\s*Topic$/,"").replace(/VEVO$/,""); }
-  FOND.image = d.video_id ? "https://i.ytimg.com/vi/"+d.video_id+"/hqdefault.jpg" : "";
+  FOND.nom = d.nom || FOND.titre; FOND.artiste = d.artiste || ""; FOND.image = d.image || "";
 }
 /* où en est le son (en secondes) */
 function fondPosition(){
@@ -145,7 +108,7 @@ function fondResume(){
   if(!fondActif()) return null;
   var p = fondPosition();
   return {on:FOND.demarre && FOND.pret, pause:FOND.pause, bloque:FOND.bloque, titre:FOND.titre,
-          nom:FOND.nom||"", artiste:FOND.artiste||"", image:FOND.image||"", source:fondSpotify() ? "spotify" : "youtube",
+          nom:FOND.nom||"", artiste:FOND.artiste||"", image:FOND.image||"", source:"spotify",
           pos:Math.round(p.pos), dur:Math.round(p.dur),
           mode:FOND.mode, muet:FOND.muet, vol:fondVolumeVoulu(), auto:fondCible()};
 }
@@ -160,22 +123,22 @@ function brancherFond(){
   if(!db || !CLE || estManette) return;
   if(unsubFond) unsubFond();
   unsubFond = medias().doc("reglages").onSnapshot(function(d){
-    var x = d.exists ? d.data()||{} : {}, sp = spPlaylist(x.playlist), l = sp ? "" : fondListe(x.playlist);
+    var x = d.exists ? d.data()||{} : {}, sp = spPlaylist(x.playlist);
     var champ = $("bqFondLien"); if(champ && document.activeElement!==champ) champ.value = x.playlist||"";
     FOND.spBanque = sp;
-    if(l===FOND.liste && (sp || FOND.spSoiree)===FOND.sp) return;
-    FOND.liste = l; FOND.sp = sp || FOND.spSoiree; majSpotify();
+    if((sp || FOND.spSoiree)===FOND.sp) return;
+    FOND.sp = sp || FOND.spSoiree; majSpotify();
     if(FOND.lecteur){ try{ FOND.lecteur.destroy(); }catch(e){} FOND.lecteur = null; FOND.pret = false; FOND.demarre = false; }
     if(fondActif() && audio && audio.state==="running") fondDemarrer();
     fondIndic(); majBoutonSon(); diffuser();
   }, function(){});
 }
 $("bqFondOk").onclick = function(){
-  var v = $("bqFondLien").value.trim(), sp = spPlaylist(v), l = sp || fondListe(v), msg = $("bqFondMsg");
-  if(v && !l){ msg.textContent = "Ce lien n'est pas une playlist (Spotify : open.spotify.com/playlist/… · YouTube : « list=… »)."; return; }
+  var v = $("bqFondLien").value.trim(), sp = spPlaylist(v), msg = $("bqFondMsg");
+  if(v && !sp){ msg.textContent = "Ce lien n'est pas une playlist Spotify (open.spotify.com/playlist/…)."; return; }
   if(!CLE){ msg.textContent = "Ouvre d'abord la banque avec le code d'accès."; return; }
   medias().doc("reglages").set({kind:"reglages", playlist:v}, {merge:true})
-    .then(function(){ msg.textContent = !v ? "Lien retiré : retour à la playlist de la soirée." : sp && !spConnecte() ? "✓ Playlist Spotify enregistrée. Connecte Spotify sur la télé pour qu'elle joue." : "✓ Playlist enregistrée : elle remplace la playlist de la soirée sur la télé."; })
+    .then(function(){ msg.textContent = !v ? "Lien retiré : retour à la playlist « Le Jeu de Noël » du compte Spotify." : !spConnecte() ? "✓ Playlist Spotify enregistrée. Connecte Spotify sur la télé pour qu'elle joue." : "✓ Playlist Spotify enregistrée : elle joue sur la télé."; })
     .catch(function(){ msg.textContent = "Pas enregistré, réessaie."; });
 };
 /* premier appui sur la télé : la musique peut démarrer */
@@ -204,8 +167,6 @@ if(!estManette){
     var z = $("fondIndic"); if(!z) return;
     z.textContent = ok ? "✓ Spotify connecté" : "Spotify : connexion annulée"; z.hidden = false;
     setTimeout(function(){ z.textContent = "🎶 Appuie sur la télé pour lancer la musique"; fondIndic(); }, 4000);
-    /* la playlist YouTube de secours tournait déjà : on la remplace par Spotify au prochain appui */
-    if(ok && FOND.sp && FOND.lecteur && !SP.player){ try{ FOND.lecteur.destroy(); }catch(e){} FOND.lecteur = null; FOND.pret = false; FOND.demarre = false; $("fondLecteur").innerHTML = ""; }
   });
 }
 /* Spotify connecté sans lien dans la banque : on prend la playlist « Le Jeu de Noël… » du compte */
@@ -216,8 +177,8 @@ function fondChercherSoiree(){
     FOND.spSoiree = id;
     if(FOND.spBanque || FOND.sp===id) return;
     FOND.sp = id;
-    /* la playlist YouTube de secours tournait : Spotify la remplace tout de suite si le son est déjà autorisé */
-    if(FOND.lecteur && !SP.player){ try{ FOND.lecteur.destroy(); }catch(e){} FOND.lecteur = null; FOND.pret = false; FOND.demarre = false; $("fondLecteur").innerHTML = ""; if(audio && audio.state==="running") fondDemarrer(); }
+    /* la playlist vient d'être trouvée : la musique part tout de suite si le son est déjà autorisé */
+    if(!FOND.demarre && audio && audio.state==="running") fondDemarrer();
     majSpotify(); majBoutonSon(); diffuser();
   });
 }

@@ -68,14 +68,13 @@ function lectDessiner(){
   btn.classList.toggle("joue", joue);
   btn.classList.toggle("muet", !!(f && f.muet));
   pan.classList.toggle("sp", !!(f && f.source==="spotify"));
-  pan.classList.toggle("yt", !!(f && f.source!=="spotify")); btn.classList.toggle("yt", !!(f && f.source!=="spotify"));
   var nom = f ? (f.nom || f.titre || "") : "", art = f ? (f.artiste || "") : "", img = f ? f.image || "" : "";
   $("lectMiniTxt").textContent = f && f.muet ? "Son coupé" : nom ? nom + (art ? " · " + art : "") : "Musique";
   lectImage($("lectMiniImg"), img);
   if(!LECT.ouvert) return;
 
   ["lectPlay","lectSuiv","lectMuet","lectMoins","lectPlus","lectCurseur","lectAuto"].forEach(function(id){ $(id).disabled = !f; });
-  $("lectSource").textContent = !f ? "Musique de fond" : f.source==="spotify" ? "● Spotify" : "▶ YouTube";
+  $("lectSource").textContent = !f ? "Musique de fond" : "● Spotify";
   var aide = $("lectAide");
   if(!f){
     $("lectTitre").textContent = "Pas de musique";
