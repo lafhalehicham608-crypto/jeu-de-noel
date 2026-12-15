@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"119", date:"15 décembre", titre:"Accueil « Personnages » remis au propre", img:"",
+    points:["Nouvelle mise en page : Lui à gauche, Elle à droite, les fiches et le « VS » au centre",
+            "Plus rien ne se chevauche, quelle que soit la taille de l'écran",
+            "Le code de connexion tient dans sa carte"] },
   { v:"118", date:"15 décembre", titre:"Choix des personnages, façon jeu vidéo 🎮", img:"",
     points:["Accueil « Personnages » : une fiche P1 / P2 pour chacun, avec stats et « VS »",
             "Le « + » à côté de chaque perso permet d'en choisir un autre… enfin, essayez",

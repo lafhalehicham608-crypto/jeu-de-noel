@@ -1722,14 +1722,57 @@ html[data-visuel="2"] .cp-ecran button.cp-tuile,.cp-ecran button.cp-tuile{--r:#6
 @keyframes cpAnnonce{from{opacity:0;transform:scale(2.4) skewX(-12deg)}}
 @media (max-width:900px){.cp-lui{grid-template-columns:1fr}.cp-apercu{max-height:42vh}.cp-elle-grille{grid-template-columns:repeat(4,1fr)}}
 @media (prefers-reduced-motion:reduce){.cp-fiche,.cp-coeur,.cp-fiche button.cp-plus{animation:none}}
-/* placement : sous JOUER, entre les personnages et le centre */
-.cp-fiche{bottom:clamp(80px,10vh,130px);width:clamp(240px,17.5vw,340px);padding:clamp(10px,.8vw,16px) clamp(12px,1vw,18px)}
-.cp-fiche.b{left:29.5vw}.cp-fiche.v{right:29.5vw}
-.cp-vs{bottom:calc(clamp(80px,10vh,130px) + 6.5em)}
 .cp-desc{margin:.35em 0 .5em;font-size:clamp(10.5px,.78vw,13.5px);line-height:1.35}
 .cp-tete{margin-bottom:.35em}
 .cp-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:4.05em}
 .cp-grille{grid-auto-rows:max-content}
 .cp-tuile-img{flex:0 0 auto;width:100%}
 .cp-case-img{flex:0 0 auto}
-.cp-vs{bottom:calc(clamp(80px,10vh,130px) + clamp(100px,13vh,150px))}
+
+/* ===== Accueil « Personnages » : mise en page en grille (rien ne se chevauche) =====
+   3 colonnes : Lui | titre, JOUER, fiches | Elle. En bas : les cartes des joueurs et les boutons.
+   Le bas garde la place de la pastille musique (fixe, en bas à gauche). */
+html[data-accueil="2"] #accueil{display:grid;justify-content:stretch;align-content:stretch;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  grid-template-rows:minmax(min-content,1fr) auto auto auto minmax(0,.5fr) auto auto;
+  grid-template-areas:"pb eye pv" "pb titre pv" "pb jouer pv" "pb etat pv" "pb . pv" "pb fiches pv" "qb pied qv";
+  column-gap:clamp(16px,2.2vw,48px);row-gap:clamp(6px,1.4vh,18px);align-items:center;justify-items:center;
+  padding:clamp(16px,3.5vh,56px) clamp(20px,2.6vw,52px) calc(max(20px,env(safe-area-inset-bottom,0px)) + clamp(13px,1.15vw,18px)*3.1 + 16px)}
+html[data-accueil="2"] .acc-persos,html[data-accueil="2"] .acc-joueurs{display:contents}
+html[data-accueil="2"] #accueil > .eyebrow{grid-area:eye;align-self:end}
+html[data-accueil="2"] #accueil > .titre{grid-area:titre;margin:0}
+html[data-accueil="2"] #btnJouer{grid-area:jouer}
+html[data-accueil="2"] #etatManette{grid-area:etat}
+html[data-accueil="2"] .acc-perso{position:relative;inset:auto;bottom:auto;left:auto;right:auto;width:100%;height:100%;min-height:0;contain:size;align-self:stretch;justify-self:stretch;z-index:0}
+html[data-accueil="2"] .acc-perso.b{grid-area:pb}
+html[data-accueil="2"] .acc-perso.v{grid-area:pv}
+html[data-accueil="2"] .acc-socle{bottom:-1.5%}
+html[data-accueil="2"] #accueil .qr-joueur{position:relative;left:auto;bottom:auto;transform:none;max-width:100%;box-sizing:border-box;z-index:2}
+html[data-accueil="2"] #qrBoxB{grid-area:qb;left:auto}
+html[data-accueil="2"] #qrBoxV{grid-area:qv;left:auto}
+html[data-accueil="2"] .acc-pied{grid-area:pied;position:relative;left:auto;right:auto;bottom:auto;z-index:2;flex-wrap:wrap}
+html[data-accueil="2"] .cp-fiches{grid-area:fiches;position:relative;inset:auto;display:flex;align-items:stretch;justify-content:center;gap:clamp(10px,1.2vw,22px);width:100%;z-index:2}
+html[data-accueil="2"] .cp-fiche{position:relative;left:auto;right:auto;bottom:auto;flex:1 1 0;min-width:0;width:auto;max-width:clamp(300px,22vw,440px);
+  padding:clamp(10px,.8vw,16px) clamp(12px,1vw,18px)}
+html[data-accueil="2"] .cp-vs{position:relative;left:auto;bottom:auto;transform:skewX(-10deg);align-self:center;flex:0 0 auto}
+html[data-accueil="2"] .cp-tete{flex-wrap:wrap}
+html[data-accueil="2"] .cp-nom{overflow-wrap:anywhere}
+/* écran 4/3 ou 16/10 serré : les cartes Lui / Elle prennent la place jusqu'au centre, les boutons passent dessous */
+@media (max-aspect-ratio:3/2) and (min-aspect-ratio:5/4){
+  html[data-accueil="2"] #accueil{grid-template-rows:minmax(min-content,1fr) auto auto auto minmax(0,.5fr) auto auto auto;
+    grid-template-areas:"pb eye pv" "pb titre pv" "pb jouer pv" "pb etat pv" "pb . pv" "pb fiches pv" "qb qb qv" ". pied ."}
+  html[data-accueil="2"] #qrBoxB{grid-column:1/3;grid-row:7;justify-self:start;margin-left:4vw}
+  html[data-accueil="2"] #qrBoxV{grid-column:2/4;grid-row:7;justify-self:end;margin-right:4vw}
+}
+/* écran plutôt haut que large (fenêtre étroite) : les persos passent sous le titre */
+@media (max-aspect-ratio:5/4){
+  html[data-accueil="2"] #accueil{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows:auto auto auto auto minmax(0,1fr) auto auto auto;
+    grid-template-areas:"eye eye" "titre titre" "jouer jouer" "etat etat" "pb pv" "fiches fiches" "qb qv" "pied pied"}
+}
+/* code de connexion ouvert : il tient dans la carte (retour à la ligne si besoin) */
+html[data-accueil="2"] #accueil .code-val{max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;text-align:center;font-size:clamp(15px,1.4vw,26px)}
+html[data-accueil="2"] #accueil.screen{row-gap:clamp(6px,1.4vh,18px)}
+/* titre et JOUER suivent aussi la hauteur de l'écran (sinon ils débordent sur les télés peu hautes) */
+html[data-accueil="2"] #accueil.screen > .titre{font-size:min(10.5vw,14.5vh);line-height:1;margin:.04em 0 .06em}
+html[data-accueil="2"] #btnJouer{font-size:min(3.2vw,4.4vh)}
