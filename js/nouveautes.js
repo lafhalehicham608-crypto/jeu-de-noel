@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"122", date:"15 décembre", titre:"La fiche du Joueur 1 cache d'autres qualités…", img:"",
+    points:["Sous ses stats, un bouton « Appuyer pour voir ses autres qualités »",
+            "Une longue liste qui défile, avec un curseur, comme sur un vrai site",
+            "Spoiler : la modestie n'est pas son point fort"] },
   { v:"121", date:"15 décembre", titre:"« Choisir » son perso : plus besoin de taper son prénom", img:"",
     points:["Un bouton « Choisir » sous chaque personnage : il se verrouille, s'allume et sa fiche passe en or",
             "Les deux persos choisis : JOUER lance directement la partie avec leurs noms",

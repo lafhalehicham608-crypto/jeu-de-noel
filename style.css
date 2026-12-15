@@ -1831,3 +1831,25 @@ html[data-accueil="2"] .cp-fiche.flash{animation:cpFlash .6s ease-out}
 html[data-accueil="2"] .cp-lock{padding:.38em 1.2em;font-size:clamp(12px,.95vw,18px)}
 html[data-accueil="2"] #accueil.screen > .titre{font-size:min(9.5vw,13.2vh)}
 html[data-accueil="2"] #accueil:has(.code-val:not([hidden])) .cp-lock-txt small{display:none}
+/* fiche de Lui : « ses autres qualités » (panneau qui défile, par-dessus la fiche) */
+html[data-accueil="2"] .cp-fiche button.cp-qual-btn{display:flex;align-items:center;gap:.4em;margin:.55em 0 0;padding:.3em 0 0;width:100%;border:0;border-top:1px dashed rgba(255,255,255,.14);background:none;box-shadow:none;border-radius:0;
+  font:700 clamp(10.5px,.78vw,13.5px)/1.2 var(--text);letter-spacing:.06em;text-transform:none;color:#e7c27d;cursor:pointer;text-align:left}
+.cp-qual-btn span{margin-left:auto;transition:transform .2s}
+.cp-qual-btn:hover span,.cp-qual-btn:focus-visible span{transform:translateX(4px)}
+html[data-accueil="2"] .cp-fiche button.cp-qual-btn:hover,html[data-accueil="2"] .cp-fiche button.cp-qual-btn:focus-visible{color:#fff;outline:none;background:none}
+.cp-qual{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;border-radius:inherit;box-sizing:border-box;padding:inherit;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 20%,rgba(12,8,20,.97)),rgba(8,6,14,.98));border:1px solid #e7c27d;box-shadow:0 0 30px rgba(231,194,125,.3);animation:cpQualIn .25s ease-out}
+.cp-qual[hidden]{display:none}
+@keyframes cpQualIn{from{opacity:0;transform:translateY(8px)}}
+.cp-qual-tete{display:flex;align-items:center;justify-content:space-between;margin-bottom:.45em;font:800 italic clamp(13px,1vw,18px)/1.1 var(--display,serif);color:#e7c27d;text-transform:uppercase;letter-spacing:.04em}
+.cp-qual-tete small{font:800 .7em var(--text);font-style:normal;padding:.15em .5em;border-radius:999px;background:#e7c27d;color:#1a1206;margin-left:.3em;vertical-align:middle}
+html[data-accueil="2"] .cp-fiche button.cp-qual-x{width:1.9em;height:1.9em;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:var(--fg);font:700 clamp(11px,.85vw,14px)/1 var(--text);cursor:pointer;box-shadow:none}
+.cp-qual-liste{flex:1;min-height:0;overflow-y:auto;padding-right:.7em;align-content:start;
+  scrollbar-width:thin;scrollbar-color:#e7c27d rgba(255,255,255,.08)}
+.cp-qual-liste::-webkit-scrollbar{width:8px}
+.cp-qual-liste::-webkit-scrollbar-track{background:rgba(255,255,255,.08);border-radius:8px}
+.cp-qual-liste::-webkit-scrollbar-thumb{background:#e7c27d;border-radius:8px}
+.cp-qual-fin{margin:.4em 0 0;font-style:italic;font-size:clamp(10px,.75vw,13px);color:rgba(255,255,255,.55)}
+/* pendant qu'un code de connexion est affiché (quelques secondes), les fiches se compactent */
+html[data-accueil="2"] #accueil:has(.code-val:not([hidden])) .cp-fiche button.cp-qual-btn{display:none}
+html[data-accueil="2"] #accueil:has(.code-val:not([hidden])) .cp-desc{-webkit-line-clamp:2;min-height:0}

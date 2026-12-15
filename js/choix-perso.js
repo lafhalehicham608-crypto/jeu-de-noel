@@ -17,8 +17,9 @@ var CP_FICHES = {
      stats:[["Rizz",100],["Patience",64],["Mauvaise foi",95]], coup:"Le « c'est toi qui as triché »"}
 };
 var CP_MSG_ELLE = ["Impossible de choisir un autre personnage.", "Il n'y en a qu'une dans le cœur de Hicham."];
-var CP_PACK = {"iv":"8PVQPCR97JaTKQca","ct":"00WCH9syK8gOVMbWvgLSsagJ4NJMDlOdJG6Xt+VG40+QJwv3SMhYYFEE/t89R1NP919Pjs1nGq9K0XTVHfAhpJwFgcPuH5h3r3cZAhkx6hs5WQwweVJFYG+/a8HVqOtjaM1PsheOdiLWv6XrXkeR/rSNhOeBRcmgCa9IQyuaS0ZV0h4vIH3U9Un3I9qgcmaPBlL1Mc1+Y8ZuqRUQzH4/vWyR3oYGUeN6i2BMucDbHIds3kSRQOZrFq2OQZnSI+0GfGnA/U/BUngngvE3j2+ZpUrnXQilxJuNrN+ve+fC/iAA8zmi1M1MJl2kELLrrU9DGhidb8pq8JPRlbkeKGCREHimJ+OIOiyU9Cz5LEN2GlQZbsJC7dPC11ERh9LIWQeY9w+cJ6yc7bLpyme9FzDgGyv0dBrHoNKjto9W0AOt7KlLSm+4q0L6wS96AN6SbiU5ytEfeiv29wAFEioTUJT1TU03ynY9mherfsB/dJga5Iw81SAll46h6r7PUUzPVcJh83IMRA=="};
+var CP_PACK = {"iv":"mCfmaeB2un6qCKK6","ct":"nAfwBvv3CYxLoys0EbCfiqJUGlcxexNg0/glOdFY5NXQFYCDdfvp0oVH+xyY0nOMhcchkYmtdz0Ie0WeV8cCQpFO5/dFmfdcxPiw+ZJ3uBJuBY/1/rMJ8hmsyjaVNyoaxQOfFhSCa8WsCpkg35R8fV+oGAf9aCJvgiu57SCSnj2t0JsimX7gLPg5bBBqQh8e5wWpP2e2Z9gdpIRAv4wKTTwHfsdIJRCeriSoPO3NLYMVU60pcGAsz7UNDts2mBVoRu3kNooJsF2tegvIQKoqVHDA4rHhiAvNo4of6gaU1tI3NGDHZ6PYz5Tn83pogFXvyvEnShFeWakPW/f6g7LcQy2D2nJ4Dy8McsV2xbM+GOuOnMnloEIbi/Voedy36KP+2oREkyQnXfVPL2BGp0W+L96GXqLXO6UzPZu8jimrF8lk8HgmWlvvZPevkwLdL0Qfp1NGb6uSQt7QLgMq1Z4OrVVwGUIU5xigYDoxioBsp96ItKZsfxEIEc951HzWLk2Rp2lTPwxI38PlYx0WLJCDMCr0me4r2yX32lEah6gqWf4JVoj9/cpsa1S0ORcTBNuVBKJCn6UFC3jo+yPXvPCEURiVyBcxKoLSZZsbX4BGe0X7JuSwfWNAbzPYEY+eAmzQDhNRWIc2PtGChn3Zw/oC89M21HzcU/aEF/goRLcNzrGxZclOGfcqj1U78V9Ywl3NvQCrvAEZnXwTck0RKdomv0CQlLBc433y11AbT6QdQf04AKRkUj1aBkWNwa6tNhfJyUSHHo0ILCiekc2N+ziw567gvqTlJWO/WbEHXgHHUEjScroYfzSPdhpC2R+whQ8Xtg8Q8WeJ2MDhrLHnSXeMx3NOeOkJrbmHYvlksXdsPfJHsTi81QiduSBAdV4rgwki1GTAkQaXfLpFO9myxrHYInD9kNmhph2cGsVJ03X3nBcn8AWcNJdMw0dNlnR0NWrkqHYlZwuSlMU6ZIUKtuA899jPHJ5BgmN4T5mjwm6KamClt/V6rueMg1FgEAW4ovoxEgjtQR4GRyTmW8wClUN76IISee1R+E6ADoEWaPso74uU8afA5A2bBdYZMwrXCyOS9WHwTBoRyHKnEN2ZNlxKrcIdx2v77ktil3UsGXwpMA8ZMpIwu1gTx/84zi626EGowwAJ7vD0ig9Oauy0rJHUcXMzY8VrENsnKiYDxj1LwpRoh1Od6GB9jGAFV8dGP50Fshu3UbrdkgxBxKkGuMaW8VvRq7jA95ZrA3l5xzVdvolCGnO1IHK0I0fyLh2O9y68PWZ/1DThVU3BPHpLQYCbG0n4VEvHcDhoo6uFEfPDXXgeMmYqbYxnRJaZze8/NNIt2DWQ8kjHT0oPlo3/CG0URWSmSv2y4Ut+nxzE4Jt7iGB1SvPiypYY6+HAqNqmvkdUZgSXlaNgNBK27xJHPFbhVLGRYO1DLHq7u6aNMWi+9Lk27FV02N1fSnq9AmFuXe79r62va05WXQXwa3tRdDUfccDKYMZVZdGpPLY/rWRiiYRIytlBKDtejpTn3GmSDoOMWGbQxN/eLNlVyt3EjqCzVwEHWhqh/nA="};
 var CP_PACK_OUVERT = false;
+var CP_QUALITES = []; /* « ses autres qualités » (fiche de Lui) : chiffrées aussi */
 function cpT(s){ return String(s).replace(/\{FM\}/g, CP_FICHES.v.nom.toUpperCase()).replace(/\{F\}/g, CP_FICHES.v.nom); }
 function cpOuvrirPack(){
   if(CP_PACK_OUVERT || typeof CLE==="undefined" || !CLE || !window.crypto || !crypto.subtle) return;
@@ -30,6 +31,7 @@ function cpOuvrirPack(){
       var d = JSON.parse(new TextDecoder().decode(buf));
       if(d.v) CP_FICHES.v = d.v;
       if(d.msg) CP_MSG_ELLE = d.msg;
+      if(d.qualites) CP_QUALITES = d.qualites;
       CP_PACK_OUVERT = true;
       cpRendreFiches();
     }).catch(function(){});
@@ -229,7 +231,7 @@ try{ var cpG = localStorage.getItem("jdn-lui-perso"); if(cpG) CP.lui = +cpG || n
 function cpBarres(stats){
   return stats.map(function(st){
     var v = st[1], chance = /^Chances/.test(st[0]);
-    return '<div class="cp-stat'+(chance ? " chance" : "")+'"><span>'+st[0]+'</span><i><b style="width:'+Math.max(v,chance ? 1.5 : 0)+'%"></b></i><em>'+v+(chance ? " %" : "")+'</em></div>';
+    return '<div class="cp-stat'+(chance ? " chance" : "")+'"><span>'+st[0]+'</span><i><b style="width:'+Math.min(100, Math.max(v,chance ? 1.5 : 0))+'%"></b></i><em>'+v+(chance ? " %" : "")+'</em></div>';
   }).join("");
 }
 function cpEboyChoisi(){ return CP.lui ? cpEboys()[CP.lui-1] : null; }
@@ -242,6 +244,14 @@ function cpConstruireFiches(){
     + '<button type="button" class="cp-change v" id="cpChangeV" data-cp="v"></button>'
     + '<button type="button" class="cp-lock b" id="cpLockB" data-cp="b"></button><button type="button" class="cp-lock v" id="cpLockV" data-cp="v"></button>';
   $("accueil").appendChild(z);
+  /* « ses autres qualités » : clic écouté sur le conteneur (la fiche est redessinée souvent) */
+  z.addEventListener("click", function(ev){
+    if(ev.target.closest("#cpQualBtn")) cpQualOuvrir(true);
+    else if(ev.target.closest("#cpQualX")) cpQualOuvrir(false);
+  });
+  document.addEventListener("keydown", function(ev){
+    var q = $("cpQual"); if(q && !q.hidden && (ev.key==="Escape" || ev.key==="Backspace")){ ev.preventDefault(); cpQualOuvrir(false); }
+  });
   cpRendreFiches();
 }
 function cpFicheHtml(side){
@@ -256,7 +266,15 @@ function cpFicheHtml(side){
     + '<p class="cp-nom">'+nom+(e && e.titre ? ' <small>'+e.titre+'</small>' : '')+'</p>'
     + '<p class="cp-sous">'+sous+'</p>'
     + '<p class="cp-desc">'+desc+'</p>'
-    + '<div class="cp-stats">'+cpBarres(stats)+'</div>');
+    + '<div class="cp-stats">'+cpBarres(stats)+'</div>'
+    + (side==="b" && !e && CP_QUALITES.length ? '<button type="button" class="cp-qual-btn" id="cpQualBtn">Appuyer pour voir ses autres qualités <span aria-hidden="true">▸</span></button>'
+        + '<div class="cp-qual" id="cpQual" hidden><div class="cp-qual-tete"><span>Ses autres qualités <small>'+CP_QUALITES.length+'</small></span><button type="button" class="cp-qual-x" id="cpQualX" aria-label="Fermer">✕</button></div>'
+        + '<div class="cp-qual-liste cp-stats" id="cpQualListe"></div></div>' : ''));
+}
+function cpQualOuvrir(on){
+  var q = $("cpQual"); if(!q) return;
+  q.hidden = !on;
+  if(on){ var l = $("cpQualListe"); l.innerHTML = cpBarres(CP_QUALITES) + '<p class="cp-qual-fin">…et la liste continue, mais il est trop modeste pour tout dire.</p>'; l.scrollTop = 0; cpSon("ok"); }
 }
 /* le gros « + » à côté de chaque personnage (petite blague en dessous) */
 var CP_CHANGE_NOTE = {b:"Attention : ça revient à choisir un autre mec pour {F}.", v:"Attention : ça revient à choisir une autre fille pour Hicham."};
