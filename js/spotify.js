@@ -68,7 +68,9 @@ function spCreerLecteur(playlist, ev){
     nextVideo:function(){ if(SP.player) SP.player.nextTrack(); },
     setVolume:function(v){ if(SP.player) SP.player.setVolume(Math.max(0, Math.min(100, v))/100).catch(function(){}); },
     getPlayerState:function(){ return SP.etat; },
-    getVideoData:function(){ return {title:SP.titre}; },
+    getVideoData:function(){ return {title:SP.titre, nom:SP.nom||"", artiste:SP.artiste||"", image:SP.image||""}; },
+    getCurrentTime:function(){ return SP.pos==null ? 0 : (SP.pos + (SP.etat===1 ? Date.now()-SP.at : 0))/1000; },
+    getDuration:function(){ return (SP.dur||0)/1000; },
     setLoop:function(){}, setShuffle:function(){}, unMute:function(){}, playVideoAt:function(){},
     destroy:function(){ if(SP.player){ try{ SP.player.disconnect(); }catch(e){} } SP.player = null; SP.device = null; }
   };
@@ -85,7 +87,10 @@ function spCreerLecteur(playlist, ev){
     p.addListener("player_state_changed", function(s){
       if(!s) return;
       var t = s.track_window && s.track_window.current_track;
-      SP.titre = t ? t.name + " · " + (t.artists||[]).map(function(a){ return a.name; }).join(", ") : "";
+      SP.nom = t ? t.name : ""; SP.artiste = t ? (t.artists||[]).map(function(a){ return a.name; }).join(", ") : "";
+      var im = t && t.album && t.album.images || []; SP.image = im.length ? (im.filter(function(x){ return x.width>=250 && x.width<=400; })[0] || im[0]).url : "";
+      SP.titre = t ? SP.nom + " · " + SP.artiste : "";
+      SP.pos = s.position||0; SP.dur = s.duration||0; SP.at = Date.now();
       var avant = SP.etat; SP.etat = s.loading ? 3 : (s.paused ? 2 : 1);
       if(SP.etat!==avant) ev.onStateChange({data:SP.etat});
     });

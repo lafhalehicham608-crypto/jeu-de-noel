@@ -87,8 +87,23 @@ function fondFondu(){
   try{ p.setVolume(Math.round(FOND.vol)); }catch(e){}
 }
 function fondTitre(){
-  var t = ""; try{ var d = FOND.lecteur.getVideoData(); t = d && d.title ? d.title : ""; }catch(e){}
-  FOND.titre = t;
+  var d = null; try{ d = FOND.lecteur.getVideoData(); }catch(e){}
+  d = d || {};
+  FOND.titre = d.title || "";
+  if(fondSpotify()){ FOND.nom = d.nom || FOND.titre; FOND.artiste = d.artiste || ""; FOND.image = d.image || ""; return; }
+  /* YouTube : « Artiste - Titre (Clip officiel) » → titre et artiste séparés, pochette = image de la vidéo */
+  var t = FOND.titre.replace(/\s*[\(\[][^\)\]]*(clip|video|vidéo|audio|lyric|officiel|official|visuali[sz]er)[^\)\]]*[\)\]]/ig, "").trim();
+  var i = t.indexOf(" - ");
+  if(i>0){ FOND.artiste = t.slice(0,i).trim(); FOND.nom = t.slice(i+3).trim(); }
+  else { FOND.nom = t; FOND.artiste = (d.author||"").replace(/\s*-\s*Topic$/,"").replace(/VEVO$/,""); }
+  FOND.image = d.video_id ? "https://i.ytimg.com/vi/"+d.video_id+"/hqdefault.jpg" : "";
+}
+/* où en est le son (en secondes) */
+function fondPosition(){
+  var p = FOND.lecteur, r = {pos:0, dur:0};
+  if(!p || !FOND.pret) return r;
+  try{ r.pos = +p.getCurrentTime()||0; r.dur = +p.getDuration()||0; }catch(e){}
+  return r;
 }
 function fondAction(a, v){
   if(!fondActif()) return;
@@ -115,14 +130,9 @@ function fondBasculerMuet(){
 function majBoutonSon(){
   if(estManette) return;
   try{ localStorage.setItem("jdn-fond-muet", FOND.muet ? "1" : "0"); }catch(e){}
-  var b = $("btnSon"); if(!b) return;
-  b.hidden = !fondActif();
-  b.textContent = FOND.muet ? "🔇 Muet" : "🔊 Musique";
-  b.setAttribute("aria-pressed", String(FOND.muet));
-  b.classList.toggle("off", FOND.muet);
+  if(typeof lectMaj==="function") lectMaj();
 }
 if(!estManette){
-  $("btnSon").onclick = fondBasculerMuet;
   document.addEventListener("keydown", function(e){
     if(e.repeat || e.ctrlKey || e.metaKey || e.altKey || (e.key!=="m" && e.key!=="M")) return;
     var t = document.activeElement && document.activeElement.tagName;
@@ -133,7 +143,10 @@ if(!estManette){
 }
 function fondResume(){
   if(!fondActif()) return null;
+  var p = fondPosition();
   return {on:FOND.demarre && FOND.pret, pause:FOND.pause, bloque:FOND.bloque, titre:FOND.titre,
+          nom:FOND.nom||"", artiste:FOND.artiste||"", image:FOND.image||"", source:fondSpotify() ? "spotify" : "youtube",
+          pos:Math.round(p.pos), dur:Math.round(p.dur),
           mode:FOND.mode, muet:FOND.muet, vol:fondVolumeVoulu(), auto:fondCible()};
 }
 /* petit rappel sur la télé quand la musique attend un appui */

@@ -502,30 +502,5 @@ $("btnRetourTV").onclick = function(){ location.href = location.pathname; };
   window.addEventListener("appinstalled", function(){ bloc.hidden = true; });
 })();
 
-/* ---------- Télécommande de la musique de fond (en haut à gauche des téléphones) ---------- */
-function rendreFondManette(f){
-  /* le bouton est toujours là ; si la télé n'envoie rien sur la musique, elle a une ancienne version du site */
-  $("mFond").hidden = false;
-  ["mFondPlay","mFondSuiv","mFondMuet","mFondAuto","mFondCurseur"].forEach(function(id){ $(id).disabled = !f; });
-  if(!f){ $("mFond").classList.add("off"); $("mFondTitre").textContent = "La télé n'a pas la musique de fond"; $("mFondVol").textContent = "Recharge la page sur la télé pour avoir la dernière version du site."; return; }
-  $("mFond").classList.toggle("off", !!f.pause || !f.on);
-  $("mFondTitre").textContent = f.titre ? "♪ "+f.titre : (f.bloque ? "Appuie sur la télé pour lancer la musique" : f.on ? "Musique de fond" : "Musique de fond (pas lancée)");
-  var enPause = !!f.pause || !f.on; $("mFondPlay").textContent = enPause ? "Lecture" : "Pause"; $("mFondPlay").setAttribute("data-a", enPause ? "play" : "pause");
-  $("mFondMuet").classList.toggle("actif", !!f.muet); $("mFondMuet").textContent = f.muet ? "🔇 Muet" : "🔈 Muet";
-  $("mFondAuto").classList.toggle("actif", f.mode!=="manuel");
-  if(!mFondGlisse) $("mFondCurseur").value = f.muet ? 0 : (f.vol||0);
-  $("mFondVol").textContent = f.muet ? "Son coupé" : f.mode==="manuel" ? "Manuel · "+f.vol+" %" : "Auto · "+f.vol+" % (le volume suit le jeu)";
-}
-$("mFond").onclick = function(){ $("mFondPanneau").hidden = !$("mFondPanneau").hidden; };
-$("mFondPlay").onclick = function(){ envoyer("fond", {a:$("mFondPlay").getAttribute("data-a")||"pause"}); };
-$("mFondSuiv").onclick = function(){ envoyer("fond", {a:"suivant"}); };
-$("mFondMuet").onclick = function(){ envoyer("fond", {a:"muet"}); };
-$("mFondAuto").onclick = function(){ envoyer("fond", {a:"auto"}); };
-/* le curseur : on règle soi-même (passe en manuel) ; envoi au plus toutes les 0,25 s pendant qu'on glisse */
-var mFondGlisse = false, mFondDernier = 0;
-$("mFondCurseur").addEventListener("input", function(e){
-  mFondGlisse = true; var now = Date.now();
-  $("mFondVol").textContent = "Manuel · "+e.target.value+" %";
-  if(now - mFondDernier > 250){ mFondDernier = now; envoyer("fond", {a:"vol", v:+e.target.value}); }
-});
-$("mFondCurseur").addEventListener("change", function(e){ envoyer("fond", {a:"vol", v:+e.target.value}); setTimeout(function(){ mFondGlisse = false; }, 600); });
+/* ---------- Télécommande de la musique de fond : le lecteur flottant (js/lecteur.js) ---------- */
+function rendreFondManette(f){ lectEtat(f); }

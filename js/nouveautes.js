@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"117", date:"15 décembre", titre:"Le lecteur de musique, partout", img:"",
+    points:["Une pastille musique en bas à gauche de la télé (en haut à gauche sur les téléphones), sur tous les écrans",
+            "Un appui : pochette, titre, artiste, Pause, Suivant, volume − / +, Muet et Auto",
+            "Nouvelle image d'Elle sur l'accueil"] },
   { v:"116", date:"15 décembre", titre:"La playlist de la soirée sur Spotify", img:"",
     points:["Les 10 sons de la soirée sont dans une playlist Spotify « Le Jeu de Noël · la soirée »",
             "Spotify connecté : la télé la joue toute seule, sans rien coller dans la banque"] },
