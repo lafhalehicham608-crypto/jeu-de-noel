@@ -187,11 +187,17 @@ function rendreBanque(){
       [{id:"", nom:"Non classé", emoji:"❔"}].concat(CLASSES).forEach(function(c){
         var grp = items.filter(function(g){ return (CLASSE[g.classe] ? g.classe : "")===c.id; });
         if(!grp.length && !c.id) return;
-        var t = el("li","bq-groupe"+(c.id ? "" : " non")+(grp.length ? "" : " vide"), c.emoji+"  "+c.nom+" · "+grp.length);
+        /* chaque classe se déplie d'un appui, comme les intensités (fermée par défaut, sauf si on y modifie un gage) */
+        var li = el("li","bq-grp-li"), dc = el("details","bq-grp"), kc = key+"|"+(c.id||"non");
+        if(ouverts[kc] || grp.some(function(g){ return g.id===editId; })) dc.open = true;
+        dc.addEventListener("toggle", function(){ ouverts[kc] = dc.open; });
+        var t = el("summary","bq-groupe"+(c.id ? "" : " non")+(grp.length ? "" : " vide"), c.emoji+"  "+c.nom+" · "+grp.length);
         if(c.c1){ t.style.setProperty("--c1", c.c1); t.style.setProperty("--c2", c.c2); }
-        liste.appendChild(t);
-        if(c.id) liste.appendChild(blocAjoutIci(p, n, c.id));
-        grp.forEach(function(g){ liste.appendChild(ligneGage(g)); });
+        dc.appendChild(t);
+        var sous = el("ul","bq-grp-liste");
+        if(c.id) sous.appendChild(blocAjoutIci(p, n, c.id));
+        grp.forEach(function(g){ sous.appendChild(ligneGage(g)); });
+        dc.appendChild(sous); li.appendChild(dc); liste.appendChild(li);
       });
       det.appendChild(liste); bloc.appendChild(det);
     });

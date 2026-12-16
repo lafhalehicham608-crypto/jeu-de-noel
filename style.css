@@ -848,6 +848,16 @@ body.m-action #mInstaller{display:none}
 .bq-groupe:first-child{margin-top:.4em}
 .bq-groupe.non{background:rgba(255,255,255,.1);color:var(--mute)}
 .bq-groupe.vide{opacity:.45}
+.bq .bq-grp-li{display:block;list-style:none;margin:0;padding:0;border-bottom:0}
+.bq-sec summary.bq-groupe{color:#fff;padding:.25em .9em;margin:.55em 0 .2em;font-size:.85em;font-weight:800}
+.bq-sec summary.bq-groupe.non{color:var(--mute)}
+.bq-grp{display:block}
+summary.bq-groupe{cursor:pointer;list-style:none;user-select:none}
+summary.bq-groupe::-webkit-details-marker{display:none}
+summary.bq-groupe::before{content:"▸";display:inline-block;margin-right:.5em;transition:transform .2s}
+.bq-grp[open]>summary.bq-groupe::before{transform:rotate(90deg)}
+
+.bq-grp-liste{list-style:none;margin:0;padding:0 0 .3em}
 .bq-ajout-ici{list-style:none;margin:0 0 .4em;padding:0}
 .bq-ajout-ici .bq-plus{font-size:.8em;padding:.3em .9em;opacity:.8}
 .bq-ajout-ici.ouvert{display:flex;gap:.6em;align-items:flex-start;flex-wrap:wrap}
