@@ -14,9 +14,10 @@
 <title>Le Jeu de Noël</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Manrope:wght@400;500;600;700;800&family=Monoton&family=Playfair+Display:ital,wght@0,600;0,800;1,600;1,800&family=Sora:wght@300;400;600;800&display=swap">
-<link rel="stylesheet" href="style.css?v=131">
-<link rel="stylesheet" href="visuel-2.css?v=131">
-<link rel="stylesheet" href="intro.css?v=131">
+<link rel="stylesheet" href="style.css?v=132">
+<link rel="stylesheet" href="visuel-2.css?v=132">
+<link rel="stylesheet" href="intro.css?v=132">
+<link rel="stylesheet" href="arcade.css?v=132">
 <script>try{document.documentElement.setAttribute("data-visuel", localStorage.getItem("jdn-visuel")||"2");}catch(e){document.documentElement.setAttribute("data-visuel","2");}
 try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("jdn-accueil")==="2" ? "2" : "1");}catch(e){}</script>
 </head>
@@ -92,10 +93,10 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
   <section class="screen" id="accueil">
     <div class="acc-persos" aria-hidden="true">
       <div class="acc-perso b">
-        <img class="acc-silhouette acc-lui" src="img/perso-lui.webp?v=131" alt="" loading="lazy" decoding="async">
+        <img class="acc-silhouette acc-lui" src="img/perso-lui.webp?v=132" alt="" loading="lazy" decoding="async">
         <span class="acc-socle"></span>
       </div>
-      <div class="acc-perso v"><img src="img/perso-elle.webp?v=131" alt="" loading="lazy" decoding="async"><span class="acc-socle"></span></div>
+      <div class="acc-perso v"><img src="img/perso-elle.webp?v=132" alt="" loading="lazy" decoding="async"><span class="acc-socle"></span></div>
     </div>
     <p class="eyebrow">Vodka games · gage ou verre</p>
     <h1 class="titre">Le Jeu de Noël</h1>
@@ -132,12 +133,45 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
     <p class="eyebrow">Choisis un mode</p>
     <div class="row">
       <button class="plein mode" data-primary id="btnClassique">Mode classique<small>Parties de 10 manches · mini-jeux et gages</small></button>
-      <button class="mode" disabled>Arcade<small>Bientôt</small></button>
+      <button class="mode" id="btnArcade">Arcade<small>Gages à la chaîne ou mini-jeux au choix, sans parties</small></button>
       <button class="mode" id="btnLabo">Labo<small>Tester chaque mini-jeu et chaque écran de gage</small></button>
       <button class="mode" id="btnBanque">Banque à gages<small>Ajouter et gérer vos gages</small></button>
     </div>
     <div class="choix-visuel" id="choixVisuel">Visuel <button class="petit" data-vis="1">1 · Néon</button><button class="petit" data-vis="2">2 · Nuit dorée</button></div>
     <div class="choix-visuel" id="choixAccueil">Accueil <button class="petit" data-acc="1">1 · Classique</button><button class="petit" data-acc="2">2 · Personnages</button></div>
+  </section>
+
+  <section class="screen" id="arcade" hidden>
+    <div class="arc-tete">
+      <button class="petit arc-retour" id="arcRetour">← Modes</button>
+      <p class="eyebrow">Mode arcade</p>
+      <h2 class="arc-titre">Joue comme tu veux</h2>
+    </div>
+    <div class="arc-split">
+      <div class="arc-pan arc-gages">
+        <div class="arc-cdo" aria-hidden="true"><img class="arc-cdo-c" src="img/cadeau-corps-v.webp?v=132" alt=""><img class="arc-cdo-k" src="img/cadeau-couvercle-v.webp?v=132" alt=""></div>
+        <p class="arc-pan-eye">À gauche</p>
+        <h3 class="arc-pan-titre">Des gages</h3>
+        <p class="arc-pan-sub" id="arcCompteur">Un gage, puis un autre, puis un autre…</p>
+        <button class="plein arc-gros" data-primary id="arcGageH"><span>🎲 Gage au hasard</span><small>Pour l'un ou pour l'autre</small></button>
+        <div class="arc-duo">
+          <button class="arc-pour b" id="arcGageB"><small>Gage pour</small><span class="arc-qui">Lui</span></button>
+          <button class="arc-pour v" id="arcGageV"><small>Gage pour</small><span class="arc-qui">Elle</span></button>
+        </div>
+        <div class="arc-niv"><span class="arc-niv-lib">Niveau</span><div class="arc-niv-choix" id="arcNiv"></div></div>
+        <p class="arc-niv-info" id="arcNivInfo"></p>
+      </div>
+      <div class="arc-ou" aria-hidden="true"><span>ou</span></div>
+      <div class="arc-pan arc-jeux">
+        <div class="arc-manette" aria-hidden="true">🎮</div>
+        <p class="arc-pan-eye">À droite</p>
+        <h3 class="arc-pan-titre">Des mini-jeux</h3>
+        <p class="arc-pan-sub">Au hasard, ou choisis ton jeu</p>
+        <button class="arc-gros arc-hasard" id="arcHasard"><span>🎰 Jeu au hasard</span><small>La machine choisit pour vous</small></button>
+        <button class="arc-tog" id="arcGageJeu" aria-pressed="true">Gage pour le perdant : <b class="arc-tog-val">Oui</b></button>
+        <div class="arc-jeux-grille" id="arcJeux"></div>
+      </div>
+    </div>
   </section>
 
   <section class="screen" id="labo" hidden>
@@ -780,48 +814,50 @@ try{document.documentElement.setAttribute("data-accueil", localStorage.getItem("
   <section class="screen" id="m-ok" hidden>
     <p class="eyebrow" id="mOkTitre"></p>
     <button class="plein m-gros" id="mOk">Continuer</button>
+    <div class="m-arcade" id="mArcade" hidden></div>
   </section>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script src="config.js?v=131"></script>
-<script src="js/classes.js?v=131"></script>
-<script src="js/son.js?v=131"></script>
-<script src="js/ordres-pack.js?v=131"></script>
-<script src="js/base.js?v=131"></script>
-<script src="js/tv.js?v=131"></script>
-<script src="js/spotify.js?v=131"></script>
-<script src="js/fond.js?v=131"></script>
-<script src="js/lecteur.js?v=131"></script>
-<script src="js/nouveautes.js?v=131"></script>
-<script src="js/jeux/quiz.js?v=131"></script>
-<script src="js/jeux/casino.js?v=131"></script>
-<script src="js/jeux/blackjack.js?v=131"></script>
-<script src="js/personnages.js?v=131"></script>
-<script src="js/jeux/qui-est-ce.js?v=131"></script>
-<script src="js/jeux/mages.js?v=131"></script>
-<script src="js/joystick.js?v=131"></script>
-<script src="js/jeux/classiques.js?v=131"></script>
-<script src="js/jeux/bolides.js?v=131"></script>
-<script src="js/jeux/grandprix.js?v=131"></script>
-<script src="js/jeux/rallye.js?v=131"></script>
-<script src="js/jeux/sumo.js?v=131"></script>
-<script src="js/jeux/dessin.js?v=131"></script>
-<script src="js/jeux/bombe.js?v=131"></script>
-<script src="js/jeux/curling.js?v=131"></script>
-<script src="js/jeux/paroles-catalogue.js?v=131"></script>
-<script src="js/jeux/paroles.js?v=131"></script>
-<script src="js/jeux/pileface.js?v=131"></script>
-<script src="js/jeux/av-pack.js?v=131"></script>
-<script src="js/jeux/av.js?v=131"></script>
-<script src="js/gage.js?v=131"></script>
-<script src="js/labo.js?v=131"></script>
-<script src="js/cpu.js?v=131"></script>
-<script src="js/manette.js?v=131"></script>
-<script src="js/demarrage.js?v=131"></script>
-<script src="js/choix-perso.js?v=131"></script>
-<script src="js/intro.js?v=131"></script>
+<script src="config.js?v=132"></script>
+<script src="js/classes.js?v=132"></script>
+<script src="js/son.js?v=132"></script>
+<script src="js/ordres-pack.js?v=132"></script>
+<script src="js/base.js?v=132"></script>
+<script src="js/tv.js?v=132"></script>
+<script src="js/spotify.js?v=132"></script>
+<script src="js/fond.js?v=132"></script>
+<script src="js/lecteur.js?v=132"></script>
+<script src="js/nouveautes.js?v=132"></script>
+<script src="js/jeux/quiz.js?v=132"></script>
+<script src="js/jeux/casino.js?v=132"></script>
+<script src="js/jeux/blackjack.js?v=132"></script>
+<script src="js/personnages.js?v=132"></script>
+<script src="js/jeux/qui-est-ce.js?v=132"></script>
+<script src="js/jeux/mages.js?v=132"></script>
+<script src="js/joystick.js?v=132"></script>
+<script src="js/jeux/classiques.js?v=132"></script>
+<script src="js/jeux/bolides.js?v=132"></script>
+<script src="js/jeux/grandprix.js?v=132"></script>
+<script src="js/jeux/rallye.js?v=132"></script>
+<script src="js/jeux/sumo.js?v=132"></script>
+<script src="js/jeux/dessin.js?v=132"></script>
+<script src="js/jeux/bombe.js?v=132"></script>
+<script src="js/jeux/curling.js?v=132"></script>
+<script src="js/jeux/paroles-catalogue.js?v=132"></script>
+<script src="js/jeux/paroles.js?v=132"></script>
+<script src="js/jeux/pileface.js?v=132"></script>
+<script src="js/jeux/av-pack.js?v=132"></script>
+<script src="js/jeux/av.js?v=132"></script>
+<script src="js/gage.js?v=132"></script>
+<script src="js/labo.js?v=132"></script>
+<script src="js/arcade.js?v=132"></script>
+<script src="js/cpu.js?v=132"></script>
+<script src="js/manette.js?v=132"></script>
+<script src="js/demarrage.js?v=132"></script>
+<script src="js/choix-perso.js?v=132"></script>
+<script src="js/intro.js?v=132"></script>
 </body>
 </html>

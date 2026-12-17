@@ -4,7 +4,7 @@
 function finManche(perdant, detail){
   S.perdant = perdant; S.st[perdant].perdu++; S.tot[perdant].perdu++;
   montrer("resultat");
-  if(S.labo && LABO.apres==="retour"){ $("resTitre").textContent = S.noms[autre(perdant)]+" gagne la manche"; $("resSub").textContent = detail; plus_tard(retourLabo, 2600); return; }
+  if(S.labo && (S.arcade ? !ARCADE.gageJeu : LABO.apres==="retour")){ $("resTitre").textContent = S.noms[autre(perdant)]+" gagne la manche"; $("resSub").textContent = detail; plus_tard(retourLabo, 2600); return; }
   $("resTitre").textContent = S.noms[autre(perdant)]+" gagne la manche";
   $("resSub").textContent = detail;
   /* plus de roue automatique : on révèle le gage quand on est prêts */
@@ -375,7 +375,7 @@ function finPartie(){
     corps.appendChild(tr);
   });
   $("btnSuite").textContent = derniere ? "Nouvelle séquence" : "Partie suivante · "+SEQUENCE[S.partie+1].nom;
-  if(S.labo){ $("btnSuite").textContent = "Retour au Labo"; $("btnSuite").onclick = retourLabo; return; }
+  if(S.labo){ $("btnSuite").textContent = S.arcade ? "Retour à l'Arcade" : "Retour au Labo"; $("btnSuite").onclick = retourLabo; return; }
   $("btnSuite").onclick = function(){
     if(derniere){ S.partie = 0; S.tot = {b:stats0(),v:stats0()}; } else S.partie++;
     lancerIntro();

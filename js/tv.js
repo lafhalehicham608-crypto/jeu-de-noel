@@ -1,7 +1,7 @@
 /* Le Jeu de Noël · Écrans de la télé : accueil, joueurs, modes, intro de partie, roulette des mini-jeux */
 "use strict";
 /* ---------- Affichage TV ---------- */
-var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface","av","libre","resultat","classe","gage","fin","banque","persos","labo"];
+var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface","av","libre","resultat","classe","gage","fin","banque","persos","labo","arcade"];
 function montrer(id){
   gen++;
   if(id!=="accueil" && typeof INTRO!=="undefined" && INTRO && INTRO.actif()) INTRO.fermer();
@@ -10,7 +10,7 @@ function montrer(id){
   document.body.setAttribute("data-ecran", id);
   document.body.classList.toggle("ecran-canvas", ["course","duel","gp","rallye","sumo","mages","bombe","blackjack","curling"].indexOf(id)>=0);
   ECRANS.forEach(function(e){$(e).hidden = e!==id});
-  $("hud").hidden = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface","av","libre","resultat","classe","gage","modes","labo","fin"].indexOf(id)<0;
+  $("hud").hidden = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface","av","libre","resultat","classe","gage","modes","labo","arcade","fin"].indexOf(id)<0;
   if($("hud").hidden && !$("verresPanneau").hidden) fermerVerres();
   if(id!=="gage") neon(null);
   $("btnQuitter").hidden = id==="accueil" || id==="banque" || id==="persos";
@@ -34,7 +34,7 @@ function majHud(){
   g.children[0].textContent = (S.partie+1)+" "+SEQUENCE[S.partie].nom;
   g.children[1].textContent = S.manche+"/"+nbManches();
   $("hudG").appendChild(g);
-  $("hudG").hidden = ["modes","labo","fin"].indexOf(S.ecran)>=0;
+  $("hudG").hidden = !!S.arcade || ["modes","labo","arcade","fin"].indexOf(S.ecran)>=0;
   $("hudD").textContent = "";
   ["b","v"].forEach(function(s){
     var n = SOIREE[s], prec = hudPrec[s] || 0;
@@ -148,8 +148,8 @@ function verreBu(cote){
 var quitterTimer = null;
 function annulerQuitter(){ clearTimeout(quitterTimer); quitterTimer=null; var b=$("btnQuitter"); b.classList.remove("confirme"); b.textContent="Arrêter le jeu"; }
 function quitter(){ S.jeu=null; S.perdant=null; S.fait=false; S.gt=null; S.gc=null; S.oblig=false;
-  if(S.labo && S.ecran!=="labo"){ retourLabo(); return; }
-  S.labo=false; montrer("accueil"); }
+  if(S.labo && S.ecran!=="labo" && S.ecran!=="arcade"){ retourLabo(); return; }
+  S.labo=false; S.arcade=false; montrer("accueil"); }
 $("btnQuitter").onclick = function(){
   var b=$("btnQuitter");
   if(b.classList.contains("confirme")){ quitter(); return; }
@@ -201,7 +201,7 @@ $("btnParti").onclick = function(){ majNoms(); if(S.noms.b&&S.noms.v) montrer("m
 
 /* Modes */
 $("btnClassique").onclick = function(){
-  S.labo = false;
+  S.labo = false; S.arcade = false;
   S.partie = 0; S.tot = {b:stats0(),v:stats0()}; paquets = {};
   lancerIntro();
 };

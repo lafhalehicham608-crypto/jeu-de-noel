@@ -40,7 +40,7 @@ function mages(){
   S.jeu = {id:"mages", m:{b:mgNouveau("b"), v:mgNouveau("v")}, sorts:[], parts:[], textes:[], dangers:[], gel:0, ralenti:0, secousse:0,
     cam:{x:800, y:470, k:1}, camCible:null, temps:0, reste:MG.DUREE, phase:"intro", phaseT:0, titre:"PRÊTS ?", titreT:0, coups:{b:0, v:0}};
   ["b","v"].forEach(function(s){ S.jeu.m[s].el = cles[rnd(cles.length)]; });
-  if(S.labo && typeof LABO!=="undefined" && ELEMENTS[LABO.el]){ S.jeu.m.b.el = LABO.el; S.jeu.m.v.el = LABO.el; }
+  if(S.labo && !S.arcade && typeof LABO!=="undefined" && ELEMENTS[LABO.el]){ S.jeu.m.b.el = LABO.el; S.jeu.m.v.el = LABO.el; }
   montrer("mages"); diffuser();
   var cv = $("cvMages"), ctx = cv.getContext("2d"), g0 = gen, last = null, fonds = null, fK = "";
   var C = {b:couleur("--bleu")||"#2fa8ff", v:couleur("--violet")||"#b84dff", fg:couleur("--fg")||"#fff"};

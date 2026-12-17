@@ -2,6 +2,11 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"132", date:"17 décembre", titre:"Le mode Arcade est ouvert", img:"",
+    points:["Dans les modes : « Arcade », pour jouer sans suivre les parties 1, 2, 3",
+            "À gauche, des gages à la chaîne : pour Lui, pour Elle ou au hasard, au niveau choisi",
+            "À droite, des mini-jeux : au hasard ou au choix, avec ou sans gage pour le perdant",
+            "Sur le téléphone : « Gage pour moi », « Gage pour l'autre », « Jeu au hasard »"] },
   { v:"131", date:"17 décembre", titre:"Une entrée de film pour le choix des persos", img:"",
     points:["Les deux persos apparaissent en grand au centre, puis glissent à leur place",
             "Ensuite les cartes, le VS, les boutons et le reste arrivent un par un",

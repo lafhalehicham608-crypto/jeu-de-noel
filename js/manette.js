@@ -126,6 +126,7 @@ function brancherTV(){
   room.on("bombe", function(m){ if(m.data && S.ecran==="bombe") bmRepondre(m.data.side, m.data.i, m.data.ok); });
   room.on("dessin", function(m){ if(m.data && S.ecran==="dessin") dsAction(m.data); });
   room.on("mage", function(m){ if(m.data && S.ecran==="mages") actionMage(m.data.side, m.data.a); });
+  room.on("arcade", function(m){ if(typeof arcadeMsg==="function") arcadeMsg(m.data); });
   room.on("libre", function(m){ if(m.data) libreGagne(m.data.g); });
   room.on("fond", function(m){ if(m.data) fondAction(m.data.a, m.data.v); });
   room.on("ok", function(){ if(S.ecran==="resultat"){ revelerGage(); return; } if(["accueil","joueurs","modes","intro","fin"].indexOf(S.ecran)>=0) cliquerPrincipal(); });
@@ -379,6 +380,21 @@ function rendreManette(e){
     /* le cadeau 3D : il flotte, on le touche, il s'ouvre ici et la télé révèle le gage */
     if(!e.attenteGage && !mCdo.ouvert) mOuvrirCadeau(false);
     mMontrer("m-cadeau"); mPreparerCadeau(e.perdant, noms[e.perdant]||"");
+  } else if(e.ecran==="arcade"){
+    /* Arcade : le téléphone lance un gage ou un jeu */
+    mMontrer("m-ok"); $("mOkTitre").textContent = "Arcade"; $("mOk").hidden = true;
+    var ma = $("mArcade");
+    if(ma.getAttribute("data-k")!==COTE+"|"+(noms[COTE==="b"?"v":"b"]||"")){
+      ma.setAttribute("data-k", COTE+"|"+(noms[COTE==="b"?"v":"b"]||""));
+      ma.innerHTML = "";
+      var autreN = noms[COTE==="b"?"v":"b"] || (COTE==="b" ? "Elle" : "Lui");
+      [["🎁 Gage pour moi", {a:"gage", pour:COTE}, "plein "+COTE],
+       ["🎁 Gage pour "+autreN, {a:"gage", pour:COTE==="b"?"v":"b"}, COTE==="b"?"v":"b"],
+       ["🎲 Gage au hasard", {a:"gage", pour:"h"}, ""],
+       ["🎰 Jeu au hasard", {a:"jeu"}, "plein"]].forEach(function(x){
+        var b = el("button", "m-gros m-arc "+x[2], x[0]); b.onclick = function(){ envoyer("arcade", x[1]); }; ma.appendChild(b);
+      });
+    }
   } else if(e.ecran==="roulette" || e.ecran==="resultat" || e.ecran==="banque" || e.ecran==="persos" || e.ecran==="qui" || e.ecran==="labo"){
     mMontrer("m-ok"); $("mOkTitre").textContent = e.ecran==="roulette" ? "Tirage du mini-jeu…" : e.ecran==="banque" ? "Banque à gages ouverte sur la télé" : e.ecran==="persos" ? "Personnages ouverts sur la télé" : e.ecran==="labo" ? "Labo ouvert sur la télé" : e.ecran==="qui" ? "Qui est-ce ? · regarde la télé" : "Résultat à l'écran";
     $("mOk").hidden = true;
@@ -389,6 +405,7 @@ function rendreManette(e){
     $("mOk").textContent = e.ecran==="accueil" ? "Jouer" : e.ecran==="modes" ? "Mode classique" : e.ecran==="intro" ? "Lancer la partie" : "Continuer";
   }
   $("mQuitter").hidden = e.ecran==="accueil";
+  $("mArcade").hidden = e.ecran!=="arcade";
   $("mPasser").hidden = ["roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface","av"].indexOf(e.ecran)<0;
   mCdo.attendait = e.ecran==="resultat" && !!e.attenteGage;
   if(e.ecran!=="resultat" && mCdo.jusque <= Date.now()){ mCdo.cle = ""; mCdo.ouvert = false; }

@@ -26,12 +26,13 @@ var LB_GAGES = [
 ];
 
 function reinitLabo(){
-  S.labo = true; S.partie = LABO.partie; S.manche = 1;
+  S.labo = true; S.arcade = false; S.partie = LABO.partie; S.manche = 1;
   S.st = {b:stats0(),v:stats0()}; S.tot = {b:stats0(),v:stats0()}; paquets = {};
   S.jeu = null; S.perdant = null; S.fait = false; S.gt = null; S.gc = null; S.oblig = false;
   if(!S.noms.b) S.noms.b = "Lui"; if(!S.noms.v) S.noms.v = "Elle";
 }
 function retourLabo(){
+  if(S.arcade && typeof retourArcade==="function"){ retourArcade(); return; }
   S.jeu = null; S.perdant = null; S.fait = false; S.gt = null; S.gc = null; S.oblig = false;
   if(typeof touches!=="undefined") touches = {};
   if(typeof DIRK!=="undefined") DIRK = {b:0,v:0};
@@ -214,5 +215,5 @@ function rendreLaboListe(){
   cherche.oninput = function(){ LABO.lCherche = cherche.value; remplir(); };
   remplir();
 }
-$("btnLabo").onclick = function(){ retourLabo(); };
+$("btnLabo").onclick = function(){ S.arcade = false; retourLabo(); };
 $("btnLaboRetour").onclick = function(){ S.labo = false; montrer("modes"); };
