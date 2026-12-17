@@ -4,6 +4,7 @@
 var ECRANS = ["accueil","joueurs","modes","intro","roulette","reflexe","carte","chrono","course","uno","duel","gp","rallye","sumo","dessin","bombe","quiz","casino","blackjack","qui","mages","curling","paroles","pileface","av","libre","resultat","classe","gage","fin","banque","persos","labo"];
 function montrer(id){
   gen++;
+  if(id!=="accueil" && typeof INTRO!=="undefined" && INTRO && INTRO.actif()) INTRO.fermer();
   if(id!=="gage" && typeof sonDetruire==="function" && S.gs){ sonDetruire(); S.gs = null; }
   S.ecran = id;
   document.body.setAttribute("data-ecran", id);

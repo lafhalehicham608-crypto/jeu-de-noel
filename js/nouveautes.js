@@ -2,6 +2,11 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"130", date:"17 décembre", titre:"Une vraie intro de jeu vidéo", img:"",
+    points:["Au lancement : « Vodka Games présente », puis les images défilent en fondu comme une intro de jeu",
+            "Nouvel écran titre « Appuie pour jouer », avec la neige qui tombe",
+            "Un appui passe l'intro (clic, Entrée ou « Jouer » sur le téléphone)",
+            "L'écran de choix des persos est plus léger : juste « Choisissez vos personnages »"] },
   { v:"129", date:"16 décembre", titre:"Banque : les classes se déplient", img:"",
     points:["Dans chaque intensité, chaque classe se déplie d'un appui, comme les intensités"] },
   { v:"128", date:"16 décembre", titre:"Partie contre le CPU : plus de blocage", img:"",

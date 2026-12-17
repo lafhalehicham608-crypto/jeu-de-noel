@@ -89,6 +89,8 @@ function diffuser(){
   if(room && !estManette){ room.emit("etat", etat()).catch(function(){}); }
 }
 function cliquerPrincipal(){
+  /* intro à l'écran : « Jouer » sur le téléphone fait comme un appui sur la télé */
+  if(typeof INTRO!=="undefined" && INTRO && INTRO.actif()){ INTRO.appui(); return; }
   var b = $(S.ecran).querySelector("[data-primary]:not([disabled])");
   if(b) b.click();
 }

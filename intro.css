@@ -1,0 +1,122 @@
+/* Le Jeu de Noël · Intro façon jeu vidéo (js/intro.js) */
+html.intro-active, html.intro-active body{overflow:hidden}
+.ij{position:fixed;inset:0;z-index:500;background:#050307;overflow:hidden;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+  transition:opacity 1s ease, filter 1s ease}
+.ij.ferme{opacity:0;filter:brightness(2.2) blur(6px);pointer-events:none}
+
+/* ---------- images ---------- */
+.ij-scene{position:absolute;inset:0;transition:filter 1.6s ease, transform 1.6s ease}
+.ij-diapo{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;
+  will-change:opacity,transform;transition:opacity 1.6s cubic-bezier(.45,0,.25,1)}
+.ij-diapo.on{opacity:1}
+.ij-diapo.off{opacity:0}
+/* zoom lent (effet « Ken Burns »), une direction différente à chaque image */
+.ij-diapo.zoom-g{animation:ijZoomG var(--duree,8000ms) linear forwards}
+.ij-diapo.zoom-d{animation:ijZoomD var(--duree,8000ms) linear forwards}
+.ij-diapo.recul{animation:ijRecul var(--duree,8000ms) linear forwards}
+.ij-diapo.zoom-h{animation:ijZoomH var(--duree,8000ms) linear forwards}
+.ij-diapo.zoom-b{animation:ijZoomB var(--duree,8000ms) linear forwards}
+.ij-diapo.zoom-c{animation:ijZoomC var(--duree,8000ms) linear forwards}
+.ij-diapo.lent{animation:ijLent 14s ease-in-out forwards}
+@keyframes ijZoomG{from{transform:scale(1.02) translate3d(.6%,0,0)}to{transform:scale(1.075) translate3d(-.8%,-.2%,0)}}
+@keyframes ijZoomD{from{transform:scale(1.02) translate3d(-.6%,0,0)}to{transform:scale(1.075) translate3d(.8%,-.2%,0)}}
+@keyframes ijRecul{from{transform:scale(1.085)}to{transform:scale(1.01)}}
+@keyframes ijZoomH{from{transform:scale(1.03) translate3d(0,.6%,0)}to{transform:scale(1.075) translate3d(0,-.6%,0)}}
+@keyframes ijZoomB{from{transform:scale(1.075) translate3d(0,-.6%,0)}to{transform:scale(1.02) translate3d(0,.5%,0)}}
+@keyframes ijZoomC{from{transform:scale(1.01)}to{transform:scale(1.07) translate3d(.4%,.2%,0)}}
+@keyframes ijLent{from{transform:scale(1.06)}to{transform:scale(1.14)}}
+
+/* voile : vignette de cinéma ; sur l'écran titre il assombrit et floute les images */
+.ij-voile{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%);transition:background 1.6s ease}
+.phase-titre .ij-scene{filter:blur(8px) brightness(.5) saturate(1.15);transform:scale(1.04)}
+.phase-titre .ij-voile{background:radial-gradient(ellipse 60% 55% at center,rgba(8,3,10,.55),transparent 70%),
+  radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.75) 100%)}
+
+/* bandes noires de cinéma qui s'ouvrent au début */
+.ij-barres i{position:absolute;left:0;right:0;height:50.5%;background:#050307;transition:transform 1.8s cubic-bezier(.7,0,.2,1)}
+.ij-barres i:first-child{top:0}
+.ij-barres i:last-child{bottom:0}
+.phase-defile .ij-barres i:first-child,.phase-titre .ij-barres i:first-child{transform:translateY(-100%)}
+.phase-defile .ij-barres i:last-child,.phase-titre .ij-barres i:last-child{transform:translateY(100%)}
+
+/* ---------- « Vodka Games présente » ---------- */
+.ij-presente{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;
+  color:var(--or2,#f8e3b0);pointer-events:none;z-index:3;opacity:0;animation:ijPresente 2.6s ease forwards}
+.ij-presente span{font:600 clamp(22px,3vw,52px)/1 "Bodoni Moda",serif;letter-spacing:.42em;text-indent:.42em;text-transform:uppercase;
+  background:linear-gradient(100deg,#a8823f,#f8e3b0 45%,#fff 50%,#f8e3b0 55%,#a8823f);background-size:250% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:ijBrille 2.6s ease forwards}
+.ij-presente em{font:italic 500 clamp(16px,1.6vw,28px)/1 "Cormorant Garamond",serif;letter-spacing:.3em;color:rgba(248,227,176,.7)}
+.ij:not(.phase-logo) .ij-presente{display:none}
+@keyframes ijPresente{0%{opacity:0;transform:scale(.96)}25%{opacity:1}75%{opacity:1}100%{opacity:0;transform:scale(1.03)}}
+@keyframes ijBrille{from{background-position:120% 0}to{background-position:-20% 0}}
+
+/* ---------- barre de progression façon « stories » ---------- */
+.ij-segments{position:absolute;z-index:4;left:clamp(16px,3vw,56px);right:clamp(16px,3vw,56px);top:clamp(12px,2.4vh,30px);
+  display:flex;gap:6px;opacity:0;transition:opacity .8s ease;pointer-events:none}
+.phase-defile .ij-segments{opacity:.85}
+.ij-segments i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden;position:relative}
+.ij-segments i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#e7c27d,#fff3d6);transform:scaleX(0);transform-origin:left}
+.ij-segments i.fait::after{transform:scaleX(1)}
+.ij-segments i.en-cours::after{animation:ijSeg var(--duree,5000ms) linear forwards}
+@keyframes ijSeg{to{transform:scaleX(1)}}
+
+.ij-passer{position:absolute;z-index:4;right:clamp(16px,3vw,56px);top:calc(clamp(12px,2.4vh,30px) + 14px);margin:0;
+  font:600 clamp(12px,1vw,17px)/1 Manrope,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75);
+  text-shadow:0 1px 6px rgba(0,0,0,.8);opacity:0;transition:opacity .8s ease .6s;pointer-events:none}
+.phase-defile .ij-passer{opacity:1}
+
+/* ---------- écran titre ---------- */
+.ij-titre{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;pointer-events:none;opacity:0;transition:opacity 1.2s ease .3s}
+.phase-titre .ij-titre{opacity:1}
+.ij-studio{margin:0;font:600 clamp(14px,1.5vw,26px)/1 "Bodoni Moda",serif;letter-spacing:.55em;text-indent:.55em;text-transform:uppercase;
+  color:rgba(248,227,176,.85);text-shadow:0 2px 14px rgba(0,0,0,.9)}
+.ij-logo{margin:.05em 0 0;font:400 clamp(70px,11.5vw,210px)/1.15 "Pinyon Script",cursive;padding:0 .25em;
+  filter:drop-shadow(0 6px 26px rgba(0,0,0,.85)) drop-shadow(0 0 40px rgba(231,194,125,.25))}
+.ij-logo span{display:inline-block;padding:0 .15em .1em;
+  background:linear-gradient(100deg,#9b7434 0%,#e7c27d 22%,#fff6dc 40%,#e7c27d 52%,#b8913f 70%,#f8e3b0 86%,#a8823f 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:ijOr 7s ease-in-out infinite alternate}
+@keyframes ijOr{from{background-position:0% 0}to{background-position:100% 0}}
+.ij-edition{margin:-.2em 0 0;display:flex;align-items:center;gap:.9em;font:italic 600 clamp(16px,1.9vw,32px)/1 "Cormorant Garamond",serif;
+  letter-spacing:.32em;text-indent:.32em;text-transform:uppercase;color:#ff5a6e;text-shadow:0 0 18px rgba(200,48,79,.75),0 2px 10px rgba(0,0,0,.9)}
+.ij-edition::before,.ij-edition::after{content:"";width:clamp(40px,6vw,110px);height:1px;background:linear-gradient(90deg,transparent,#ff5a6e)}
+.ij-edition::after{transform:scaleX(-1)}
+.ij-start{margin:clamp(34px,7vh,90px) 0 0;font:700 clamp(20px,2.3vw,40px)/1 Manrope,system-ui,sans-serif;letter-spacing:.32em;text-indent:.32em;
+  text-transform:uppercase;color:#fff}
+.ij-start span{display:inline-block;padding:.75em 1.6em;border-radius:999px;border:1px solid rgba(231,194,125,.6);
+  background:linear-gradient(180deg,rgba(40,14,22,.55),rgba(10,4,8,.55));box-shadow:0 0 0 0 rgba(231,194,125,.5),inset 0 0 22px rgba(231,194,125,.12);
+  animation:ijPulse 2.2s ease-in-out infinite}
+@keyframes ijPulse{0%,100%{opacity:.75;box-shadow:0 0 0 0 rgba(231,194,125,.35),inset 0 0 22px rgba(231,194,125,.12)}
+  50%{opacity:1;box-shadow:0 0 0 14px rgba(231,194,125,0),inset 0 0 30px rgba(231,194,125,.25)}}
+.ij-aide{margin:1.1em 0 0;font:500 clamp(12px,1.05vw,18px)/1.3 Manrope,system-ui,sans-serif;letter-spacing:.08em;color:rgba(255,255,255,.6);text-shadow:0 1px 6px #000}
+.ij-neige{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;opacity:0;transition:opacity 2s ease}
+.phase-titre .ij-neige{opacity:.8}
+
+/* entrée de l'écran titre : le logo descend doucement */
+.phase-titre .ij-studio,.phase-titre .ij-logo,.phase-titre .ij-edition,.phase-titre .ij-start,.phase-titre .ij-aide{animation-fill-mode:both}
+.phase-titre .ij-studio{animation:ijEntre 1.2s ease .2s both}
+.phase-titre .ij-logo{animation:ijEntreLogo 1.6s cubic-bezier(.2,.8,.2,1) .35s both}
+.phase-titre .ij-edition{animation:ijEntre 1.2s ease .9s both}
+.phase-titre .ij-aide{animation:ijEntre 1.2s ease 1.6s both}
+@keyframes ijEntre{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ijEntreLogo{from{opacity:0;transform:scale(1.12);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.phase-titre .ij-start{animation:ijEntre 1.2s ease 1.3s both}
+
+@media (max-aspect-ratio:1/1){
+  .ij-logo{font-size:clamp(56px,19vw,140px)}
+  .ij-edition{font-size:clamp(13px,3.6vw,22px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .ij-diapo{transition-duration:.6s}
+  .ij-start span,.ij-logo span{animation:none}
+}
+
+/* ---------- écran de choix des persos (accueil 2) : le grand titre est maintenant sur l'écran titre ---------- */
+.acc-sel-titre{display:none}
+html[data-accueil="2"] #accueil > .eyebrow,html[data-accueil="2"] #accueil.screen > .titre{display:none}
+html[data-accueil="2"] #accueil > .acc-sel-titre{display:flex;align-items:center;gap:.8em;grid-area:titre;position:relative;z-index:1;margin:0 0 .2em;
+  font:italic 600 min(3.4vw,5vh)/1.1 "Cormorant Garamond",serif;letter-spacing:.04em;color:var(--or2,#f8e3b0);text-shadow:0 2px 14px rgba(0,0,0,.7);white-space:nowrap}
+html[data-accueil="2"] #accueil > .acc-sel-titre::before,html[data-accueil="2"] #accueil > .acc-sel-titre::after{content:"";width:min(5vw,80px);height:1px;background:linear-gradient(90deg,transparent,var(--or,#e7c27d))}
+html[data-accueil="2"] #accueil > .acc-sel-titre::after{transform:scaleX(-1)}
