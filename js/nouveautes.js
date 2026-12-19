@@ -2,6 +2,10 @@
    Pour ajouter une mise à jour : une entrée EN HAUT du tableau (la plus récente d'abord).
    img = petite vignette facultative (dans img/). Ne jamais mettre ici de gage, de code ou d'info privée : le dépôt est public. */
 var NOUVEAUTES = [
+  { v:"133", date:"19 décembre", titre:"Mode fluide pour les télés", img:"",
+    points:["Sur une télé, le site coupe tout seul les effets lourds (flous, neige, reflets animés) et réduit la définition des jeux : tout est plus fluide",
+            "Bouton « Mode fluide » sur l'écran des modes pour l'activer ou le couper à la main",
+            "L'accueil avec les deux personnages est maintenant celui par défaut sur un nouvel appareil"] },
   { v:"132", date:"17 décembre", titre:"Le mode Arcade est ouvert", img:"",
     points:["Dans les modes : « Arcade », pour jouer sans suivre les parties 1, 2, 3",
             "À gauche, des gages à la chaîne : pour Lui, pour Elle ou au hasard, au niveau choisi",

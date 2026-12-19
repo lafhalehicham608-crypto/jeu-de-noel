@@ -14,6 +14,8 @@ var INTRO = (function(){
   var v = typeof VERSION_SITE!=="undefined" ? VERSION_SITE : "";
   var src = function(i){ return "img/intro/"+(i<9 ? "0" : "")+(i+1)+".webp?v="+v; };
   var reduit = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* mode fluide (télés) : pas de zoom lent sur les images ni de neige, juste les fondus */
+  var leger = document.documentElement.getAttribute("data-leger")==="1";
 
   var ov = document.createElement("div");
   ov.id = "introJeu"; ov.className = "ij phase-logo"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","Intro");
@@ -56,7 +58,7 @@ var INTRO = (function(){
   var MOUVEMENTS = ["zoom-g","zoom-d","recul","zoom-h","zoom-b","zoom-c"];
   function poser(im, i, classe){
     var d = document.createElement("div");
-    d.className = "ij-diapo "+(reduit ? "" : (classe || MOUVEMENTS[i % MOUVEMENTS.length]));
+    d.className = "ij-diapo "+(reduit || leger ? "" : (classe || MOUVEMENTS[i % MOUVEMENTS.length]));
     d.style.setProperty("--duree", (INTRO_DUREE + INTRO_FONDU*2)+"ms");
     d.style.backgroundImage = 'url("'+im.src+'")';
     scene.appendChild(d);
@@ -129,7 +131,7 @@ var INTRO = (function(){
   /* ---------- neige légère sur l'écran titre ---------- */
   var arreterNeige = false;
   function neige(){
-    var c = ov.querySelector("#ijNeige"); if(!c || reduit) return;
+    var c = ov.querySelector("#ijNeige"); if(!c || reduit || leger) return;
     var ctx = c.getContext("2d"), W = 0, H = 0, flocons = [];
     function taille(){ var r = Math.min(window.devicePixelRatio||1, 1.5); W = c.width = innerWidth*r; H = c.height = innerHeight*r; }
     taille(); window.addEventListener("resize", taille);

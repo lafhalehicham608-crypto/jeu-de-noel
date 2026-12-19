@@ -1926,3 +1926,14 @@ img.cp-lui-mini{width:100%;height:100%;object-fit:cover;object-position:50% 4%;t
 /* téléphone : pendant une partie, la pastille musique devient un simple rond pour ne pas cacher « Arrêter le jeu » */
 body.lect-tel:has(#mQuitter:not([hidden])) #lectBtn{padding:.25em;max-width:none}
 body.lect-tel:has(#mQuitter:not([hidden])) #lectBtn .lect-mini-txt,body.lect-tel:has(#mQuitter:not([hidden])) #lectBtn .lect-eq{display:none}
+
+/* ---------- Mode fluide (télés lentes) : on garde le jeu, on coupe les effets coûteux ---------- */
+html[data-leger="1"] *,html[data-leger="1"] *::before,html[data-leger="1"] *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;mix-blend-mode:normal!important}
+html[data-leger="1"] *:not(canvas):not(img),html[data-leger="1"] *::before,html[data-leger="1"] *::after{filter:none!important}
+html[data-leger="1"] #decor .bokeh,html[data-leger="1"] #decor .neige{display:none!important}
+html[data-leger="1"] #decor::before{animation:none!important;opacity:1!important}
+html[data-leger="1"] .titre{animation:none!important}
+html[data-leger="1"] #neon{display:none!important}
+html[data-leger="1"] .ij-diapo{will-change:opacity}
+html[data-leger="1"] .phase-titre .ij-scene{transform:none}
+#btnLeger[aria-pressed="true"]{background:var(--or,#e7c27d);color:#1a1208}

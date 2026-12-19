@@ -409,4 +409,23 @@ function appliquerVisuel(v){
   Array.prototype.forEach.call(document.querySelectorAll("#choixVisuel [data-vis]"), function(b){
     b.onclick = function(){ var v = b.getAttribute("data-vis"); try{ localStorage.setItem("jdn-visuel", v); }catch(e){} appliquerVisuel(v); if(typeof diffuser==="function") diffuser(); };
   });
+  /* Mode fluide : bouton sur l'écran des modes (rechargement pour appliquer la définition réduite) */
+  var bl = $("btnLeger"), leger = document.documentElement.getAttribute("data-leger")==="1";
+  if(bl){ bl.setAttribute("aria-pressed", String(leger)); bl.textContent = leger ? "Mode fluide : oui" : "Mode fluide : non";
+    bl.onclick = function(){ try{ localStorage.setItem("jdn-leger", leger ? "0" : "1"); }catch(e){} location.reload(); }; }
+  /* télé pas reconnue : on mesure la fluidité au démarrage ; trop saccadé → mode fluide pour la suite */
+  var choix = null; try{ choix = localStorage.getItem("jdn-leger"); }catch(e){}
+  if(!leger && choix===null && !estManette){
+    setTimeout(function(){
+      var t = [], der = 0;
+      (function f(now){ if(der) t.push(now - der); der = now; if(t.length < 90) requestAnimationFrame(f); else {
+        var lents = t.filter(function(x){ return x > 30; }).length, moy = t.reduce(function(a,b){ return a+b; }, 0)/t.length;
+        if(moy > 22 || lents > t.length*0.25){
+          try{ localStorage.setItem("jdn-leger", "1"); }catch(e){}
+          document.documentElement.setAttribute("data-leger","1");
+          if(bl){ bl.setAttribute("aria-pressed","true"); bl.textContent = "Mode fluide : oui"; }
+        }
+      } })(0);
+    }, 2500);
+  }
 })();
